@@ -44,7 +44,7 @@ O workflow `.github/workflows/pages.yml` roda a validação e publica somente
 os arquivos do site em `_site`. Requer o GitHub Pages configurado com
 "Source: GitHub Actions" no repositório.
 
-URL esperada (Pages de projeto):
+URL publicada (Pages de projeto):
 `https://korvetlia-labs.github.io/korvetlia-suite-website/`.
 
 Os campos `canonical`, `og:url`, `og:image` e o `sitemap.xml` usam essa URL
