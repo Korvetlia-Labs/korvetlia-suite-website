@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidade — Korvetlia Suite</title>
+  <meta name="description" content="Descrição técnica de como o Korvetlia Suite trata dados: armazenamento local, sem telemetria, funcionamento offline e backup sob controle do usuário.">
+  <link rel="canonical" href="https://korvetlia-labs.github.io/korvetlia-suite-website/privacidade.html">
+  <meta name="theme-color" content="#1d1e21">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Korvetlia Suite — início">
+        <img src="assets/img/korvetlia-symbol-512.png" alt="" width="40" height="40">
+        <span class="brand-name">Korvetlia <span>Suite</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html#recursos">Recursos</a></li>
+          <li><a href="index.html#plataformas">Plataformas</a></li>
+          <li><a href="index.html#privacidade">Privacidade</a></li>
+          <li><a href="index.html#distribuicao">Distribuição</a></li>
+          <li><a href="index.html#sobre">Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="pagina">
+    <div class="wrap prosa">
+      <a class="voltar" href="./">← Voltar para o início</a>
+      <h1>Privacidade</h1>
+      <p>Esta página descreve o funcionamento técnico do Korvetlia Suite e deste site. Ela não substitui uma política de privacidade formal: o texto jurídico (LGPD) está sujeito a revisão de assessoria legal.</p>
+
+      <h2>O que o aplicativo armazena</h2>
+      <ul>
+        <li>O banco de dados do negócio, em SQLite, no diretório de dados do usuário do próprio dispositivo.</li>
+        <li>Arquivos de licença e identidade de instalação, quando você ativa uma licença.</li>
+        <li>Backups, somente quando você mesmo os gera.</li>
+      </ul>
+
+      <h2>O que o aplicativo não faz</h2>
+      <ul>
+        <li>Não envia telemetria, métricas de uso ou relatórios de falha.</li>
+        <li>Não exibe anúncios e não rastreia você entre aplicativos ou sites.</li>
+        <li>Não sincroniza o banco de dados com a nuvem.</li>
+      </ul>
+
+      <h2>Conexão e funcionamento offline</h2>
+      <p>O Suite foi desenhado para funcionar sem internet. A ativação de licença é offline: você gera um pedido de ativação (<code>.req</code>), recebe um arquivo de licença assinado (<code>.lic</code>) e o aplica no próprio dispositivo. A assinatura é verificada localmente com criptografia de chave pública Ed25519.</p>
+      <p>Quando você importa ou exporta planilhas (ODS/XLSX), o arquivo escolhido é lido/gravado no local que você indicar.</p>
+
+      <h2>Backup</h2>
+      <p>Backups são gerados sob demanda e permanecem onde você os salvar. Guarde-os com cuidado: eles contêm os dados do seu negócio.</p>
+
+      <h2>Este site</h2>
+      <p>Este site é estático, hospedado no GitHub Pages. Não usamos cookies, analytics, fontes externas ou scripts de terceiros. Como qualquer serviço de hospedagem, o GitHub registra acessos técnicos conforme as políticas do próprio GitHub.</p>
+
+      <h2>Seus direitos (LGPD)</h2>
+      <p>A Lei Geral de Proteção de Dados garante direitos sobre dados pessoais. Como o Suite mantém os dados no seu dispositivo, o acesso, a correção e a exportação são feitos diretamente no aplicativo. Solicitações formais devem ser encaminhadas pelos canais oficiais da Korvetlia Labs.</p>
+
+      <h2>Contato</h2>
+      <p>Canais oficiais: <a href="https://github.com/Korvetlia-Labs" rel="noopener">github.com/Korvetlia-Labs</a>.</p>
+
+      <p class="aviso">Resumo: o produto foi feito para operar localmente, sem telemetria. A política de privacidade formal depende de revisão jurídica antes de ser publicada.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/img/korvetlia-symbol-512.png" alt="" width="38" height="38">
+          <div>
+            <strong>Korvetlia Suite</strong>
+            <span>por Korvetlia Labs</span>
+          </div>
+        </div>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Korvetlia-Labs" rel="noopener">GitHub</a></li>
+          <li><a href="./">Início</a></li>
+        </ul>
+      </div>
+      <div class="footer-base">
+        <span>© 2026 Korvetlia Labs. Todos os direitos reservados.</span>
+        <span>Software proprietário.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
