@@ -56,3 +56,16 @@ absoluta. Se um domínio próprio for adotado, atualize esses valores e o
 Conteúdo e marca © Korvetlia Labs. Todos os direitos reservados. O site é
 público para leitura; isso não concede licença sobre marca, textos ou
 imagens.
+
+
+## Status da release
+
+A release `v0.1.0` do Korvetlia Suite está publicada como **pré-release**:
+https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.1.0
+
+Artefatos disponíveis: Linux (x86_64 e ARM64), Windows x64, macOS (ARM64,
+Intel e Universal2), Android (APK/AAB) e iOS (IPA não assinado). Todos os
+builds são não assinados; Windows ARM64 permanece em investigação.
+
+Os checksums (SHA256) de cada artefato estão publicados no `SHA256SUMS.txt`
+dentro do pacote de CI correspondente.
