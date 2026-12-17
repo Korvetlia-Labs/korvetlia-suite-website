@@ -385,3 +385,11 @@ p:last-child { margin-bottom: 0; }
   .hero-panel, .cartao, .painel-distribuicao { box-shadow: none; border: 1px solid #999; }
   a { color: #000; }
 }
+
+.versao {
+  display: inline-block; margin-top: 0.9rem;
+  font-size: 0.9rem; color: var(--texto-suave);
+  border: 1px solid var(--borda); border-radius: 999px;
+  padding: 0.3rem 0.8rem; background: var(--superficie);
+}
+.versao strong { color: var(--texto); }

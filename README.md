@@ -60,12 +60,15 @@ imagens.
 
 ## Status da release
 
-A release `v0.1.0` do Korvetlia Suite está publicada como **pré-release**:
-https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.1.0
+- **Versão estável atual: 0.1.0** (canal stable, release privada para
+  distribuição autorizada).
+- `v0.1.0` permanece como pré-release histórica.
 
-Artefatos disponíveis: Linux (x86_64 e ARM64), Windows x64, macOS (ARM64,
-Intel e Universal2), Android (APK/AAB) e iOS (IPA não assinado). Todos os
-builds são não assinados; Windows ARM64 permanece em investigação.
+Plataformas na release estável: Linux x86_64 (AppImage/DEB/RPM), Linux ARM64
+(AppImage; DEB/RPM com estrutura verificada) e Windows x64 (portátil e
+instalador). macOS, Android, iOS e Windows ARM64 **não** estão na release
+estável: faltam assinatura/notarização, keystore de produção ou validação.
 
-Os checksums (SHA256) de cada artefato estão publicados no `SHA256SUMS.txt`
-dentro do pacote de CI correspondente.
+Este site público não publica executáveis nem links para arquivos privados;
+a distribuição é controlada. Os checksums ficam no `SHA256SUMS.txt` da
+release.
