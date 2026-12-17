@@ -72,13 +72,3 @@ estável: faltam assinatura/notarização, keystore de produção ou validação
 Este site público não publica executáveis nem links para arquivos privados;
 a distribuição é controlada. Os checksums ficam no `SHA256SUMS.txt` da
 release.
-
----
-
-### ☕ Apoie meus projetos
-
-Gostou do meu trabalho? Sua contribuição ajuda a manter e desenvolver softwares, aplicativos, ferramentas digitais e projetos open source.
-
-<a href="https://www.buymeacoffee.com/jonathandebrito" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
-
-<a href="https://botapix.com/s/jonathandebrito" target="_blank"><img src="./support/pix.png" alt="Apoie com um Pix" style="height: 60px !important; width: 217px !important;" ></a>
