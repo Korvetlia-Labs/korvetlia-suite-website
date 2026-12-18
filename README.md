@@ -60,7 +60,7 @@ imagens.
 
 ## Status da release
 
-- **Versão estável atual: 0.1.0** (canal stable, release privada para
+- **Versão estável atual: 1.0.0** (canal stable, release privada para
   distribuição autorizada).
 - `v0.1.0` permanece como pré-release histórica.
 
