@@ -99,15 +99,15 @@
 </details>
         <details class="faq-item">
   <summary>Preciso de internet para usar o KORVETLIA SUITE?</summary>
-  <div class="faq-answer"><p>Não. O produto é offline first: as funções essenciais não dependem de servidores, API ou nuvem. A verificação da licença também é local, feita pelo UOL Agent no próprio computador. A internet só é necessária para trocar e-mails com a Korvetlia, por exemplo, durante a contratação ou uma solicitação de suporte.</p></div>
+  <div class="faq-answer"><p>Não. O produto é offline first: as funções essenciais não dependem de servidores, API ou nuvem. A verificação da licença também é local, feita pelo Dashboard com assinatura Ed25519 do serial no próprio computador. A internet só é necessária para trocar e-mails com a Korvetlia, por exemplo, durante a contratação ou uma solicitação de suporte.</p></div>
 </details>
         <details class="faq-item">
   <summary>Preciso obrigatoriamente do Microsoft Excel?</summary>
-  <div class="faq-answer"><p>Não. Os formatos nativos oficiais são .xlsx e .ods. A prioridade de validação é Excel desktop no Windows e LibreOffice Calc no Windows e no Linux. OnlyOffice, WPS e aplicativos móveis são compatíveis em modo de compatibilidade simplificado, sem macros ou agente de licenciamento.</p></div>
+  <div class="faq-answer"><p>Não. Os formatos nativos oficiais são .xlsx e .ods. Nesta versão a homologação real foi feita no LibreOffice Calc 26.2 (Linux) e na leitura/escrita XLSX/ODS; Excel Desktop, OnlyOffice, WPS e aplicativos móveis de planilha ainda não foram homologados e não devem ser anunciados como plenamente compatíveis sem teste no respectivo ambiente. A planilha não exige macros nem segunda ativação.</p></div>
 </details>
         <details class="faq-item">
   <summary>Funciona em outros aplicativos de planilha ou em serviços on-line?</summary>
-  <div class="faq-answer"><p>A prioridade de validação são o Excel desktop (Windows) e o LibreOffice Calc (Windows e Linux). OnlyOffice, WPS e aplicativos móveis abrem os arquivos em modo de compatibilidade simplificado. Outros aplicativos de planilha e serviços on-line não fazem parte da prioridade de validação e não executam macros, adaptadores ou o UOL Agent.</p></div>
+  <div class="faq-answer"><p>O LibreOffice Calc 26.2 (Linux) foi homologado; Excel desktop, OnlyOffice, WPS e aplicativos móveis abrem arquivos XLSX/ODS, mas a compatibilidade de fórmulas, layout e recálculo nesses ambientes depende de validação própria e ainda não foi testada nesta build. A planilha é independente e não exige verificação de licença nem segunda ativação; o painel <code>LICENCA</code> é informativo.</p></div>
 </details>
         <details class="faq-item">
   <summary>O KORVETLIA SUITE emite nota fiscal?</summary>
@@ -146,7 +146,7 @@
 </details>
         <details class="faq-item">
   <summary>O produto exige macros para funcionar?</summary>
-  <div class="faq-answer"><p>Não. O núcleo do produto é 100% planilha e não exige macros para a operação essencial. Macros e adaptadores são usados apenas para integrar o painel de licença ao UOL Agent nos ambientes que os suportam.</p></div>
+  <div class="faq-answer"><p>Não. O núcleo do produto é 100% planilha e não exige macros para a operação essencial. A planilha completa ODS/XLSX é incluída gratuitamente na licença e não exige segunda ativação; o painel <code>LICENCA</code> é apenas informativo.</p></div>
 </details>
       </div>
     </div>
@@ -157,7 +157,7 @@
       <div class="faq-list mt-32">
         <details class="faq-item">
   <summary>Como ativo o KORVETLIA SUITE?</summary>
-  <div class="faq-answer"><p>Em um desktop suportado (Windows ou Linux), o UOL Agent gera uma solicitação .uolreq. A Korvetlia emite a licença .uollic pelo License Manager, vinculada ao seu dispositivo. Você então ativa localmente com o UOL Agent, que valida a assinatura e grava o estado da ativação no computador.</p></div>
+  <div class="faq-answer"><p>No Dashboard, copie o <strong>Computer ID</strong> estável (<code>uol-hw-v1</code>, sem IP/MAC) e envie ao suporte oficial. O License Manager privado emite um <strong>serial textual</strong> exclusivo assinado com Ed25519, vinculado ao produto <code>korvetlia-suite</code> e ao dispositivo. Cole o serial no Dashboard e selecione <strong>ATIVAR LICENÇA</strong>: a validação e o registro da ativação são locais, sem importar arquivos e sem internet permanente. A planilha completa ODS/XLSX é incluída gratuitamente e não exige segunda ativação.</p></div>
 </details>
         <details class="faq-item">
   <summary>A licença é vitalícia? Existe mensalidade ou renovação?</summary>
@@ -177,7 +177,7 @@
 </details>
         <details class="faq-item">
   <summary>Preciso de internet para validar a licença?</summary>
-  <div class="faq-answer"><p>Não. O UOL Agent valida a licença localmente com as chaves públicas confiáveis e o estado de ativação gravado no computador, sem consultar servidores da Korvetlia.</p></div>
+  <div class="faq-answer"><p>Não. O Dashboard valida o serial localmente com a chave pública Ed25519 e o registro de ativação gravado no computador, sem consultar servidores da Korvetlia. A ativação inicial também é offline.</p></div>
 </details>
         <details class="faq-item">
   <summary>Uma licença suspensa ou revogada para de funcionar imediatamente?</summary>
@@ -185,7 +185,7 @@
 </details>
         <details class="faq-item">
   <summary>Consigo usar o arquivo no celular?</summary>
-  <div class="faq-answer"><p>O arquivo pode ser consultado ou editado em aplicativos móveis compatíveis, em modo de compatibilidade simplificado. No entanto, aplicativos móveis não executam o UOL Agent nem os adaptadores: a ativação precisa ocorrer em um desktop suportado, e nesse modo não há verificação criptográfica da licença.</p></div>
+  <div class="faq-answer"><p>A planilha completa ODS/XLSX pode ser consultada ou editada em aplicativos móveis de planilha compatíveis, sem exigir ativação própria. Ainda não há aplicativo Korvetlia mobile publicado; a ativação por serial ocorre no Dashboard. Builds Android/iOS dependem de SDKs, assinatura e homologação próprios e permanecem pendentes.</p></div>
 </details>
       </div>
     </div>

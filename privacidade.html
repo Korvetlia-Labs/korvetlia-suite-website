@@ -117,7 +117,7 @@
 
       <h2 id="email">3. Dados fornecidos voluntariamente por e-mail</h2>
       <p>O contato com a Korvetlia ocorre exclusivamente por e-mail, iniciado por você. Ao enviar uma mensagem, você fornece voluntariamente os dados que decidir incluir, normalmente: nome, endereço de e-mail, telefone ou empresa (se informados), conteúdo da mensagem e anexos.</p>
-      <p>No contexto de licenciamento, podem ser tratados dados do titular e um identificador técnico do dispositivo (hash SHA-256 gerado a partir de identificadores do sistema operacional e do hardware, sem uso de endereço IP ou MAC) contido no arquivo de solicitação <code>.uolreq</code>.</p>
+      <p>No contexto de licenciamento, podem ser tratados dados do titular e um identificador técnico do dispositivo (hash SHA-256 gerado a partir de identificadores do sistema operacional e do hardware, sem uso de endereço IP ou MAC) informado como Computer ID na tela de ativação por serial do Dashboard.</p>
       <p>Esses dados são utilizados para:</p>
       <ul>
         <li>responder à sua mensagem e prestar suporte;</li>
@@ -133,7 +133,7 @@
         <li>O software não possui telemetria, rastreamento, publicidade ou envio automático de informações.</li>
         <li>O aplicativo Korvetlia Suite Dashboard, quando disponibilizado, mantém o banco de dados localmente no dispositivo do usuário, fora da pasta de instalação, sem envio automático de dados.</li>
         <li>No mobile, a identificação do dispositivo usa identificador app-scoped, sem IMEI ou outro identificador privado do aparelho.</li>
-        <li>A verificação da licença é realizada localmente pelo UOL Agent, sem consulta a servidores da Korvetlia.</li>
+        <li>A verificação da licença é realizada localmente pelo Dashboard (assinatura Ed25519 do serial), sem consulta a servidores da Korvetlia.</li>
         <li>Os dados da licença (titular, e-mail e hash do dispositivo) são tratados pela Korvetlia apenas para emissão, ativação, suporte e controle administrativo da licença.</li>
         <li>Backups dos dados de gestão são de responsabilidade do usuário e ficam sob o seu controle.</li>
       </ul>

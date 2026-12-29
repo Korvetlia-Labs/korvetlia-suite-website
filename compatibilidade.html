@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compatibilidade — KORVETLIA SUITE | Excel, LibreOffice Calc e formatos</title>
-  <meta name="description" content="KORVETLIA SUITE: .xlsx e .ods nativos, CSV UTF-8, PDF e JSON. Validação prioritária em Excel desktop e LibreOffice Calc; modo simplificado em OnlyOffice, WPS e celulares.">
+  <meta name="description" content="Compatibilidade real do KORVETLIA SUITE: planilha homologada em LibreOffice Calc 26.2 (Linux), formatos XLSX/ODS, Dashboard local e status das plataformas.">
   <meta name="theme-color" content="#0A0B0E">
   <meta name="color-scheme" content="dark">
   <meta name="author" content="Korvetlia">
@@ -13,12 +13,12 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="KORVETLIA SUITE">
   <meta property="og:title" content="Compatibilidade — KORVETLIA SUITE | Excel, LibreOffice Calc e formatos">
-  <meta property="og:description" content="KORVETLIA SUITE: .xlsx e .ods nativos, CSV UTF-8, PDF e JSON. Validação prioritária em Excel desktop e LibreOffice Calc; modo simplificado em OnlyOffice, WPS e celulares.">
+  <meta property="og:description" content="Compatibilidade real do KORVETLIA SUITE: planilha homologada em LibreOffice Calc 26.2 (Linux), formatos XLSX/ODS, Dashboard local e status das plataformas.">
   <meta property="og:image" content="assets/img/brand/logo-com-tipografia.png">
   <meta property="og:image:alt" content="Logotipo oficial KORVETLIA SUITE">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Compatibilidade — KORVETLIA SUITE | Excel, LibreOffice Calc e formatos">
-  <meta name="twitter:description" content="KORVETLIA SUITE: .xlsx e .ods nativos, CSV UTF-8, PDF e JSON. Validação prioritária em Excel desktop e LibreOffice Calc; modo simplificado em OnlyOffice, WPS e celulares.">
+  <meta name="twitter:description" content="Compatibilidade real do KORVETLIA SUITE: planilha homologada em LibreOffice Calc 26.2 (Linux), formatos XLSX/ODS, Dashboard local e status das plataformas.">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -130,33 +130,33 @@
         <tbody>
           <tr>
             <th scope="row">Microsoft Excel — desktop, Windows</th>
-            <td><span class="tag tag--ok">Prioridade de validação</span></td>
-            <td>Experiência de referência do produto. Com os adaptadores de licença, o painel <code>LICENCA</code> consulta o UOL Agent local.</td>
+            <td><span class="tag tag--warn">Não homologado nesta build</span></td>
+            <td>Formato XLSX suportado; a experiência em Excel Desktop depende de validação no respectivo ambiente, ainda não executada nesta máquina. A planilha não exige macros nem segunda ativação; o painel <code>LICENCA</code> é informativo.</td>
           </tr>
           <tr>
-            <th scope="row">LibreOffice Calc — Windows e Linux</th>
-            <td><span class="tag tag--ok">Prioridade de validação</span></td>
-            <td>Formato <code>.ods</code> recalculado e validado quanto à equivalência de fórmulas. Adaptador Basic consulta o UOL Agent local.</td>
+            <th scope="row">LibreOffice Calc 26.2 — Linux</th>
+            <td><span class="tag tag--ok">Homologado</span></td>
+            <td>Ambiente de validação real desta versão: exportação ODS nativa, abertura/recálculo e leitura XLSX/ODS via <code>calamine</code>, com fórmulas e gráficos preservados. A planilha não exige ativação própria.</td>
           </tr>
           <tr>
             <th scope="row">OnlyOffice</th>
-            <td><span class="tag tag--info">Modo de compatibilidade simplificado</span></td>
-            <td>Abre os arquivos para uso e edição, sem executar macros ou o agente de licenciamento. O painel de licença é apenas informativo.</td>
+            <td><span class="tag tag--info">Não homologado</span></td>
+            <td>Pode abrir XLSX/ODS para uso/edição, mas fórmulas, formatação e recálculo não foram testados nesta build. O painel de licença é apenas informativo.</td>
           </tr>
           <tr>
             <th scope="row">WPS Spreadsheets</th>
-            <td><span class="tag tag--info">Modo de compatibilidade simplificado</span></td>
-            <td>Abre os arquivos para uso e edição, sem macros ou agente. A verificação criptográfica da licença não é executada.</td>
+            <td><span class="tag tag--info">Não homologado</span></td>
+            <td>Não validado nesta build; não há compromisso de equivalência de fórmulas ou layout.</td>
           </tr>
           <tr>
             <th scope="row">Aplicativos móveis de planilha</th>
-            <td><span class="tag tag--info">Modo de compatibilidade simplificado</span></td>
-            <td>Permitem consultar e editar o arquivo, mas não executam o UOL Agent nem adaptadores. A ativação precisa ocorrer em desktop suportado.</td>
+            <td><span class="tag tag--info">Não homologado</span></td>
+            <td>Podem consultar/editar o arquivo XLSX/ODS, sem verificação de licença; não existe app Korvetlia mobile publicado nesta build.</td>
           </tr>
           <tr>
             <th scope="row">Outros aplicativos de planilha</th>
-            <td><span class="tag tag--warn">Fora da prioridade de validação</span></td>
-            <td>Podem abrir os arquivos, sem compromisso de validação de fórmulas, macros ou licenciamento.</td>
+            <td><span class="tag tag--warn">Fora da homologação</span></td>
+            <td>Sem compromisso de validação de fórmulas, layout ou qualquer recurso.</td>
           </tr>
         </tbody>
       </table>
@@ -180,19 +180,19 @@
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></span>
         <h3>Licença sem verificação criptográfica</h3>
-        <p>Sem macros ou adaptadores, o painel de licença exibe apenas informações. A validação criptográfica da licença depende do UOL Agent no desktop.</p>
+        <p>A planilha não exige verificação criptográfica própria nem segunda ativação: o painel <code>LICENCA</code> é informativo. A verificação Ed25519 do serial acontece no Dashboard. Em outros aplicativos de planilha, apenas o arquivo é aberto.</p>
       </article>
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span>
         <h3>Comportamento pode variar</h3>
-        <p>Recursos de edição, recálculo e formatação podem variar entre aplicativos. A referência de validação são o Excel desktop e o LibreOffice Calc.</p>
+        <p>Recursos de edição, recálculo e formatação podem variar entre aplicativos. Nesta build a única referência homologada é o LibreOffice Calc 26.2 (Linux); Excel Desktop e OnlyOffice ainda precisam de validação no respectivo ambiente.</p>
       </article>
     </div>
     <div class="callout callout--warn mt-32" data-reveal>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
-        <span class="callout-title">Ativação sempre em desktop suportado</span>
-        <p>A ativação da licença UOL acontece em desktop Windows ou Linux com o UOL Agent instalado. Aplicativos móveis e ambientes sem macros ou adaptadores não ativam nem verificam criptograficamente a licença.</p>
+        <span class="callout-title">Ativação no Dashboard; planilha independente</span>
+        <p>A ativação por serial textual acontece no Dashboard (runtime local compilado/testado em Linux x86_64; instalador Tauri ainda pendente). A planilha completa ODS/XLSX é incluída gratuitamente e funciona offline, sem segunda ativação. Aplicativos móveis de planilha apenas abrem o arquivo.</p>
       </div>
     </div>
   </div>
@@ -221,6 +221,37 @@
         <div><dt>Documentos</dt><dd>Validação de CPF e CNPJ.</dd></div>
         <div><dt>Pagamentos</dt><dd>Pix, boleto, cartão, transferência e dinheiro.</dd></div>
       </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="plataformas">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Plataformas e downloads</p>
+      <h2>Status real de builds por sistema e arquitetura</h2>
+      <p class="lead">Compilado, empacotado, assinado, instalado, testado, homologado e publicado são estados distintos. Abaixo está o que existe hoje, sem prometer artefatos que ainda não foram gerados.</p>
+    </div>
+    <div class="table-wrap" data-reveal>
+      <table class="data-table">
+        <caption>Matriz de builds e homologação</caption>
+        <thead><tr><th scope="col">Plataforma / arquitetura</th><th scope="col">Estado</th><th scope="col">Observação</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Planilha completa XLSX/ODS</th><td><span class="tag tag--ok">Exportável pelo Dashboard</span></td><td>137 abas, fórmulas e gráficos preservados; homologada em LibreOffice Calc 26.2 (Linux); ODS exige LibreOffice local.</td></tr>
+          <tr><th scope="row">Linux x86_64 — runtime local do Dashboard</th><td><span class="tag tag--ok">Compilado e testado localmente</span></td><td>Binário Rust + SQLite + UI React embutida; sem instalador .deb/AppImage/RPM empacotado nesta build.</td></tr>
+          <tr><th scope="row">Linux ARM64 / ARMv7</th><td><span class="tag tag--warn">Não construído</span></td><td>Requer toolchain/cross-compilação e teste em ambiente ARM; executável x86_64 não é equivalente.</td></tr>
+          <tr><th scope="row">Windows x64 / ARM64</th><td><span class="tag tag--warn">Não construído</span></td><td>Requer runner Windows, WebView2/MSVC, empacotamento NSIS/MSI e assinatura Authenticode.</td></tr>
+          <tr><th scope="row">macOS Intel / Apple Silicon</th><td><span class="tag tag--warn">Não construído</span></td><td>Requer macOS/Xcode, .app/.dmg, codesign e notarização Apple.</td></tr>
+          <tr><th scope="row">Android ARM64 / ARMv7 / x86_64</th><td><span class="tag tag--warn">Não construído</span></td><td>Requer Android SDK/NDK, APK/AAB assinado com keystore própria e testes em dispositivo/emulador.</td></tr>
+          <tr><th scope="row">iOS / iPadOS ARM64</th><td><span class="tag tag--warn">Não construído</span></td><td>Requer macOS/Xcode e credenciais Apple/TestFlight; não há IPA público prometido.</td></tr>
+          <tr><th scope="row">GitHub Releases / downloads oficiais</th><td><span class="tag tag--warn">Nenhuma release publicada</span></td><td>Nenhum link fictício é exibido. Só serão publicados artefatos reais com versão, hash e assinatura.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-scroll-hint">Deslize a tabela horizontalmente para ver todas as colunas.</p>
+    <div class="callout mt-32" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+      <div>Consulte a disponibilidade real de builds, requisitos e condições pelo e-mail oficial <strong>jonathandebritolabs@gmail.com</strong>. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></div>
     </div>
   </div>
 </section>

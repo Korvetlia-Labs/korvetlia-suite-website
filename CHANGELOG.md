@@ -2,6 +2,14 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-29] — Ativação por serial, Dashboard e planilha completa (não publicado)
+
+### Alterado
+- **`licenciamento.html`:** fluxo reescrito para ativação exclusiva por **serial textual no Dashboard** (Computer ID `uol-hw-v1`, serial KVS1 Ed25519 emitido pelo License Manager privado, sem importar `.uolreq`/`.uollic`); Minha Licença com modalidade vitalícia, sem expiração, pagamento único, atualizações vitalícias gratuitas e planilha completa ODS/XLSX incluída sem segunda ativação; seção de downloads/releases honesta (nenhum instalador oficial publicado); novas capturas reais `dashboard-minha-licenca.png` e `dashboard-exportar-planilha.png`.
+- **`index.html`, `offline.html`, `faq.html`, `privacidade.html`, `suporte.html`, `documentacao.html`:** linguagem alinhada ao fluxo de ativação por serial no Dashboard e à planilha completa independente; removida a orientação de importação de arquivos de licença pelo cliente.
+- **`compatibilidade.html`:** matriz de ambientes atualizada (LibreOffice Calc 26.2 Linux homologado; Excel Desktop/OnlyOffice/WPS/mobile não homologados nesta build) e nova seção de plataformas/downloads com status real (Linux x86_64 compilado/testado localmente; Windows/Linux ARM64/macOS/Android/iOS/Tauri pendentes; nenhuma release publicada).
+- **Validação:** `python3 scripts/check_site.py` → **19 páginas, 17.530 verificações, 0 falhas**. Nenhum deploy foi executado.
+
 ## [2026-12-29] — Atualização do Prompt Zero (governança, jurídico e comercial; não publicado)
 
 ### Alterado
