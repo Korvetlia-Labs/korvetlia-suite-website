@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-29] — Paridade ampliada, relatórios/PDF e segurança local (não publicado)
+
+### Alterado
+- **`licenciamento.html`:** downloads/“Disponível hoje” atualizado com relatórios gerenciais JSON/CSV/PDF nativo, 55 modelos CSV por entidade, autenticação local por token de sessão e validação de Host/Origin, permissões restritas de banco/backups; nenhum instalador/artefato fictício publicado.
+- Capturas reais renovadas do Dashboard (`dashboard-minha-licenca.png`, `dashboard-exportar-planilha.png`, `dashboard-relatorios.png`).
+- Validação: `python3 scripts/check_site.py` → **19 páginas, 17.530 verificações, 0 falhas**. Nenhum deploy executado.
+
 ## [2026-12-29] — Ativação por serial, Dashboard e planilha completa (não publicado)
 
 ### Alterado
