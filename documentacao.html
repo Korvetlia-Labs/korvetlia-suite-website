@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentação — KORVETLIA SUITE | manual, implantação e dicionário de dados</title>
+  <meta name="description" content="Documentação do KORVETLIA SUITE integra o pacote comercial: manual do usuário, implantação, dicionário de dados, licenciamento e backups. Saiba como solicitar.">
+  <meta name="theme-color" content="#0A0B0E">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Korvetlia">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="KORVETLIA SUITE">
+  <meta property="og:title" content="Documentação — KORVETLIA SUITE | manual, implantação e dicionário de dados">
+  <meta property="og:description" content="Documentação do KORVETLIA SUITE integra o pacote comercial: manual do usuário, implantação, dicionário de dados, licenciamento e backups. Saiba como solicitar.">
+  <meta property="og:image" content="assets/img/brand/logo-com-tipografia.png">
+  <meta property="og:image:alt" content="Logotipo oficial KORVETLIA SUITE">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Documentação — KORVETLIA SUITE | manual, implantação e dicionário de dados">
+  <meta name="twitter:description" content="Documentação do KORVETLIA SUITE integra o pacote comercial: manual do usuário, implantação, dicionário de dados, licenciamento e backups. Saiba como solicitar.">
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/main.js" defer></script>
+  
+</head>
+<body class="">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="KORVETLIA SUITE — página inicial">
+      <img class="brand-symbol" src="assets/img/brand/logo-sem-tipografia.png" alt="Símbolo oficial KORVETLIA SUITE" width="1254" height="1254">
+      <span class="brand-word" aria-hidden="true"><span class="brand-name">KORVETLIA</span><span class="brand-sub">SUITE</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="menu-principal" aria-label="Navegação principal">
+      <ul class="nav-list">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="funcionalidades.html">Funcionalidades</a></li>
+        <li class="has-submenu">
+          <button class="nav-subtoggle" type="button" aria-expanded="false" aria-controls="submenu-modulos" aria-haspopup="true">Módulos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul class="submenu" id="submenu-modulos">
+          <li><a href="crm.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="submenu-text"><span class="submenu-title">CRM</span><span class="submenu-desc">Relacionamento, oportunidades e conversão em pedidos.</span></span></a></li>
+          <li><a href="erp.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span><span class="submenu-text"><span class="submenu-title">ERP</span><span class="submenu-desc">Visão integrada de cadastros, operações e resultados.</span></span></a></li>
+          <li><a href="financeiro.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="14" rx="2.5"/><path d="M3 10.5h18"/><path d="M16.5 15.5h2"/><path d="M6.5 6V4.5h9V6"/></svg></span><span class="submenu-text"><span class="submenu-title">Financeiro</span><span class="submenu-desc">Receber, pagar, fluxo de caixa, DRE e comissões.</span></span></a></li>
+          <li><a href="comercial.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.8l2.5 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7.5H6.2"/></svg></span><span class="submenu-text"><span class="submenu-title">Comercial</span><span class="submenu-desc">Pedidos, itens, condições de pagamento e vendas.</span></span></a></li>
+          <li><a href="estoque.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 8-9-5-9 5v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span><span class="submenu-text"><span class="submenu-title">Estoque</span><span class="submenu-desc">Saldos, compras, produção, vendas e ajustes.</span></span></a></li>
+          <li><a href="dashboards.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17V5"/></svg></span><span class="submenu-text"><span class="submenu-title">Dashboards</span><span class="submenu-desc">BI e indicadores para decisão gerencial.</span></span></a></li>
+          <li><a href="calculadoras.html"><span class="submenu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span><span class="submenu-text"><span class="submenu-title">Calculadoras</span><span class="submenu-desc">45 calculadoras empresariais de apoio à gestão.</span></span></a></li>
+            <li class="submenu-foot"><span>CRM, ERP, BI e operação em um só conjunto de planilhas.</span><a href="funcionalidades.html">Ver todas as funcionalidades</a></li>
+          </ul>
+        </li>
+        <li><a href="compatibilidade.html">Compatibilidade</a></li>
+        <li><a href="licenciamento.html">Licenciamento</a></li>
+        <li><a href="documentacao.html" aria-current="page">Documentação</a></li>
+        <li><a href="suporte.html">Suporte</a></li>
+        <li class="nav-mobile-only"><a href="offline.html">Offline First</a></li>
+        <li class="nav-mobile-only"><a href="faq.html">Perguntas frequentes</a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav-cta" href="mailto:jonathandebritolabs@gmail.com?subject=Proposta%20%E2%80%94%20KORVETLIA%20SUITE">Fale com a Korvetlia</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" class="site-main" tabindex="-1">
+<section class="page-hero page-hero--wide">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Trilha de navegação"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Documentação</li></ol></nav>
+    <p class="eyebrow">Documentação</p>
+    <h1>Um manual completo acompanha o produto.</h1>
+    <p class="lead">A documentação do KORVETLIA SUITE integra o pacote comercial e foi escrita para que a sua equipe consiga implantar, operar e manter o produto com autonomia. Nesta página, você entende o que ela contém e como solicitá-la.</p>
+    <div class="page-hero-meta"><span class="tag">Manual do usuário</span><span class="tag">Guia de implantação</span><span class="tag">Dicionário de dados</span><span class="tag">Licenciamento e backup</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Conteúdo documental</p>
+      <h2>O que a documentação cobre</h2>
+      <p class="lead">O material foi organizado por tema para atender tanto quem está começando quanto quem precisa consultar a estrutura técnica das planilhas.</p>
+    </div>
+    <div class="grid grid--3">
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+        <h3>Manual do usuário</h3>
+        <p>Visão geral da suíte, navegação pelas planilhas, rotinas de cada módulo, conferências e boas práticas de uso.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Guia de implantação</h3>
+        <p>Preparação do ambiente em Excel desktop ou LibreOffice Calc, configuração inicial na planilha <code>00_CONFIG</code>, cadastros básicos e primeiros registros.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <h3>Dicionário de dados</h3>
+        <p>Estrutura das tabelas, significado dos campos, valores válidos e relacionamentos entre cadastros e transações.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+        <h3>Fórmulas e integrações</h3>
+        <p>Lógica das tabelas derivadas <code>FIN_RECEBER</code>, <code>FIN_PAGAR</code> e <code>EST_SALDOS</code>, fluxos entre módulos e cuidados para preservar as fórmulas.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8"/><path d="m17 6 2.5 2.5"/><path d="m14 9 2 2"/></svg></span>
+        <h3>Manual de licenciamento UOL</h3>
+        <p>Ativação no desktop, painel <code>LICENCA</code>, uso do UOL Agent, substituição de dispositivo e limites do modo offline.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        <h3>Backup e continuidade</h3>
+        <p>Rotinas de cópia e restauração dos arquivos, boas práticas de guarda e cuidados antes de atualizações.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></span>
+        <h3>Importação, exportação e intercâmbio</h3>
+        <p>Uso de CSV UTF-8, PDF e JSON para trocar dados com outros sistemas e documentos.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg></span>
+        <h3>Calculadoras empresariais</h3>
+        <p>Relação nominal das 45 calculadoras, finalidade de cada uma e critérios dos cálculos.</p>
+      </article>
+      <article class="card" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></span>
+        <h3>Dúvidas e soluções de problemas</h3>
+        <p>Orientações para diagnosticar situações comuns e saber quando e como acionar o suporte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split split--top">
+    <div data-reveal>
+      <p class="eyebrow">Como obter</p>
+      <h2>A documentação é entregue com o pacote comercial</h2>
+      <p class="lead">Os manuais não são publicados neste site. Eles fazem parte do pacote comercial do KORVETLIA SUITE e são disponibilizados pela Korvetlia conforme o estágio da sua relação comercial — proposta, contratação ou suporte.</p>
+      <ol class="steps mt-32">
+        <li>
+          <h3>Envie a solicitação</h3>
+          <p>Escreva para <a href="mailto:jonathandebritolabs@gmail.com">jonathandebritolabs@gmail.com</a> com o assunto “Documentação — KORVETLIA SUITE”.</p>
+        </li>
+        <li>
+          <h3>Identifique-se e dê contexto</h3>
+          <p>Informe o seu nome ou o da empresa e se você já é cliente, está avaliando uma proposta ou precisa de um esclarecimento pontual.</p>
+        </li>
+        <li>
+          <h3>Receba a orientação</h3>
+          <p>A Korvetlia indica quais materiais se aplicam ao seu momento e como acessá-los.</p>
+        </li>
+      </ol>
+    </div>
+    <div data-reveal>
+      <div class="contact-card">
+        <span class="card-icon card-icon--lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 5.7 8.5-5.7"/></svg></span>
+        <h3>Solicitar documentação</h3>
+        <p class="muted">Atendimento pelo e-mail oficial da Korvetlia. Não há formulário nem cadastro neste site.</p>
+        <a class="contact-mail" href="mailto:jonathandebritolabs@gmail.com">jonathandebritolabs@gmail.com</a>
+        <div class="actions mt-24">
+          <a class="btn btn--primary" href="mailto:jonathandebritolabs@gmail.com?subject=Documenta%C3%A7%C3%A3o%20%E2%80%94%20KORVETLIA%20SUITE">Solicitar documentação</a>
+          <a class="btn btn--secondary" href="suporte.html">Ir para o suporte</a>
+        </div>
+      </div>
+      <div class="callout mt-24">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <div>Enquanto a documentação completa não está em mãos, este site resume o escopo, o funcionamento e os limites de cada área nas páginas de <a href="funcionalidades.html">Funcionalidades</a> e de cada módulo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Antes de começar</p>
+      <h2>Requisitos e cuidados essenciais</h2>
+      <p class="lead">Alguns pontos ajudam a aproveitar melhor o produto desde o primeiro uso.</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="card card--flat" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Ambiente</h3>
+        <p>Use Excel desktop no Windows ou LibreOffice Calc no Windows/Linux como ambiente de referência.</p>
+      </article>
+      <article class="card card--flat" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <h3>Estrutura das planilhas</h3>
+        <p>Respeite as áreas de entrada e de fórmula. O guia de implantação e o dicionário de dados explicam cada aba.</p>
+      </article>
+      <article class="card card--flat" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+        <h3>Backups</h3>
+        <p>Defina uma rotina de cópia do arquivo antes de começar e mantenha cópias periódicas em local seguro.</p>
+      </article>
+      <article class="card card--flat" data-reveal>
+        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8"/><path d="m17 6 2.5 2.5"/><path d="m14 9 2 2"/></svg></span>
+        <h3>Licença</h3>
+        <p>Ative o produto em desktop suportado com o UOL Agent e conserve o arquivo de licença emitido.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div class="cta-band-grid">
+        <div>
+          <p class="eyebrow">Contato oficial</p>
+          <h2>Precisa da documentação ou tem uma dúvida específica?</h2>
+          <p>Fale com a Korvetlia pelo e-mail oficial. Informe o seu contexto para receber a orientação adequada sobre o pacote comercial, a documentação e o uso do produto.</p>
+          
+        </div>
+        <div class="actions">
+          <a class="btn btn--primary btn--lg" href="mailto:jonathandebritolabs@gmail.com?subject=Documenta%C3%A7%C3%A3o%20%E2%80%94%20KORVETLIA%20SUITE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 5.7 8.5-5.7"/></svg>Solicite uma proposta</a>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" aria-label="KORVETLIA SUITE — página inicial">
+        <img class="footer-logo" src="assets/img/brand/logo-com-tipografia.png" alt="Logotipo oficial KORVETLIA SUITE" width="1254" height="1254" loading="lazy">
+      </a>
+      <p>Software empresarial de gestão integrada baseado em planilhas eletrônicas. Operação offline first, dados no arquivo local e licenciamento proprietário UOL.</p>
+      <a class="footer-mail" href="mailto:jonathandebritolabs@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 5.7 8.5-5.7"/></svg><span>jonathandebritolabs@gmail.com</span></a>
+    </div>
+    <nav class="footer-col" aria-label="Módulos">
+      <h2 class="footer-title">Módulos</h2>
+      <ul>
+          <li><a href="crm.html">CRM</a></li>
+          <li><a href="erp.html">ERP</a></li>
+          <li><a href="financeiro.html">Financeiro</a></li>
+          <li><a href="comercial.html">Comercial</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
+          <li><a href="dashboards.html">Dashboards</a></li>
+          <li><a href="calculadoras.html">Calculadoras</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Institucional">
+      <h2 class="footer-title">Institucional</h2>
+      <ul>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="funcionalidades.html">Funcionalidades</a></li>
+        <li><a href="compatibilidade.html">Compatibilidade</a></li>
+        <li><a href="offline.html">Offline First</a></li>
+        <li><a href="licenciamento.html">Licenciamento</a></li>
+        <li><a href="documentacao.html">Documentação</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-label="Atendimento e legal">
+      <h2 class="footer-title">Atendimento</h2>
+      <ul>
+        <li><a href="faq.html">Perguntas frequentes</a></li>
+        <li><a href="suporte.html">Suporte</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
+        <li><a href="termos.html">Termos de Uso</a></li>
+        <li><a href="mailto:jonathandebritolabs@gmail.com?subject=Proposta%20%E2%80%94%20KORVETLIA%20SUITE">Solicite uma proposta</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p class="footer-legal">KORVETLIA SUITE · <a href="mailto:jonathandebritolabs@gmail.com">jonathandebritolabs@gmail.com</a> · PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.</p>
+    <p class="footer-meta"><span>© <span data-year>2026</span> Korvetlia</span><span aria-hidden="true">·</span><a href="privacidade.html">Privacidade</a><span aria-hidden="true">·</span><a href="termos.html">Termos</a><span aria-hidden="true">·</span><a href="suporte.html">Suporte</a></p>
+  </div>
+</footer>
+</body>
+</html>

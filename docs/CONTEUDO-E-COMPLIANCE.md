@@ -1,0 +1,91 @@
+# Conteúdo e Compliance — Website KORVETLIA SUITE
+
+Este documento registra as regras editoriais e de compliance aplicadas ao site institucional, o que é afirmado com base em fatos do produto, o que **não** é afirmado e o que permanece pendente. Ele é a referência para qualquer edição futura de texto.
+
+## 1. Fontes de verdade utilizadas
+
+| Fonte | Uso no site |
+|---|---|
+| Briefing do projeto do website | Páginas obrigatórias, regras de design, SEO, proibições e entregáveis |
+| `_planejamento/ARQUITETURA-GERAL.md` | Núcleo em planilhas, formatos, tabelas derivadas (`FIN_RECEBER`, `FIN_PAGAR`, `EST_SALDOS`), fluxos de integração, geração de `.ods` com recálculo |
+| `_planejamento/CONTRATO-UOL.md` | Fluxo `.uolreq` → `.uollic` → `.uolstate`, comandos do UOL Agent, fingerprint sem IP/MAC, Ed25519/SHA-256, limites offline |
+| `assets/img/brand/tokens.json` e `docs/IDENTIDADE-VISUAL.md` | Paleta, tipografia, regras de uso dos logotipos, aviso de licença e contato oficial |
+
+Nenhum fato de produto foi adicionado além dessas fontes. Quando um detalhe não estava documentado (por exemplo, a relação nominal das 45 calculadoras ou nomes de abas de CRM), o texto foi mantido em nível de capacidade e remeteu à documentação do pacote comercial.
+
+## 2. Política de alegações
+
+### 2.1 O que o site afirma (e por quê)
+
+- **Produto:** software empresarial de gestão integrada baseado em planilhas eletrônicas; CRM, ERP, BI, dashboards, financeiro, comercial, administrativo, operações/serviços, estoque, compras, vendas, produção, marketing, pessoas, documentos e controle fiscal gerencial; **45 calculadoras empresariais**; importação/exportação; backups.
+- **Formatos:** `.xlsx` e `.ods` são os formatos nativos oficiais; CSV UTF-8, PDF e JSON servem para intercâmbio. O `.ods` é gerado a partir do mesmo modelo lógico com recálculo real e validação de equivalência — não é um `.xlsx` renomeado.
+- **Compatibilidade:** prioridade de validação em Excel desktop (Windows) e LibreOffice Calc (Windows/Linux); OnlyOffice, WPS e aplicativos móveis são compatíveis em **modo de compatibilidade simplificado**, sem macros ou agente de licenciamento.
+- **Offline First / Local First:** sem telemetria, sem rastreamento, sem publicidade, sem conta em nuvem obrigatória, sem envio automático de dados; funções essenciais não dependem de servidores; dados no arquivo local do usuário.
+- **Licenciamento UOL:** ativação em desktop suportado; `.uolreq` → `.uollic` (License Manager) → ativação local (UOL Agent); uma licença = um produto = um dispositivo = uma ativação; perpétua por padrão, temporária opcional; substituição de dispositivo mediante suporte, sem transferência automática; chaves privadas nunca são distribuídas; verificação local com chaves públicas confiáveis.
+- **Localização:** pt-BR, R$, DD/MM/AAAA, validação de CPF/CNPJ, formas de pagamento Pix, boleto, cartão, transferência e dinheiro.
+- **Público:** microempresas, pequenas empresas, autônomos, prestadores de serviços e comerciantes.
+- **Contato e titularidade:** Korvetlia; `jonathandebritolabs@gmail.com`; `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
+
+### 2.2 O que o site **não afirma** (proibições editoriais)
+
+O site **não afirma** e o validador (`scripts/check_site.py`) bloqueia, entre outros:
+
+- números de clientes, usuários, empresas atendidas ou volume de negócios (“milhares de clientes”, “clientes ativos” etc.);
+- posição de mercado (“líder de mercado”, “líder mundial”, “melhor do mercado”, “top N”);
+- certificações, prêmios, selos, auditorias ou parcerias (“certificado”, “certificação”, “premiado”, “prêmio”, “ISO 9001”, “parceiro oficial”, “aprovado por”);
+- depoimentos, avaliações, notas ou estrelas (“depoimento”, “5 estrelas”, “nota 5”, `aggregateRating` em JSON-LD);
+- preços, planos, mensalidades, descontos ou condições comerciais fechadas — qualquer CTA comercial usa “Solicite uma proposta” / “Fale com a Korvetlia” via `mailto:`;
+- CNPJ, razão social, endereço físico, telefone ou domínio próprio inventados;
+- garantia de resultado, “100% seguro”, “impulsionado por IA” ou “inteligência artificial”;
+- promessa de prazo de resposta do suporte;
+- promessa de que o produto emite documentos fiscais, transmite declarações ou processa folha de pagamento;
+- promessa de verificação on-line em tempo real, revogação instantânea de clientes offline ou DRM inviolável.
+
+### 2.3 Escopo declarado com limites honestos
+
+Estes limites aparecem explicitamente no site (não apenas em letras miúdas):
+
+| Tema | O que o site diz |
+|---|---|
+| Fiscal | O controle fiscal é **gerencial**; o produto **não emite** NF-e, NFS-e ou NFC-e e não transmite declarações. Estimativas tributárias configuráveis estão sujeitas a validação profissional. |
+| Pessoas | Controle gerencial; **não é folha de pagamento** nem obrigações trabalhistas oficiais. |
+| Licença offline | Suspensão/revogação não se propagam automaticamente; valem após importação de nova licença/lista assinada ou reemissão. |
+| Modo compatibilidade | Planilhas sem macros/adaptadores exibem painel informativo sem verificação criptográfica; apps móveis não executam o agente. |
+| Proteção técnica | O licenciamento UOL é dissuasório/técnico; não impede cópia do arquivo nem substitui DRM robusto. |
+| Dashboards/DRE | Ferramentas gerenciais; não substituem contabilidade oficial nem profissional habilitado. |
+| Calculadoras | Ferramentas de apoio; não substituem contador, advogado ou profissional habilitado. |
+
+## 3. Dados, privacidade e segurança no conteúdo
+
+- O site não usa cookies, analytics, pixels, formulários, fontes ou scripts de terceiros. A única forma de contato é `mailto:`.
+- O texto da Política de Privacidade diferencia: (a) dados do site (nenhum coletado automaticamente; logs técnicos do provedor quando publicado), (b) dados enviados voluntariamente por e-mail, (c) dados do produto (locais, no dispositivo do usuário) e (d) dados de licença (titular, e-mail e hash do dispositivo).
+- Os mockups ilustrativos (`.mock` e `.sheet-mock`) são `aria-hidden="true"`, trazem o selo “Ilustrativo” e legenda informando que valores, nomes e situações são apenas exemplo visual. Nenhum dado pessoal real ou fictício identificável é usado.
+- Nenhum arquivo de captura inexistente é referenciado. Os pontos de captura usam comentários `SCREENSHOTS:START/END`.
+
+## 4. Minutas legais e revisão jurídica
+
+- `privacidade.html` e `termos.html` estão marcados no topo como **minuta informativa sujeita a revisão jurídica profissional**, tanto na interface (`.draft-banner`) quanto no rodapé do texto.
+- `LICENSE-PROPRIETARIA.md` também registra a necessidade de revisão jurídica profissional.
+- Pontos que a revisão jurídica deverá confirmar: bases legais da LGPD, prazos de retenção, canal/encarregado de dados, transferência internacional, foro competente, limitações de responsabilidade e alinhamento com o EULA do produto. Nenhum desses pontos foi tratado como definitivo.
+
+## 5. SEO e domínio
+
+- Não foi inventado domínio. Por isso não existem `canonical`, `og:url`, `sitemap.xml` nem `Sitemap:` em `robots.txt`.
+- `og:image` usa o logotipo local (`assets/img/brand/logo-com-tipografia.png`), conforme a orientação de usar apenas ativos locais.
+- O JSON-LD usa `Organization`, `WebSite` e `SoftwareApplication` (`applicationCategory: BusinessApplication`, `operatingSystem: Windows, Linux`), sem `offers`, `price` ou `aggregateRating`.
+
+## 6. Pendências de conteúdo
+
+1. Inserção de capturas reais (ver `docs/PLANEJAMENTO.md`).
+2. Domínio oficial e `sitemap.xml`.
+3. Revisão jurídica profissional.
+4. Validação, pelo proprietário, de qualquer detalhe adicional de produto que se queira destacar (nomes de abas, lista nominal das calculadoras, condições comerciais). Enquanto não validado, o texto permanece no nível de capacidade.
+5. Conferência final de versão comercial e ortografia antes da publicação.
+
+## 7. Como validar alterações de conteúdo
+
+```bash
+python3 scripts/check_site.py
+```
+
+O validador falha se: surgirem alegações proibidas no texto visível, houver preço em R$ fora de mockup oculto, faltar aviso de licença/e-mail/marca, houver links quebrados, descrições duplicadas, título fora de hierarquia, recursos externos, scripts inline, tokens ausentes ou placeholder de captura removido/alterado. Palavras como “certificado”, “depoimento” e “líder de mercado” são bloqueadas mesmo que surjam em texto novo — se um termo legítimo precisar ser usado, revise primeiro esta política e o próprio validador de forma consciente.

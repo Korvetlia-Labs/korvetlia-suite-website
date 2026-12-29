@@ -1,4 +1,5 @@
+# KORVETLIA SUITE — site institucional estático
+# Não há rastreamento, analytics ou publicidade neste site.
+# O sitemap será publicado quando o domínio oficial for definido (ver README.md e ROADMAP.md).
 User-agent: *
 Allow: /
-
-Sitemap: https://korvetlia-labs.github.io/korvetlia-suite-website/sitemap.xml

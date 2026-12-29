@@ -1,15 +1,32 @@
 {
-  "name": "Korvetlia Suite",
+  "name": "KORVETLIA SUITE",
   "short_name": "Korvetlia",
-  "description": "Presença institucional do Korvetlia Suite, por Korvetlia Labs.",
+  "description": "Software empresarial de gestão integrada baseado em planilhas eletrônicas. CRM, ERP, BI, financeiro, estoque e 45 calculadoras. Offline first.",
   "lang": "pt-BR",
-  "start_url": "./",
+  "dir": "ltr",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f6f7",
-  "theme_color": "#1d1e21",
+  "background_color": "#0A0B0E",
+  "theme_color": "#0A0B0E",
   "icons": [
-    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "assets/img/korvetlia-symbol-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

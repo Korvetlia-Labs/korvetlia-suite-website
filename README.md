@@ -1,74 +1,180 @@
-# Korvetlia Suite — website institucional
+# KORVETLIA SUITE — Website institucional
 
-Site público e estático do Korvetlia Suite, produto da Korvetlia Labs.
-O repositório do produto (`Korvetlia-Labs/korvetlia-suite`) é **privado**;
-este repositório contém apenas a presença institucional pública.
+Site institucional estático em português do Brasil para o **KORVETLIA SUITE**, software empresarial de gestão integrada baseado em planilhas eletrônicas (CRM, ERP, BI, dashboards, financeiro, comercial, estoque, 45 calculadoras empresariais e operação offline first).
 
-## Conteúdo
+- **Titularidade comercial:** Korvetlia
+- **Contato oficial:** jonathandebritolabs@gmail.com
+- **Aviso de licença:** `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
+- **Tecnologia:** HTML5 semântico + CSS + JavaScript vanilla, sem build, sem Node.js, sem dependências externas, sem CDN, sem telemetria.
 
-- `index.html` — página inicial (produto, recursos, plataformas, privacidade, distribuição).
-- `privacidade.html` — descrição técnica de privacidade.
-- `404.html` — página de erro do GitHub Pages.
-- `assets/` — CSS, JS e imagens derivadas da identidade oficial.
-- `scripts/check_site.py` — validação sem dependências (HTML, links locais,
-  acessibilidade básica, segredos).
-- `.github/workflows/pages.yml` — validação + publicação no GitHub Pages.
+> **Estado deste repositório:** site completo em conteúdo, aguardando (1) inserção de capturas de tela reais do produto, (2) definição do domínio oficial para gerar `sitemap.xml` e metadados absolutos e (3) revisão jurídica profissional das minutas legais. Nada foi publicado ou enviado a remotos.
 
-## Regras do site
+---
 
-- Não publicar código-fonte, modelos internos, credenciais, chaves ou
-  arquivos de configuração do Suite.
-- Não anunciar versões, downloads ou funcionalidades que não existam.
-- Não usar analytics, cookies, fontes externas ou scripts de terceiros.
-- Manter a identidade visual oficial em tons de cinza; o logo não deve ser
-  redesenhado (apenas redimensionado tecnicamente).
+## 1. Páginas
 
-## Desenvolvimento
+Todas as páginas ficam na raiz, em pt-BR, com conteúdo real e links relativos (funcionam via `file://` e em subdiretório):
 
-Pré-visualização local:
+| Página | Conteúdo |
+|---|---|
+| `index.html` | Página inicial: proposta de valor, módulos, integração, offline first, formatos, licenciamento, público e FAQ resumido |
+| `sobre.html` | O que é o produto, princípios, escopo (o que é / o que não é), titularidade e contato |
+| `funcionalidades.html` | Mapa das áreas cobertas, integrações, tabelas derivadas e limites de escopo |
+| `crm.html` | CRM: relacionamento, oportunidades e conversão em pedidos |
+| `erp.html` | ERP: operação integrada e fluxos entre áreas |
+| `financeiro.html` | Financeiro: receber, pagar, fluxo de caixa, DRE, comissões e limites fiscais |
+| `comercial.html` | Comercial e vendas: pedidos, itens, condições de pagamento e comissões |
+| `estoque.html` | Estoque: compras, vendas, produção, ajustes e `EST_SALDOS` |
+| `dashboards.html` | Dashboards e BI: dimensões, funcionamento e limites gerenciais |
+| `calculadoras.html` | 45 calculadoras empresariais: finalidade, integração e escopo |
+| `compatibilidade.html` | Formatos oficiais, matriz de ambientes e modo de compatibilidade simplificado |
+| `offline.html` | Offline First / Local First: privacidade, dados locais, backups e licença |
+| `licenciamento.html` | Licenciamento proprietário offline UOL: fluxo, regras, comandos e limites honestos |
+| `faq.html` | Perguntas frequentes (24 itens em `<details>/<summary>`) |
+| `documentacao.html` | Conteúdo documental do pacote comercial e como solicitá-lo |
+| `suporte.html` | Atendimento pelo e-mail oficial, o que enviar, substituição de dispositivo e limites |
+| `privacidade.html` | Política de Privacidade (minuta informativa, site estático sem rastreamento) |
+| `termos.html` | Termos de Uso do site e remissão ao EULA do produto (minuta informativa) |
+| `404.html` | Página de erro com atalhos de navegação (`noindex`) |
+
+Arquivos de apoio: `robots.txt`, `site.webmanifest`, `.nojekyll`, `assets/` e `docs/`.
+
+---
+
+## 2. Estrutura do repositório
+
+```text
+.
+├── index.html, sobre.html, funcionalidades.html, crm.html, erp.html,
+│   financeiro.html, comercial.html, estoque.html, dashboards.html,
+│   calculadoras.html, compatibilidade.html, offline.html, licenciamento.html,
+│   faq.html, documentacao.html, suporte.html, privacidade.html, termos.html,
+│   404.html                         # 19 páginas estáticas
+├── assets/
+│   ├── css/styles.css               # design system completo (tokens, componentes, responsivo)
+│   ├── js/main.js                   # menu acessível, submenu, ano, revelação no scroll
+│   └── img/
+│       ├── brand/                   # logos oficiais originais + tokens.json (NÃO ALTERAR)
+│       ├── favicon.ico, favicon.png, apple-touch-icon.png, icon-192.png, icon-512.png
+│       └── screenshots/             # vazio (.gitkeep); receberá apenas capturas reais do produto
+├── docs/
+│   ├── IDENTIDADE-VISUAL.md         # identidade oficial + implementação do design system
+│   ├── CONTEUDO-E-COMPLIANCE.md     # política de alegações, o que não é afirmado, pendências
+│   └── PLANEJAMENTO.md              # decisões, capturas pendentes, domínio/sitemap, publicação
+├── scripts/check_site.py            # validador estático (somente biblioteca padrão)
+├── .github/workflows/validate.yml   # CI apenas de validação (sem deploy, contents: read)
+├── robots.txt, site.webmanifest, .nojekyll, .gitignore
+├── README.md, CHANGELOG.md, ROADMAP.md, LICENSE-PROPRIETARIA.md
+```
+
+Não há etapa de build. Os arquivos HTML são o artefato final.
+
+---
+
+## 3. Pré-visualização local
+
+Qualquer servidor estático simples funciona. A partir da raiz do repositório:
 
 ```bash
 python3 -m http.server 8000
-# abra http://localhost:8000/
+# abra http://localhost:8000/index.html
 ```
 
-Validação:
+Também é possível abrir `index.html` diretamente no navegador (`file://`): todos os links, imagens, CSS e JS são relativos e locais.
+
+Para conferir o layout em tamanhos de tela diferentes, use as ferramentas de dispositivo do navegador (por exemplo, 390 px e 1440 px de largura) e teste o menu móvel pelo botão hambúrguer, com teclado (Tab, Enter, Escape e seta para baixo no submenu "Módulos").
+
+---
+
+## 4. Validação e integração contínua
 
 ```bash
 python3 scripts/check_site.py
 ```
 
-## Publicação
+O script usa **apenas a biblioteca padrão do Python** (sem `pip`, sem Node.js) e deve terminar com código de saída `0`. Ele verifica:
 
-O workflow `.github/workflows/pages.yml` roda a validação e publica somente
-os arquivos do site em `_site`. Requer o GitHub Pages configurado com
-"Source: GitHub Actions" no repositório.
+1. Existência das 19 páginas obrigatórias, dos documentos e dos assets; ausência de arquivos antigos (`pages.yml`, `CNAME`, `assets/css/style.css`).
+2. `<title>` e `meta description` únicos, `lang="pt-BR"`, viewport, `theme-color #0A0B0E`, Open Graph com logotipo local, ausência de `canonical`/`og:url` (domínio ainda não definido).
+3. Landmarks (`header`, `nav`, `main#conteudo`, `footer`), skip link, botão do menu com ARIA, links obrigatórios de navegação e rodapé, aviso de licença, e-mail oficial e marca em todas as páginas.
+4. Links internos e âncoras resolvidos para arquivos existentes, imagens com `alt` não vazio e dimensões, ausência de recursos externos (CDN, fontes, scripts, imagens).
+5. Conteúdo: sem lorem ipsum, sem marcadores de rascunho, sem alegações proibidas (clientes, prêmios, certificações, depoimentos, preços/planos inventados) e sem domínio inventado.
+6. Placeholders `<!-- SCREENSHOTS:START -->` … `<!-- SCREENSHOTS:END -->` em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html`, sem referências a capturas inexistentes.
+7. Acessibilidade estática: um único `<h1>`, hierarquia de títulos sem saltos, nomes acessíveis em links e botões, formulários rotulados, referências ARIA existentes, tabelas com `<th>` e `<caption>`.
+8. Segurança: sem `<style>` inline, sem atributos `style`, sem handlers `on*`, sem `javascript:`, sem script inline (exceto JSON-LD), sem iframes/objetos, sem padrões de rede/rastreamento em `main.js`.
+9. Tokens oficiais da marca presentes em `styles.css` com os valores de `assets/img/brand/tokens.json`, `prefers-reduced-motion`, `:focus-visible`, ausência de `@import`/`@font-face`/URLs externas em CSS e JS.
+10. `robots.txt`, `site.webmanifest`, `sitemap.xml` (ausente ou válido com URLs absolutas) e `.github/workflows/validate.yml` (apenas validação, `permissions: contents: read`, sem termos de publicação).
+11. Documentos `docs/CONTEUDO-E-COMPLIANCE.md`, `docs/PLANEJAMENTO.md`, `CHANGELOG.md`, `ROADMAP.md`, `LICENSE-PROPRIETARIA.md` e o próprio validador (imports somente da biblioteca padrão, via AST).
 
-URL publicada (Pages de projeto):
-`https://korvetlia-labs.github.io/korvetlia-suite-website/`.
+O workflow `.github/workflows/validate.yml` roda apenas `python3 scripts/check_site.py` em `push` para `main`, `pull_request` e `workflow_dispatch`. **Não há etapa de deploy, Pages ou publicação.**
 
-Os campos `canonical`, `og:url`, `og:image` e o `sitemap.xml` usam essa URL
-absoluta. Se um domínio próprio for adotado, atualize esses valores e o
-`robots.txt`.
+---
 
-## Licença
+## 5. Política de capturas de tela (screenshots)
 
-Conteúdo e marca © Korvetlia Labs. Todos os direitos reservados. O site é
-público para leitura; isso não concede licença sobre marca, textos ou
-imagens.
+- Os mockups atuais são **composições ilustrativas em CSS**, construídas a partir de recursos reais do produto, marcadas visualmente com o selo “Ilustrativo” e `aria-hidden="true"`. Eles não representam dados de clientes nem se passam por capturas de tela.
+- As capturas reais serão inseridas pela pessoa responsável nos pontos marcados com:
 
+  ```html
+  <!-- SCREENSHOTS:START
+       instruções...
+  -->
+  <!-- SCREENSHOTS:END -->
+  ```
 
-## Status da release
+  presentes em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html`.
+- Regras: usar somente capturas reais (workbook demo e License Manager demo), salvas em `assets/img/screenshots/`, com `alt` descritivo, `width`/`height` explícitos e `loading="lazy"` quando abaixo da dobra. Nunca usar imagens geradas por IA, mockups ou dados fictícios como se fossem capturas reais. Não referenciar arquivos antes de existirem.
+- Ao inserir capturas, rode `python3 scripts/check_site.py` novamente (o validador cobra que toda imagem exista e tenha `alt`).
 
-- **Versão estável atual: 1.0.0** (canal stable, release privada para
-  distribuição autorizada).
-- `v0.1.0` permanece como pré-release histórica.
+---
 
-Plataformas na release estável: Linux x86_64 (AppImage/DEB/RPM), Linux ARM64
-(AppImage; DEB/RPM com estrutura verificada) e Windows x64 (portátil e
-instalador). macOS, Android, iOS e Windows ARM64 **não** estão na release
-estável: faltam assinatura/notarização, keystore de produção ou validação.
+## 6. Política de publicação
 
-Este site público não publica executáveis nem links para arquivos privados;
-a distribuição é controlada. Os checksums ficam no `SHA256SUMS.txt` da
-release.
+- **Não publicar sem autorização expressa do proprietário do projeto.** Este repositório não deve ser enviado a remotos (`git push`), publicado em GitHub Pages, Netlify, Vercel, Cloudflare Pages ou qualquer outro serviço sem essa autorização.
+- O workflow de publicação automática do site antigo (`.github/workflows/pages.yml`) foi removido. Não recriar workflows de deploy, `CNAME` ou `gh-pages`. O único workflow permitido é o de validação.
+- Quando houver autorização de publicação, o domínio oficial deverá ser definido previamente para gerar `sitemap.xml` e metadados absolutos.
+
+### Domínio e sitemap (pendente)
+
+- O domínio oficial ainda não foi definido. Por isso **não há `sitemap.xml`**, nem `canonical`, `og:url` ou domínio em `robots.txt` — nada foi inventado.
+- Quando o domínio for definido (ex.: `https://www.exemplo-oficial.com.br/`):
+  1. gerar `sitemap.xml` com URLs absolutas para as 18 páginas indexáveis (excluir `404.html`);
+  2. adicionar `Sitemap: https://<domínio>/sitemap.xml` em `robots.txt`;
+  3. adicionar `<link rel="canonical">` e `og:url` absolutos em cada página;
+  4. atualizar `og:image` para URL absoluta;
+  5. rodar `python3 scripts/check_site.py` (o validador já aceita `sitemap.xml` quando válido e absolute).
+
+---
+
+## 7. Identidade visual e acessibilidade (resumo)
+
+- Paleta oficial grafite/preto + aço escovado/prata/cromado de `assets/img/brand/tokens.json`; cores semânticas apenas em estados funcionais discretos. Sem verde, azul ou roxo institucionais.
+- Fontes: pilha local (`"Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif`) e monoespaçada local para códigos. Nenhum download de fonte.
+- Logotipos originais preservados sem redesenho, distorção, recorte ou troca de cores:
+  - cabeçalho compacto: símbolo oficial + wordmark tipográfico em texto;
+  - hero da página inicial, seção Sobre e rodapé: logotipo completo com tipografia;
+  - favicon, apple-touch-icon e ícones do manifest: derivados do símbolo oficial com PIL, mantendo a proporção quadrada.
+- Acessibilidade: HTML semântico, skip link, foco visível (`:focus-visible`), contraste AA, menu móvel operável por teclado (ARIA + Escape), FAQ nativa em `<details>/<summary>`, `prefers-reduced-motion` respeitado. O conteúdo nunca depende de JS para aparecer.
+- O site não carrega cookies, analytics, pixels, fontes ou scripts de terceiros. O contato é feito exclusivamente por `mailto:`.
+
+Detalhes em [`docs/IDENTIDADE-VISUAL.md`](docs/IDENTIDADE-VISUAL.md) e [`docs/CONTEUDO-E-COMPLIANCE.md`](docs/CONTEUDO-E-COMPLIANCE.md).
+
+---
+
+## 8. Pendências conhecidas
+
+1. **Capturas de tela reais** do workbook e do License Manager nos quatro pontos marcados.
+2. **Domínio oficial** para `sitemap.xml`, `robots.txt`, `canonical`, `og:url` e `og:image` absolutos.
+3. **Revisão jurídica profissional** de `privacidade.html`, `termos.html` e `LICENSE-PROPRIETARIA.md`.
+4. Validação visual em Excel desktop (Windows) e LibreOffice Calc (Windows/Linux) reais antes de afirmar qualquer detalhe adicional de compatibilidade — o site já declara a matriz conforme o contrato do produto.
+5. Publicação: somente com autorização expressa (ver seção 6).
+
+---
+
+## 9. Contato e licença
+
+- **Korvetlia** — KORVETLIA SUITE
+- E-mail oficial: **jonathandebritolabs@gmail.com**
+- `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
+
+Consulte [`LICENSE-PROPRIETARIA.md`](LICENSE-PROPRIETARIA.md). Os logotipos e a identidade visual são de titularidade da Korvetlia e não podem ser redesenhados, alterados ou reutilizados sem autorização.
