@@ -37,7 +37,8 @@ ROOT = Path(__file__).resolve().parent.parent
 EMAIL = "jonathandebritolabs@gmail.com"
 LICENSE_NOTICE = "PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED."
 BRAND = "KORVETLIA SUITE"
-COMMERCIAL_PHRASE = "Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial."
+COMMERCIAL_PHRASE = "Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada."
+OLD_COMMERCIAL_PHRASE = "Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial."
 
 REQUIRED_PAGES = [
     "index.html", "sobre.html", "funcionalidades.html", "crm.html", "erp.html",
@@ -829,8 +830,37 @@ def main():
             continue
         rep.check(COMMERCIAL_PHRASE in footer.text(), fail_msg=f"{name}: frase comercial obrigatória ausente no rodapé")
         rep.check("®" not in body.visible_text(), fail_msg=f"{name}: uso de símbolo de marca registrada ® sem confirmação")
+        rep.check(OLD_COMMERCIAL_PHRASE not in raw[name], fail_msg=f"{name}: frase comercial antiga ainda presente")
+        vis_low = body.visible_text().lower()
+        for bad in ("perpétua", "perpétuo", "modalidade temporária"):
+            rep.check(bad not in vis_low, fail_msg=f"{name}: termo incompatível com a licença vitalícia vigente: '{bad}'")
     for name in ("index.html", "licenciamento.html", "faq.html", "sobre.html"):
         rep.check(COMMERCIAL_PHRASE in doms[name].find("main").text(), fail_msg=f"{name}: frase comercial obrigatória ausente no conteúdo principal")
+    # Condição comercial oficial: pagamento único, licença vitalícia, sem recorrência, direitos e serviços separados
+    lic_body = doms["licenciamento.html"].find("main").text().lower()
+    for term in (
+        "pagamento único", "licença vitalícia", "vitalícia, sem prazo de expiração",
+        "mensalidade", "anuidade", "renovação", "cobrança recorrente",
+        "não significa ausência de preço", "limites de utilização",
+        "direito vitalício de utilização", "atualizações do produto", "correções de segurança",
+        "novas funcionalidades", "grandes atualizações de versão", "suporte técnico",
+        "manutenção", "compatibilidade com novos sistemas operacionais", "downloads e recuperação",
+        "não pode ser reduzida, restringida ou retirada unilateralmente",
+    ):
+        rep.check(term in lic_body, fail_msg=f"licenciamento.html: condição comercial/serviços sem o termo '{term}'")
+    faq_body = doms["faq.html"].find("main").text().lower()
+    for term in ("pagamento único", "vitalícia, sem prazo de expiração", "mensalidade", "anuidade", "renovação", "não significa ausência de preço", "valor total exato"):
+        rep.check(term in faq_body, fail_msg=f"faq.html: política comercial/licença sem o termo '{term}'")
+    idx_body = doms["index.html"].find("main").text().lower()
+    for term in ("pagamento único", "licença vitalícia", "sem mensalidade, anuidade ou renovação obrigatória"):
+        rep.check(term in idx_body, fail_msg=f"index.html: política comercial/licença sem o termo '{term}'")
+    termos_body = doms["termos.html"].find("main").text().lower()
+    for term in ("vitalícia", "pagamento único", "valor total negociado", "antes da aceitação"):
+        rep.check(term in termos_body, fail_msg=f"termos.html: política comercial/licença sem o termo '{term}'")
+    sobre_body = doms["sobre.html"].find("main").text().lower()
+    rep.check("pagamento único" in sobre_body and "vitalícia" in sobre_body, fail_msg="sobre.html: não informa pagamento único/licença vitalícia")
+    docu_body = doms["documentacao.html"].find("main").text().lower()
+    rep.check("pagamento único" in docu_body and "vitalíc" in docu_body, fail_msg="documentacao.html: não informa pagamento único/licença vitalícia")
     priv_text = doms["privacidade.html"].find("main").text()
     for term in ("LGPD", "Encarregado", "DADO NÃO INFORMADO", "cookies", "transferência internacional", "retenção"):
         rep.check(term.lower() in priv_text.lower(), fail_msg=f"privacidade.html: seção de privacidade/LGPD sem o termo '{term}'")

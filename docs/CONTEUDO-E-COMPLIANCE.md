@@ -95,9 +95,21 @@ O validador falha se: surgirem alegações proibidas no texto visível, houver p
 
 ## Atualização do Prompt Zero (29/12/2026)
 
-- **Frase comercial vinculante:** “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.” consta do rodapé de todas as páginas e dos conteúdos principais de `index.html`, `licenciamento.html`, `faq.html` e `sobre.html`, verificada pelo validador (seção 12). Continua vedado publicar preço, plano, mensalidade, desconto, prazo de teste ou condição comercial fechada.
+- **Frase comercial vinculante:** “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.” consta do rodapé de todas as páginas e dos conteúdos principais de `index.html`, `licenciamento.html`, `faq.html` e `sobre.html`, verificada pelo validador (seção 12). Continua vedado publicar preço, plano, mensalidade, desconto, prazo de teste ou condição comercial fechada.
 - **Licença compartilhada:** `licenciamento.html` informa que a licença é do produto `korvetlia-suite` e abrange planilhas, CLI e Dashboard no dispositivo licenciado, sem nova compra por interface.
 - **LGPD/privacidade:** `privacidade.html` e `termos.html` identificam controlador e Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]`, com canal provisório pelo e-mail oficial; descrevem dados locais, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição. Nenhuma conformidade integral é afirmada.
 - **Sem registro de marca/software:** o site não usa ® nem afirma registro de marca ou de software; o relatório preliminar de pesquisa de marca consta do repositório do produto.
 - **Documentos legais:** `documentacao.html` lista as famílias de minutas (privacidade, jurídico, comercial, propriedade intelectual/SBOM, segurança) sem apresentá-las como aprovadas.
 - **Validador:** seção 12 do `scripts/check_site.py` cobre esses pontos. Qualquer novo texto que mencione “registro”, “certificado” ou “®” deve ser avaliado antes de publicar (o bloqueio de “certificado” permanece por alegações comerciais enganosas).
+
+---
+
+## Condição comercial oficial — pagamento único e licença vitalícia (29/12/2026)
+
+- **Modelo comercial:** pagamento único pelo licenciamento contratado + licença de uso vitalícia, sem prazo de expiração. Vedado criar assinatura, mensalidade, anuidade, renovação periódica obrigatória, cobrança recorrente, planos ou pacotes comerciais, ou modalidade de atualização paga não autorizada.
+- **Frase obrigatória:** “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.” presente no rodapé das 19 páginas e nos conteúdos principais de `index.html`, `licenciamento.html`, `faq.html` e `sobre.html`; a frase anterior foi removida.
+- **Política de preços:** sem preço público fixo e sem tabela obrigatória; o valor total exato e as condições de pagamento constam da proposta antes da aceitação e do contrato. A ausência de tabela pública não significa ausência de preço.
+- **Licença compartilhada:** a licença vitalícia abrange interfaces/componentes incluídos na contratação, respeitados os limites de dispositivos e utilização acordados na proposta/contrato.
+- **Direitos x serviços:** o site lista separadamente direito vitalício de utilização, atualizações do produto, correções de segurança, novas funcionalidades, grandes atualizações de versão, suporte técnico, manutenção, compatibilidade com novos sistemas operacionais e disponibilidade dos downloads/procedimentos de recuperação. A licença vitalícia não implica suporte/manutenção/novas funcionalidades automáticos para sempre; a inclusão depende da oferta aceita e o que foi incluído não pode ser reduzido, restringido ou retirado unilateralmente. Qualquer condição adicional deve ser informada antes da contratação.
+- **Validador:** seção 12 do `scripts/check_site.py` cobre a frase, a ausência de termos conflitantes e os nove itens de direitos/serviços. Total: 17.490 verificações, 0 falhas.
+- **Pendências:** valores específicos de cada proposta são definidos individualmente pelo proprietário (não publicados); revisão jurídica profissional, dados cadastrais, domínio/sitemap e autorização de deploy continuam pendentes.

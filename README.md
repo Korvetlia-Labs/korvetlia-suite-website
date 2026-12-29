@@ -182,10 +182,22 @@ Consulte [`LICENSE-PROPRIETARIA.md`](LICENSE-PROPRIETARIA.md). Os logotipos e a 
 
 ## Atualização do Prompt Zero (29/12/2026)
 
-- **Frase comercial obrigatória** no rodapé de todas as páginas e nos CTAs principais: “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.” Não há preço, plano ou condição comercial fixa publicada.
+- **Frase comercial obrigatória** no rodapé de todas as páginas e nos CTAs principais: “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.” Não há preço, plano ou condição comercial fixa publicada.
 - **Licença compartilhada entre interfaces** explicitada em `licenciamento.html`: a licença é do produto `korvetlia-suite` e abrange planilhas, CLI e Dashboard no Dispositivo licenciado, sem nova compra por interface.
 - **Privacidade/LGPD**: `privacidade.html` atualizada com identificação do controlador e do Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]` (canal provisório pelo e-mail oficial), dados locais do Dashboard, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição.
 - **Termos**: `termos.html` com a frase comercial, placeholders de controlador/DPO e remissão às minutas.
 - **Documentos legais**: `documentacao.html` ganhou a seção “Documentos legais, privacidade e propriedade intelectual”, listando as famílias de minutas (privacidade, termos/licenciamento, comercial, PI/SBOM, segurança) sem afirmar aprovação ou registro de marca/software.
 - **Validador** `scripts/check_site.py`: nova seção 12 verifica a frase comercial no rodapé e no conteúdo principal, ausência de símbolo ® e de afirmação de registro, termos de LGPD/DPO e a seção de documentos legais. Nenhum recurso externo, cookie ou script de terceiros foi adicionado.
 - **Pendências mantidas**: revisão jurídica profissional, dados cadastrais, domínio oficial/sitemap e autorização expressa para publicação/deploy.
+
+---
+
+## Atualização — Condição comercial oficial: pagamento único e licença vitalícia (29/12/2026)
+
+- **Pagamento único + licença vitalícia:** o cliente realiza um único pagamento pelo licenciamento contratado e recebe licença de uso vitalícia, sem prazo de expiração, respeitados os limites acordados. Não há mensalidade, anuidade, renovação periódica obrigatória nem cobrança recorrente para continuar utilizando a licença.
+- **Frase comercial obrigatória no site:** “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.” aplicada no rodapé das 19 páginas e nos conteúdos principais de `index.html`, `licenciamento.html`, `faq.html` e `sobre.html`.
+- **Política de preços:** não há preço público fixo nem tabela obrigatória; o valor total exato e as condições de pagamento são informados na proposta antes da aceitação e registrados no contrato. A ausência de tabela pública não significa ausência de preço na contratação.
+- **Direitos vitalícios x serviços:** `licenciamento.html` e `faq.html` documentam separadamente direito vitalício de utilização, atualizações do produto, correções de segurança, novas funcionalidades, grandes atualizações de versão, suporte técnico, manutenção, compatibilidade com novos sistemas operacionais e disponibilidade dos downloads/procedimentos de recuperação. A licença vitalícia não cria obrigação automática de suporte/manutenção/novas funcionalidades para sempre; o que for incluído na oferta aceita não pode ser reduzido, restringido ou retirado unilateralmente.
+- **Removido o termo “perpétua/temporária”** das páginas do site; a modalidade vigente é licença vitalícia sem expiração.
+- **Validador (`scripts/check_site.py`):** seção 12 ampliada para 206 verificações, incluindo a nova frase, ausência da frase antiga e de termos de licença temporária/perpétua, pagamento único/licença vitalícia e os nove itens de direitos/serviços. Resultado: **19 páginas, 17.490 verificações, 0 falhas**.
+- **Pendências mantidas:** valor de cada proposta definido individualmente pelo proprietário; revisão jurídica; dados cadastrais; domínio/sitemap; autorização expressa para deploy.

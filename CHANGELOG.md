@@ -6,7 +6,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Alterado
 
-- Rodapé de todas as 19 páginas com a frase comercial obrigatória: “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.”
+- Rodapé de todas as 19 páginas com a frase comercial obrigatória: “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.”
 - `index.html`, `licenciamento.html`, `faq.html` e `sobre.html` com a mesma frase nos conteúdos principais, mantendo a ausência de preços, planos ou condições fixas.
 - `licenciamento.html`: cartão de vínculo esclarece que a licença é compartilhada entre as interfaces do produto (planilhas, CLI e Dashboard) no dispositivo licenciado, sem nova compra por interface.
 - `privacidade.html`: identificação do controlador e do Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]` (canal provisório pelo e-mail oficial), banco local do Dashboard, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição.
@@ -18,6 +18,21 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ### Pendências
 
 - Revisão jurídica profissional das minutas; preenchimento de dados cadastrais; definição de domínio oficial/sitemap; autorização expressa para publicação/deploy. Nenhum deploy foi realizado.
+
+## [2026-12-29] — Condição comercial oficial: pagamento único e licença vitalícia (não publicado)
+
+### Alterado
+
+- **Frase comercial obrigatória** substituída em todas as páginas e nos documentos: “Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.”
+- **`licenciamento.html`:** removida a menção a licença perpétua/temporária; modalidade vigente é licença vitalícia, sem prazo de expiração, mediante pagamento único, sem mensalidade, anuidade, renovação obrigatória ou cobrança recorrente. Nova seção “Pagamento único e licença vitalícia” e cards separados para direito vitalício de utilização, atualizações do produto, correções de segurança, novas funcionalidades, grandes atualizações de versão, suporte técnico, manutenção, compatibilidade com novos sistemas operacionais e downloads/recuperação, com ressalva de que a inclusão depende da oferta aceita e não pode ser retirada unilateralmente.
+- **`faq.html`:** pergunta sobre licença atualizada para vitalícia/mensalidade/renovação; novo item sobre o que está incluído além do direito de uso; resposta de preço com valor total exato na proposta, pagamento único e ausência de tabela pública.
+- **`index.html`, `sobre.html`, `termos.html`, `documentacao.html` e CTAs:** textos atualizados com pagamento único, licença vitalícia e política de preços; `termos.html` registra valor total negociado antes da aceitação.
+- **`scripts/check_site.py`:** nova frase comercial, bloqueio da frase antiga e de “perpétua/modalidade temporária”, verificações de pagamento único/licença vitalícia e dos nove itens de direitos/serviços (seção 12 com 206 verificações).
+- **Documentação do site** (`README.md`, `CHANGELOG.md`, `docs/CONTEUDO-E-COMPLIANCE.md`) atualizada.
+
+### Evidência
+
+- `python3 scripts/check_site.py` → **OK — 19 páginas, 17.490 verificações, 0 falhas**.
 
 ## [Não lançado] — pendências de publicação
 
