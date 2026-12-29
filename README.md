@@ -201,3 +201,14 @@ Consulte [`LICENSE-PROPRIETARIA.md`](LICENSE-PROPRIETARIA.md). Os logotipos e a 
 - **Removido o termo “perpétua/temporária”** das páginas do site; a modalidade vigente é licença vitalícia sem expiração.
 - **Validador (`scripts/check_site.py`):** seção 12 ampliada para 206 verificações, incluindo a nova frase, ausência da frase antiga e de termos de licença temporária/perpétua, pagamento único/licença vitalícia e os nove itens de direitos/serviços. Resultado: **19 páginas, 17.490 verificações, 0 falhas**.
 - **Pendências mantidas:** valor de cada proposta definido individualmente pelo proprietário; revisão jurídica; dados cadastrais; domínio/sitemap; autorização expressa para deploy.
+
+---
+
+## Atualização — Atualizações vitalícias e gratuitas do mesmo produto (29/12/2026)
+
+- **Regra vinculante:** durante toda a vigência da licença, o licenciado tem direito vitalício e gratuito a **todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE efetivamente desenvolvidas e oficialmente disponibilizadas**, sem pagamento adicional — incluindo correções e atualizações de segurança, melhorias e novas funcionalidades, novas releases e versões principais, evoluções das planilhas ODS/XLSX, do Dashboard desktop/mobile e dos demais componentes oficiais.
+- **Mesmo produto:** mudança de numeração, arquitetura, interface ou tecnologia não é considerada automaticamente um produto novo; produtos independentes que não sejam evoluções do KORVETLIA SUITE não estão automaticamente incluídos.
+- **Sem obrigação de desenvolvimento/periodicidade:** não há periodicidade ou quantidade mínima de atualizações; a Korvetlia não assume obrigação de desenvolver novas funcionalidades ou lançar versões continuamente. Sem novas atualizações, o cliente continua podendo usar a última versão licenciada, sem expiração da licença pelo decurso do tempo.
+- **Serviços separados:** o direito às atualizações não implica contratação automática de suporte técnico personalizado, consultoria, treinamento ou desenvolvimento sob encomenda; manutenção contratada também não é automática.
+- **Páginas atualizadas:** `licenciamento.html` (nova seção de atualizações vitalícias e gratuitas e cards de direitos/serviços), `faq.html`, `index.html`, `termos.html`, `sobre.html`, `documentacao.html` e CTAs. O validador (`scripts/check_site.py`, seção 12) foi ampliado para 224 verificações na seção. **Resultado: 19 páginas, 17.508 verificações, 0 falhas.**
+- **Pendências mantidas:** valor de cada proposta, revisão jurídica, dados cadastrais, domínio/sitemap e autorização de deploy.

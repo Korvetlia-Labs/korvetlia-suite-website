@@ -19,6 +19,15 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 - Revisão jurídica profissional das minutas; preenchimento de dados cadastrais; definição de domínio oficial/sitemap; autorização expressa para publicação/deploy. Nenhum deploy foi realizado.
 
+## [2026-12-29] — Atualizações vitalícias e gratuitas do mesmo produto (não publicado)
+
+### Alterado
+
+- **`licenciamento.html`:** seção de direitos atualizada — a licença inclui direito vitalício e gratuito a todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE efetivamente desenvolvidas e oficialmente disponibilizadas, sem pagamento adicional (correções/segurança, melhorias, novas funcionalidades, novas releases/versões principais, ODS/XLSX, Dashboard desktop/mobile e demais componentes oficiais). Inclui regras de “mesmo produto” (numeração/arquitetura/interface/tecnologia não cria automaticamente produto novo), exclusão de produtos independentes, ausência de obrigação de desenvolvimento/periodicidade/quantidade mínima, continuidade de uso da última versão e separação de suporte personalizado/manutenção/consultoria/treinamento/desenvolvimento sob encomenda.
+- **`faq.html`, `index.html`, `termos.html`, `sobre.html`, `documentacao.html` e CTAs:** textos atualizados para refletir as atualizações vitalícias e gratuitas; removida a redação que condicionava atualizações à oferta aceita.
+- **`scripts/check_site.py`:** seção 12 ampliada para 224 verificações, incluindo termos obrigatórios das atualizações gratuitas e regras de mesmo produto/serviços separados. Resultado: **19 páginas, 17.508 verificações, 0 falhas**.
+- **Documentação do site** (`README.md`, `CHANGELOG.md`, `docs/CONTEUDO-E-COMPLIANCE.md`) atualizada.
+
 ## [2026-12-29] — Condição comercial oficial: pagamento único e licença vitalícia (não publicado)
 
 ### Alterado

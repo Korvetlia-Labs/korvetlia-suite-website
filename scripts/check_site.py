@@ -845,22 +845,27 @@ def main():
         "direito vitalício de utilização", "atualizações do produto", "correções de segurança",
         "novas funcionalidades", "grandes atualizações de versão", "suporte técnico",
         "manutenção", "compatibilidade com novos sistemas operacionais", "downloads e recuperação",
-        "não pode ser reduzida, restringida ou retirada unilateralmente",
+        "não pode ser reduzido, restringido ou retirado unilateralmente",
+        "atualizações vitalícias e gratuitas", "sem pagamento adicional", "efetivamente desenvolvidas",
+        "periodicidade ou quantidade mínima", "não assume obrigação de desenvolver",
+        "mudança de numeração", "produtos independentes",
+        "não implica contratação automática de suporte técnico personalizado",
+        "consultoria, treinamento ou desenvolvimento sob encomenda",
     ):
         rep.check(term in lic_body, fail_msg=f"licenciamento.html: condição comercial/serviços sem o termo '{term}'")
     faq_body = doms["faq.html"].find("main").text().lower()
-    for term in ("pagamento único", "vitalícia, sem prazo de expiração", "mensalidade", "anuidade", "renovação", "não significa ausência de preço", "valor total exato"):
+    for term in ("pagamento único", "vitalícia, sem prazo de expiração", "mensalidade", "anuidade", "renovação", "não significa ausência de preço", "valor total exato", "atualizações vitalícias e gratuitas", "sem pagamento adicional", "periodicidade ou quantidade mínima", "mudança de numeração", "produtos independentes", "suporte técnico personalizado"):
         rep.check(term in faq_body, fail_msg=f"faq.html: política comercial/licença sem o termo '{term}'")
     idx_body = doms["index.html"].find("main").text().lower()
-    for term in ("pagamento único", "licença vitalícia", "sem mensalidade, anuidade ou renovação obrigatória"):
+    for term in ("pagamento único", "licença vitalícia", "sem mensalidade, anuidade ou renovação obrigatória", "atualizações vitalícias e gratuitas"):
         rep.check(term in idx_body, fail_msg=f"index.html: política comercial/licença sem o termo '{term}'")
     termos_body = doms["termos.html"].find("main").text().lower()
-    for term in ("vitalícia", "pagamento único", "valor total negociado", "antes da aceitação"):
+    for term in ("vitalícia", "pagamento único", "valor total negociado", "antes da aceitação", "atualizações vitalícias e gratuitas", "sem pagamento adicional"):
         rep.check(term in termos_body, fail_msg=f"termos.html: política comercial/licença sem o termo '{term}'")
     sobre_body = doms["sobre.html"].find("main").text().lower()
-    rep.check("pagamento único" in sobre_body and "vitalícia" in sobre_body, fail_msg="sobre.html: não informa pagamento único/licença vitalícia")
+    rep.check("pagamento único" in sobre_body and "vitalícia" in sobre_body and "atualizações vitalícias" in sobre_body, fail_msg="sobre.html: não informa pagamento único/licença vitalícia/atualizações vitalícias")
     docu_body = doms["documentacao.html"].find("main").text().lower()
-    rep.check("pagamento único" in docu_body and "vitalíc" in docu_body, fail_msg="documentacao.html: não informa pagamento único/licença vitalícia")
+    rep.check("pagamento único" in docu_body and "vitalíc" in docu_body and "atualizações vitalícias" in docu_body, fail_msg="documentacao.html: não informa pagamento único/licença vitalícia/atualizações vitalícias")
     priv_text = doms["privacidade.html"].find("main").text()
     for term in ("LGPD", "Encarregado", "DADO NÃO INFORMADO", "cookies", "transferência internacional", "retenção"):
         rep.check(term.lower() in priv_text.lower(), fail_msg=f"privacidade.html: seção de privacidade/LGPD sem o termo '{term}'")
