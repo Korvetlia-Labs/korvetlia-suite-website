@@ -177,3 +177,15 @@ Detalhes em [`docs/IDENTIDADE-VISUAL.md`](docs/IDENTIDADE-VISUAL.md) e [`docs/CO
 - `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
 
 Consulte [`LICENSE-PROPRIETARIA.md`](LICENSE-PROPRIETARIA.md). Os logotipos e a identidade visual são de titularidade da Korvetlia e não podem ser redesenhados, alterados ou reutilizados sem autorização.
+
+---
+
+## Atualização do Prompt Zero (29/12/2026)
+
+- **Frase comercial obrigatória** no rodapé de todas as páginas e nos CTAs principais: “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.” Não há preço, plano ou condição comercial fixa publicada.
+- **Licença compartilhada entre interfaces** explicitada em `licenciamento.html`: a licença é do produto `korvetlia-suite` e abrange planilhas, CLI e Dashboard no Dispositivo licenciado, sem nova compra por interface.
+- **Privacidade/LGPD**: `privacidade.html` atualizada com identificação do controlador e do Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]` (canal provisório pelo e-mail oficial), dados locais do Dashboard, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição.
+- **Termos**: `termos.html` com a frase comercial, placeholders de controlador/DPO e remissão às minutas.
+- **Documentos legais**: `documentacao.html` ganhou a seção “Documentos legais, privacidade e propriedade intelectual”, listando as famílias de minutas (privacidade, termos/licenciamento, comercial, PI/SBOM, segurança) sem afirmar aprovação ou registro de marca/software.
+- **Validador** `scripts/check_site.py`: nova seção 12 verifica a frase comercial no rodapé e no conteúdo principal, ausência de símbolo ® e de afirmação de registro, termos de LGPD/DPO e a seção de documentos legais. Nenhum recurso externo, cookie ou script de terceiros foi adicionado.
+- **Pendências mantidas**: revisão jurídica profissional, dados cadastrais, domínio oficial/sitemap e autorização expressa para publicação/deploy.

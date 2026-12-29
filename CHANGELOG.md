@@ -2,6 +2,23 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-29] — Atualização do Prompt Zero (governança, jurídico e comercial; não publicado)
+
+### Alterado
+
+- Rodapé de todas as 19 páginas com a frase comercial obrigatória: “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.”
+- `index.html`, `licenciamento.html`, `faq.html` e `sobre.html` com a mesma frase nos conteúdos principais, mantendo a ausência de preços, planos ou condições fixas.
+- `licenciamento.html`: cartão de vínculo esclarece que a licença é compartilhada entre as interfaces do produto (planilhas, CLI e Dashboard) no dispositivo licenciado, sem nova compra por interface.
+- `privacidade.html`: identificação do controlador e do Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]` (canal provisório pelo e-mail oficial), banco local do Dashboard, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição.
+- `termos.html`: frase comercial, placeholders de controlador/DPO e remissão às minutas.
+- `documentacao.html`: nova seção “Documentos legais, privacidade e propriedade intelectual”.
+- `scripts/check_site.py`: seção 12 com verificações de frase comercial, ausência de ® e de afirmação de registro de marca/software, termos de LGPD/DPO e seção de documentos legais.
+- `README.md` e `docs/CONTEUDO-E-COMPLIANCE.md` atualizados com as regras desta etapa.
+
+### Pendências
+
+- Revisão jurídica profissional das minutas; preenchimento de dados cadastrais; definição de domínio oficial/sitemap; autorização expressa para publicação/deploy. Nenhum deploy foi realizado.
+
 ## [Não lançado] — pendências de publicação
 
 - Capturas de tela reais do produto incorporadas em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html` (workbook de demonstração e License Manager, com dados fictícios identificados).

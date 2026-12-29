@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EMAIL = "jonathandebritolabs@gmail.com"
 LICENSE_NOTICE = "PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED."
 BRAND = "KORVETLIA SUITE"
+COMMERCIAL_PHRASE = "Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial."
 
 REQUIRED_PAGES = [
     "index.html", "sobre.html", "funcionalidades.html", "crm.html", "erp.html",
@@ -817,6 +818,35 @@ def main():
             imported.add(node.module.split(".")[0])
     non_std = sorted(m for m in imported if m not in sys.stdlib_module_names)
     rep.check(not non_std, fail_msg=f"check_site.py: dependências fora da biblioteca padrão: {', '.join(non_std)}")
+
+    # ------------------------------------------------------------------
+    rep.start("12. Regras comerciais e jurídicas do Prompt Zero")
+    for name in sorted(raw):
+        doc = doms[name]
+        footer = doc.find("footer")
+        body = doc.find("body")
+        if footer is None or body is None:
+            continue
+        rep.check(COMMERCIAL_PHRASE in footer.text(), fail_msg=f"{name}: frase comercial obrigatória ausente no rodapé")
+        rep.check("®" not in body.visible_text(), fail_msg=f"{name}: uso de símbolo de marca registrada ® sem confirmação")
+    for name in ("index.html", "licenciamento.html", "faq.html", "sobre.html"):
+        rep.check(COMMERCIAL_PHRASE in doms[name].find("main").text(), fail_msg=f"{name}: frase comercial obrigatória ausente no conteúdo principal")
+    priv_text = doms["privacidade.html"].find("main").text()
+    for term in ("LGPD", "Encarregado", "DADO NÃO INFORMADO", "cookies", "transferência internacional", "retenção"):
+        rep.check(term.lower() in priv_text.lower(), fail_msg=f"privacidade.html: seção de privacidade/LGPD sem o termo '{term}'")
+    termos_text = doms["termos.html"].find("main").text()
+    for term in ("DADO NÃO INFORMADO", "Encarregado", "proposta"):
+        rep.check(term.lower() in termos_text.lower(), fail_msg=f"termos.html: conteúdo sem o termo '{term}'")
+    lic_text = doms["licenciamento.html"].find("main").text().lower()
+    rep.check("compartilhada entre as interfaces" in lic_text, fail_msg="licenciamento.html: não explicita a licença compartilhada entre interfaces")
+    docu_text = doms["documentacao.html"].find("main").text()
+    for term in ("Documentos legais", "Política de Privacidade", "Termos de Uso", "Licenciamento", "minutas"):
+        rep.check(term.lower() in docu_text.lower(), fail_msg=f"documentacao.html: seção de documentos legais sem '{term}'")
+    # Nenhuma afirmação de registro de marca/software
+    for name in sorted(raw):
+        vis = doms[name].find("body").visible_text().lower()
+        rep.check("marca registrada" not in vis, fail_msg=f"{name}: afirmação de marca registrada sem evidência")
+        rep.check("registro de software" not in vis and "software registrado" not in vis, fail_msg=f"{name}: afirmação de registro de software sem evidência")
 
     # ------------------------------------------------------------------
     print("\nResumo por seção:")

@@ -90,3 +90,14 @@ python3 scripts/check_site.py
 ```
 
 O validador falha se: surgirem alegações proibidas no texto visível, houver preço em R$ fora de mockup oculto, faltar aviso de licença/e-mail/marca, houver links quebrados, descrições duplicadas, título fora de hierarquia, recursos externos, scripts inline, tokens ausentes ou placeholder de captura removido/alterado. Palavras como “certificado”, “depoimento” e “líder de mercado” são bloqueadas mesmo que surjam em texto novo — se um termo legítimo precisar ser usado, revise primeiro esta política e o próprio validador de forma consciente.
+
+---
+
+## Atualização do Prompt Zero (29/12/2026)
+
+- **Frase comercial vinculante:** “Licenciamento e condições comerciais definidos mediante negociação. Solicite uma proposta comercial.” consta do rodapé de todas as páginas e dos conteúdos principais de `index.html`, `licenciamento.html`, `faq.html` e `sobre.html`, verificada pelo validador (seção 12). Continua vedado publicar preço, plano, mensalidade, desconto, prazo de teste ou condição comercial fechada.
+- **Licença compartilhada:** `licenciamento.html` informa que a licença é do produto `korvetlia-suite` e abrange planilhas, CLI e Dashboard no dispositivo licenciado, sem nova compra por interface.
+- **LGPD/privacidade:** `privacidade.html` e `termos.html` identificam controlador e Encarregado (DPO) como `[PREENCHER — DADO NÃO INFORMADO]`, com canal provisório pelo e-mail oficial; descrevem dados locais, identificador app-scoped no mobile, transferência internacional (provedores de e-mail/hospedagem e GitHub) e retenção em definição. Nenhuma conformidade integral é afirmada.
+- **Sem registro de marca/software:** o site não usa ® nem afirma registro de marca ou de software; o relatório preliminar de pesquisa de marca consta do repositório do produto.
+- **Documentos legais:** `documentacao.html` lista as famílias de minutas (privacidade, jurídico, comercial, propriedade intelectual/SBOM, segurança) sem apresentá-las como aprovadas.
+- **Validador:** seção 12 do `scripts/check_site.py` cobre esses pontos. Qualquer novo texto que mencione “registro”, “certificado” ou “®” deve ser avaliado antes de publicar (o bloqueio de “certificado” permanece por alegações comerciais enganosas).
