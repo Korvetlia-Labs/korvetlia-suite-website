@@ -1,6 +1,6 @@
 # Planejamento — Website KORVETLIA SUITE
 
-Documento vivo com decisões de projeto, pontos de captura de tela pendentes, política de publicação e registro de validação. Última atualização: 2026-12-29.
+Documento vivo com decisões de projeto, registro das capturas de tela reais incorporadas, política de publicação e registro de validação. Última atualização: 2026-12-29.
 
 ## 1. Contexto e objetivo
 
@@ -28,9 +28,9 @@ Restrições observadas: não publicar, não fazer push, não alterar remotos, n
 | D14 | **CI apenas de validação** (`.github/workflows/validate.yml`), `permissions: contents: read`, sem etapas de publicação. | Substitui o antigo `pages.yml`; atende à política de não publicar sem autorização. |
 | D15 | **Links relativos com `.html` explícito** em todas as páginas. | Funciona em `file://`, em servidor local e em subdiretório, sem regras de reescrita. |
 
-## 3. Capturas de tela reais — pendência principal
+## 3. Capturas de tela reais — incorporadas
 
-As capturas reais do produto **ainda não foram inseridas** e são a principal pendência de conteúdo. Os pontos de inserção estão marcados com comentários HTML:
+As capturas reais do produto **foram inseridas** (workbook de demonstração e License Manager, com dados fictícios nas legendas), mantendo os comentários HTML de marcação:
 
 | Arquivo | Contexto do marcador | Capturas recomendadas (reais) |
 |---|---|---|
@@ -49,7 +49,7 @@ Formato dos marcadores:
 <!-- SCREENSHOTS:END -->
 ```
 
-Regras ao inserir:
+Regras aplicadas (capturas já inseridas):
 1. Salvar as imagens em `assets/img/screenshots/` (criar o diretório), com nomes descritivos em minúsculas (ex.: `dashboard-financeiro.png`).
 2. Usar `<figure>` + `<img>` com `alt` descritivo real, `width`/`height` explícitos, `loading="lazy"` e `<figcaption>` quando ajudar; nunca deixar `src` apontando para arquivo inexistente.
 3. Capturas do License Manager não devem expor dados pessoais reais de titulares, chaves privadas ou segredos; usar dados de demonstração.
@@ -91,7 +91,6 @@ Regras ao inserir:
 
 | Prioridade | Pendência | Responsável sugerido |
 |---|---|---|
-| Alta | Inserir capturas de tela reais nos 4 pontos marcados | Proprietário do produto + website |
 | Alta | Revisão jurídica profissional de `privacidade.html`, `termos.html` e `LICENSE-PROPRIETARIA.md` | Assessoria jurídica |
 | Alta | Definir domínio oficial e gerar `sitemap.xml`, `canonical`, `og:url`, `robots.txt` | Proprietário do projeto |
 | Média | Revisar conteúdo comercial (versão, condições de avaliação) antes de publicar | Proprietário do produto |

@@ -60,7 +60,7 @@ Estes limites aparecem explicitamente no site (não apenas em letras miúdas):
 - O site não usa cookies, analytics, pixels, formulários, fontes ou scripts de terceiros. A única forma de contato é `mailto:`.
 - O texto da Política de Privacidade diferencia: (a) dados do site (nenhum coletado automaticamente; logs técnicos do provedor quando publicado), (b) dados enviados voluntariamente por e-mail, (c) dados do produto (locais, no dispositivo do usuário) e (d) dados de licença (titular, e-mail e hash do dispositivo).
 - Os mockups ilustrativos (`.mock` e `.sheet-mock`) são `aria-hidden="true"`, trazem o selo “Ilustrativo” e legenda informando que valores, nomes e situações são apenas exemplo visual. Nenhum dado pessoal real ou fictício identificável é usado.
-- Nenhum arquivo de captura inexistente é referenciado. Os pontos de captura usam comentários `SCREENSHOTS:START/END`.
+- As capturas reais referenciadas em `assets/img/screenshots/` existem no repositório, têm `alt` descritivo e dimensões explícitas; os blocos mantêm os comentários `SCREENSHOTS:START/END`. Legendas identificam que o workbook e o License Manager usam dados de demonstração fictícios.
 
 ## 4. Minutas legais e revisão jurídica
 
@@ -76,7 +76,8 @@ Estes limites aparecem explicitamente no site (não apenas em letras miúdas):
 
 ## 6. Pendências de conteúdo
 
-1. Inserção de capturas reais (ver `docs/PLANEJAMENTO.md`).
+> Atualização: as capturas reais do workbook de demonstração e do License Manager já foram inseridas em `assets/img/screenshots/` e referenciadas nas quatro páginas previstas (com legendas de dados fictícios). Permanecem pendentes apenas domínio oficial/sitemap e revisão jurídica profissional.
+
 2. Domínio oficial e `sitemap.xml`.
 3. Revisão jurídica profissional.
 4. Validação, pelo proprietário, de qualquer detalhe adicional de produto que se queira destacar (nomes de abas, lista nominal das calculadoras, condições comerciais). Enquanto não validado, o texto permanece no nível de capacidade.

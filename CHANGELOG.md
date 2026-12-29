@@ -4,7 +4,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ## [Não lançado] — pendências de publicação
 
-- Inserção de capturas de tela reais do produto nos pontos `SCREENSHOTS:START/END` (`index.html`, `funcionalidades.html`, `dashboards.html`, `licenciamento.html`).
+- Capturas de tela reais do produto incorporadas em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html` (workbook de demonstração e License Manager, com dados fictícios identificados).
 - Definição do domínio oficial e geração de `sitemap.xml`, `canonical`, `og:url` e `Sitemap:` em `robots.txt`.
 - Revisão jurídica profissional de `privacidade.html`, `termos.html` e `LICENSE-PROPRIETARIA.md`.
 - Publicação somente mediante autorização expressa do proprietário do projeto.

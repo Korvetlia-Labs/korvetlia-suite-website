@@ -579,7 +579,10 @@ def main():
         rep.check(s != -1, fail_msg=f"{name}: marcador <!-- SCREENSHOTS:START ausente")
         rep.check(e != -1, fail_msg=f"{name}: marcador <!-- SCREENSHOTS:END --> ausente")
         rep.check(s != -1 and e != -1 and s < e, fail_msg=f"{name}: marcadores SCREENSHOTS fora de ordem")
-        rep.check('src="assets/img/screenshots/' not in text, fail_msg=f"{name}: referência a captura de tela inexistente")
+        refs = re.findall(r'src="(assets/img/screenshots/[^"]+)"', text)
+        rep.check(len(refs) >= 1, fail_msg=f"{name}: nenhuma captura real referenciada")
+        for ref in refs:
+            rep.check((ROOT / ref).is_file(), fail_msg=f"{name}: captura referenciada não existe: {ref}")
     for name in sorted(set(raw) - set(SCREENSHOT_PAGES)):
         rep.check("SCREENSHOTS:" not in raw[name], fail_msg=f"{name}: placeholder de captura em página não prevista")
 

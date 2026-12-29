@@ -7,7 +7,7 @@ Site institucional estático em português do Brasil para o **KORVETLIA SUITE**,
 - **Aviso de licença:** `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
 - **Tecnologia:** HTML5 semântico + CSS + JavaScript vanilla, sem build, sem Node.js, sem dependências externas, sem CDN, sem telemetria.
 
-> **Estado deste repositório:** site completo em conteúdo, aguardando (1) inserção de capturas de tela reais do produto, (2) definição do domínio oficial para gerar `sitemap.xml` e metadados absolutos e (3) revisão jurídica profissional das minutas legais. Nada foi publicado ou enviado a remotos.
+> **Estado deste repositório:** site completo em conteúdo, com capturas de tela reais do produto (workbook de demonstração e License Manager) já incorporadas. Aguarda apenas (1) definição do domínio oficial para gerar `sitemap.xml` e metadados absolutos e (2) revisão jurídica profissional das minutas legais. Nada foi publicado ou enviado a remotos.
 
 ---
 
@@ -56,11 +56,11 @@ Arquivos de apoio: `robots.txt`, `site.webmanifest`, `.nojekyll`, `assets/` e `d
 │   └── img/
 │       ├── brand/                   # logos oficiais originais + tokens.json (NÃO ALTERAR)
 │       ├── favicon.ico, favicon.png, apple-touch-icon.png, icon-192.png, icon-512.png
-│       └── screenshots/             # vazio (.gitkeep); receberá apenas capturas reais do produto
+│       └── screenshots/             # capturas reais do workbook (demonstração) e do License Manager
 ├── docs/
 │   ├── IDENTIDADE-VISUAL.md         # identidade oficial + implementação do design system
 │   ├── CONTEUDO-E-COMPLIANCE.md     # política de alegações, o que não é afirmado, pendências
-│   └── PLANEJAMENTO.md              # decisões, capturas pendentes, domínio/sitemap, publicação
+│   └── PLANEJAMENTO.md              # decisões, capturas reais incorporadas, domínio/sitemap, publicação
 ├── scripts/check_site.py            # validador estático (somente biblioteca padrão)
 ├── .github/workflows/validate.yml   # CI apenas de validação (sem deploy, contents: read)
 ├── robots.txt, site.webmanifest, .nojekyll, .gitignore
@@ -99,7 +99,7 @@ O script usa **apenas a biblioteca padrão do Python** (sem `pip`, sem Node.js) 
 3. Landmarks (`header`, `nav`, `main#conteudo`, `footer`), skip link, botão do menu com ARIA, links obrigatórios de navegação e rodapé, aviso de licença, e-mail oficial e marca em todas as páginas.
 4. Links internos e âncoras resolvidos para arquivos existentes, imagens com `alt` não vazio e dimensões, ausência de recursos externos (CDN, fontes, scripts, imagens).
 5. Conteúdo: sem lorem ipsum, sem marcadores de rascunho, sem alegações proibidas (clientes, prêmios, certificações, depoimentos, preços/planos inventados) e sem domínio inventado.
-6. Placeholders `<!-- SCREENSHOTS:START -->` … `<!-- SCREENSHOTS:END -->` em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html`, sem referências a capturas inexistentes.
+6. Blocos `<!-- SCREENSHOTS:START -->` … `<!-- SCREENSHOTS:END -->` em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html`, cada um com pelo menos uma captura real referenciada em `assets/img/screenshots/` e existente no repositório.
 7. Acessibilidade estática: um único `<h1>`, hierarquia de títulos sem saltos, nomes acessíveis em links e botões, formulários rotulados, referências ARIA existentes, tabelas com `<th>` e `<caption>`.
 8. Segurança: sem `<style>` inline, sem atributos `style`, sem handlers `on*`, sem `javascript:`, sem script inline (exceto JSON-LD), sem iframes/objetos, sem padrões de rede/rastreamento em `main.js`.
 9. Tokens oficiais da marca presentes em `styles.css` com os valores de `assets/img/brand/tokens.json`, `prefers-reduced-motion`, `:focus-visible`, ausência de `@import`/`@font-face`/URLs externas em CSS e JS.
@@ -110,10 +110,10 @@ O workflow `.github/workflows/validate.yml` roda apenas `python3 scripts/check_s
 
 ---
 
-## 5. Política de capturas de tela (screenshots)
+## 5. Capturas de tela (screenshots)
 
 - Os mockups atuais são **composições ilustrativas em CSS**, construídas a partir de recursos reais do produto, marcadas visualmente com o selo “Ilustrativo” e `aria-hidden="true"`. Eles não representam dados de clientes nem se passam por capturas de tela.
-- As capturas reais serão inseridas pela pessoa responsável nos pontos marcados com:
+- As capturas reais foram inseridas nos pontos marcados com:
 
   ```html
   <!-- SCREENSHOTS:START
@@ -123,7 +123,7 @@ O workflow `.github/workflows/validate.yml` roda apenas `python3 scripts/check_s
   ```
 
   presentes em `index.html`, `funcionalidades.html`, `dashboards.html` e `licenciamento.html`.
-- Regras: usar somente capturas reais (workbook demo e License Manager demo), salvas em `assets/img/screenshots/`, com `alt` descritivo, `width`/`height` explícitos e `loading="lazy"` quando abaixo da dobra. Nunca usar imagens geradas por IA, mockups ou dados fictícios como se fossem capturas reais. Não referenciar arquivos antes de existirem.
+- Regras: somente capturas reais (workbook de demonstração e License Manager, ambos com dados fictícios claramente identificados nas legendas), salvas em `assets/img/screenshots/`, com `alt` descritivo, `width`/`height` explícitos e `loading="lazy"`. Nunca usar imagens geradas por IA, mockups ou dados fictícios como se fossem capturas reais. As capturas atuais são: `workbook-capa.png`, `workbook-dashboard-executivo.png`, `workbook-dashboard-financeiro.png`, `workbook-calculadora-markup.png`, `license-manager-visao-geral.png`, `license-manager-licencas.png` e `license-manager-login.png`.
 - Ao inserir capturas, rode `python3 scripts/check_site.py` novamente (o validador cobra que toda imagem exista e tenha `alt`).
 
 ---
@@ -163,11 +163,10 @@ Detalhes em [`docs/IDENTIDADE-VISUAL.md`](docs/IDENTIDADE-VISUAL.md) e [`docs/CO
 
 ## 8. Pendências conhecidas
 
-1. **Capturas de tela reais** do workbook e do License Manager nos quatro pontos marcados.
-2. **Domínio oficial** para `sitemap.xml`, `robots.txt`, `canonical`, `og:url` e `og:image` absolutos.
-3. **Revisão jurídica profissional** de `privacidade.html`, `termos.html` e `LICENSE-PROPRIETARIA.md`.
-4. Validação visual em Excel desktop (Windows) e LibreOffice Calc (Windows/Linux) reais antes de afirmar qualquer detalhe adicional de compatibilidade — o site já declara a matriz conforme o contrato do produto.
-5. Publicação: somente com autorização expressa (ver seção 6).
+1. **Domínio oficial** para `sitemap.xml`, `robots.txt`, `canonical`, `og:url` e `og:image` absolutos.
+2. **Revisão jurídica profissional** de `privacidade.html`, `termos.html` e `LICENSE-PROPRIETARIA.md`.
+3. Validação visual em Excel desktop (Windows) e LibreOffice Calc (Windows/Linux) reais antes de afirmar qualquer detalhe adicional de compatibilidade — o site já declara a matriz conforme o contrato do produto.
+4. Publicação: somente com autorização expressa (ver seção 6).
 
 ---
 

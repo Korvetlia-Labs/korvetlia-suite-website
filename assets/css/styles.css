@@ -3340,3 +3340,57 @@ hr {
     color: #111318;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Capturas reais do produto (workbook e License Manager)
+   -------------------------------------------------------------------------- */
+.shots {
+  display: grid;
+  gap: 24px;
+  margin: 36px 0 12px;
+  align-items: start;
+}
+
+.shots--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.shots--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.shot {
+  margin: 0;
+  background: var(--kv-graphite-900);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--kv-black);
+}
+
+.shot figcaption {
+  padding: 14px 16px 16px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+  border-top: 1px solid var(--border-soft);
+}
+
+.shot figcaption strong {
+  color: var(--kv-chrome);
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .shots--2,
+  .shots--3 {
+    grid-template-columns: 1fr;
+  }
+}
