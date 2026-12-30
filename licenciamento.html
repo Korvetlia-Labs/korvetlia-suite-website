@@ -109,7 +109,7 @@
       </figure>
       <figure class="shot">
         <img src="assets/img/screenshots/dashboard-exportar-planilha.png" alt="Tela Exportar planilha completa do Dashboard com opções XLSX ou ODS, com dados ou vazia e botão EXPORTAR PLANILHA COMPLETA KORVETLIA SUITE" width="1440" height="1059" loading="lazy">
-        <figcaption><strong>Exportar planilha completa</strong> — XLSX ou ODS nativos, com dados ou vazia, 137 abas com fórmulas e gráficos preservados, sem segunda ativação.</figcaption>
+        <figcaption><strong>Exportar planilha completa</strong> — XLSX ou ODS nativos, com dados ou vazia, 139 abas com fórmulas e gráficos preservados, sem segunda ativação.</figcaption>
       </figure>
       <figure class="shot">
         <img src="assets/img/screenshots/license-manager-visao-geral.png" alt="Tela de visão geral do Korvetlia Suite License Manager com indicadores administrativos de licenças, solicitações e ativações" width="1440" height="1000" loading="lazy">
@@ -143,7 +143,7 @@
         <li><strong>Validação criptográfica local:</strong> formato KVS1, payload canônico, assinatura Ed25519 e <code>key_id</code> público; chave privada nunca sai do License Manager.</li>
         <li><strong>Vínculo ao dispositivo e ao produto:</strong> rejeita serial de outro computador, de outro produto, não vitalício, expirado, suspenso, revogado ou adulterado.</li>
         <li><strong>Minha Licença:</strong> produto, status, titular, número, modalidade vitalícia, expiração sem expiração, pagamento único, atualizações vitalícias gratuitas, componentes, computador autorizado e datas — sem aviso de renovação.</li>
-        <li><strong>Planilha completa incluída:</strong> exportação ODS/XLSX com 137 abas, fórmulas e gráficos; funciona offline e sem segunda ativação.</li>
+        <li><strong>Planilha completa incluída:</strong> exportação ODS/XLSX com 139 abas, fórmulas e gráficos; funciona offline e sem segunda ativação.</li>
         <li><strong>Sem envio de dados:</strong> a ativação e o uso não exigem conexão com servidores da Korvetlia.</li>
       </ul>
       <div class="callout mt-32">
@@ -239,7 +239,7 @@
       </div>
       <div>
         <dt>Plataformas ainda não publicadas</dt>
-        <dd>O runtime local do Dashboard foi compilado e testado em Linux x86_64 e a UI validada em Chrome headless. Instaladores Tauri para Windows (x64/ARM64), Linux (x86_64/ARM64), macOS (Intel/Apple Silicon), Android (ARM64/ARMv7/x86_64) e iOS/iPadOS ARM64 ainda não foram construídos/publicados. Não anuncie disponibilidade que não exista: consulte o suporte oficial.</dd>
+        <dd>O runtime local do Dashboard foi compilado e testado em Linux x86_64 e a UI validada em Chrome headless. O shell Tauri 2 e o app mobile reutilizam o mesmo núcleo Rust/SQLite; builds de validação foram compilados/empacotados para Linux x86_64/ARM64, Windows x64/ARM64, macOS Intel/Apple Silicon, Android (debug por ABI + APK/AAB release NÃO ASSINADOS) e iOS (simulador/dispositivo sem assinatura). Nenhum instalador comercial foi assinado, homologado em dispositivo físico ou publicado em loja/GitHub Releases. Em Android/iOS a identidade é um ID aleatório persistido no sandbox do app (sem IMEI/MAC/Android ID/IDFA/IDFV), e as atualizações são feitas pelas lojas oficiais. Consulte o suporte antes de contratar; não anuncie disponibilidade que não exista.</dd>
       </div>
     </dl>
   </div>
@@ -306,20 +306,19 @@
       <article class="card" data-reveal>
         <h3>Disponível hoje</h3>
         <ul class="check-list">
-          <li>Planilha completa ODS/XLSX exportada pelo Dashboard licenciado (137 abas, fórmulas/gráficos preservados) — incluída gratuitamente na licença, sem segunda ativação.</li>
-          <li>Runtime local do Dashboard em Linux x86_64 em homologação técnica (compilado e testado localmente); ainda sem instalador empacotado.</li>
-          <li>Relatórios gerenciais em JSON, CSV e PDF nativo (vendas, financeiro, estoque, clientes) e modelos CSV por entidade no Dashboard licenciado.</li>
-          <li>Autenticação local por token de sessão e validação de Host/Origin; banco e backups com permissões restritas no sistema operacional.</li>
-          <li>Documentação técnica e operacional no repositório público do produto.</li>
+          <li>Planilha completa XLSX/ODS/PDF do workbook (139 abas, fórmulas/gráficos preservados) exportada pelo Dashboard licenciado; XLSX nativo também em Android/iOS; incluída gratuitamente na licença, sem segunda ativação.</li>
+          <li>Runtime local do Dashboard em Linux x86_64 testado (Rust + SQLite + UI embutida) e builds Tauri 2 de validação desktop/mobile em CI — todos sem assinatura comercial/publicação.</li>
+          <li>Relatórios gerenciais em JSON, CSV e PDF nativo (vendas, financeiro, estoque, clientes e DRE gerencial), 55 modelos CSV e efeitos automáticos reconciliados de pedidos/compras, inventário e produção.</li>
+          <li>Ativação por serial Ed25519 offline, autenticação local por token de sessão e validação de Host/Origin, banco/backups com permissões restritas e atualizador desktop com manifesto assinado, staging verificado, backup e rollback.</li>
+          <li>Documentação técnica, SBOM e guia de credenciais/assinaturas no repositório público do produto.</li>
         </ul>
       </article>
       <article class="card" data-reveal>
         <h3>Pendente de publicação</h3>
         <ul class="check-list">
-          <li>Instaladores Windows x64/ARM64 (EXE/NSIS, MSI) assinados com Authenticode.</li>
-          <li>Linux x86_64/ARM64 (AppImage, DEB, RPM) e macOS Intel/Apple Silicon (.app/.dmg com codesign/notarização).</li>
-          <li>Android ARM64/ARMv7/x86_64 (APK/AAB assinado) e iOS/iPadOS ARM64 (TestFlight/App Store Connect).</li>
-          <li>Atualizador com rede/download/rollback e GitHub Releases com hashes/SBOM/manifesto assinado.</li>
+          <li>Assinaturas comerciais: Authenticode (Windows), codesign/notarização (macOS), release keystore/Google Play (Android) e credenciais de distribuição Apple/provisioning/App Store (iOS).</li>
+          <li>Homologação real de instalação/execução/atualização/desinstalação em todos os SO/arquiteturas e dispositivos físicos Android/iOS.</li>
+          <li>Publicação de release estável com hashes/SBOM e manifesto do atualizador assinado pela chave independente do atualizador (`key_ef907f5edf4ed630`).</li>
         </ul>
         <p class="muted mt-16">Consulte a disponibilidade real e os requisitos pelo e-mail oficial antes de qualquer contratação. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
       </article>
