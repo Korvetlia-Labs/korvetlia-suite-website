@@ -6,7 +6,7 @@ Documento vivo com decisões de projeto, registro das capturas de tela reais inc
 
 Construir o novo site institucional estático do KORVETLIA SUITE no repositório `korvetlia-suite-website`, substituindo o site anterior (arquivos removidos e workflow de publicação automática eliminado). O site é 100% estático (HTML + CSS + JS vanilla), em pt-BR, sem build, sem Node.js e sem dependências externas, e deve funcionar tanto via `file://` quanto em subdiretório.
 
-Restrições observadas: não publicar, não fazer push, não alterar remotos, não usar GitHub Pages, não inventar preços, clientes, depoimentos, certificações, dados societários ou domínio.
+Restrições históricas do planejamento inicial; em 30/12/2026 o proprietário autorizou o deploy automático no GitHub Pages (workflow `validate.yml`, push na `main`). Permanecem vedados inventar preços, clientes, depoimentos, certificações, dados societários ou domínio, bem como publicar releases comerciais/tags sem autorização.
 
 ## 2. Decisões de projeto
 
@@ -25,7 +25,7 @@ Restrições observadas: não publicar, não fazer push, não alterar remotos, n
 | D11 | **Open Graph com `og:image` local** (`assets/img/brand/logo-com-tipografia.png`) e `twitter:card=summary`; JSON-LD apenas na home. | Mantém todos os ativos locais, sem domínio inventado; JSON-LD cobre Organização, WebSite e SoftwareApplication sem ofertas nem avaliações. |
 | D12 | **Conteúdo de produto em nível de capacidade**, remetendo detalhes nominais (lista das 45 calculadoras, nomes de abas não confirmados, condições comerciais) à documentação do pacote comercial e à proposta. | Não inventar além das fontes de verdade; ver `docs/CONTEUDO-E-COMPLIANCE.md`. |
 | D13 | **Validador próprio em Python stdlib** (`scripts/check_site.py`), incluindo mini-DOM com `html.parser` e checagem AST dos imports do próprio script. | Sem dependências externas, executável em qualquer ambiente com Python 3.10+ (CI usa 3.12), com cobertura ampla de SEO, acessibilidade estática, segurança, conteúdo e marca. |
-| D14 | **CI apenas de validação** (`.github/workflows/validate.yml`), `permissions: contents: read`, sem etapas de publicação. | Substitui o antigo `pages.yml`; atende à política de não publicar sem autorização. |
+| D14 | **CI de validação + deploy no GitHub Pages** (`.github/workflows/validate.yml`): valida em push/PR e publica em todo push na `main`; `permissions: contents: read` no topo e `pages: write`/`id-token: write` somente no job `deploy` (environment `github-pages`). | Atualizado em 30/12/2026 após autorização expressa de deploy e habilitação do Pages (`build_type=workflow`). |
 | D15 | **Links relativos com `.html` explícito** em todas as páginas. | Funciona em `file://`, em servidor local e em subdiretório, sem regras de reescrita. |
 
 ## 3. Capturas de tela reais — incorporadas

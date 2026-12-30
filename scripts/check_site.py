@@ -18,7 +18,7 @@ Verifica:
   9. Segurança (sem JS inline, sem handlers inline, sem URLs javascript:, CSP-friendly)
  10. Tokens da marca no CSS, ausência de recursos externos em CSS/JS
  11. robots.txt, site.webmanifest, sitemap.xml (ausente ou válido) e JSON-LD
- 12. Workflow de CI apenas de validação (sem deploy/Pages) e remoção de artefatos antigos
+ 12. Workflow de validação e deploy automático no GitHub Pages (push main) e remoção de artefatos antigos
 """
 from __future__ import annotations
 
@@ -787,7 +787,21 @@ def main():
     wf_low = wf_text.lower()
     rep.check("python3 scripts/check_site.py" in wf_text, fail_msg="validate.yml: deve executar python3 scripts/check_site.py")
     rep.check("permissions:" in wf_low and "contents: read" in wf_low, fail_msg="validate.yml: deve declarar permissions com contents: read")
-    for bad in ("pages", "deploy", "gh-pages", "upload-pages-artifact", "deploy-pages", "peaceiris", "cloudflare", "netlify", "vercel", "surge", "firebase", "push --force"):
+    # Publicação autorizada no GitHub Pages: o workflow deve validar e publicar
+    # automaticamente em todo push na main, sem filtros de caminho, usando ações
+    # oficiais e permissões mínimas (pages: write + id-token: write no job de deploy).
+    rep.check("branches: [main]" in wf_low or ("branches:" in wf_low and "- main" in wf_low), fail_msg="validate.yml: deve disparar em push na branch main")
+    rep.check("paths:" not in wf_low, fail_msg="validate.yml: não deve ter filtro paths que impeça deploy em pushes legítimos")
+    rep.check("pull_request:" in wf_low, fail_msg="validate.yml: deve validar pull requests")
+    rep.check("pages: write" in wf_low, fail_msg="validate.yml: job de deploy deve ter permissão pages: write")
+    rep.check("id-token: write" in wf_low, fail_msg="validate.yml: job de deploy deve ter permissão id-token: write")
+    rep.check("actions/configure-pages@" in wf_text, fail_msg="validate.yml: deve usar actions/configure-pages")
+    rep.check("actions/upload-pages-artifact@" in wf_text, fail_msg="validate.yml: deve usar actions/upload-pages-artifact")
+    rep.check("actions/deploy-pages@" in wf_text, fail_msg="validate.yml: deve usar actions/deploy-pages")
+    rep.check("enablement: true" in wf_low, fail_msg="configure-pages: deve habilitar Pages automaticamente (enablement: true)")
+    rep.check("environment:" in wf_low and "github-pages" in wf_low, fail_msg="validate.yml: job de deploy deve usar environment github-pages")
+    rep.check("if:" in wf_low and "pull_request" in wf_low, fail_msg="validate.yml: deploy deve ser bloqueado em pull_request")
+    for bad in ("gh-pages", "peaceiris", "cloudflare", "netlify", "vercel", "surge", "firebase", "push --force"):
         rep.check(bad not in wf_low, fail_msg=f"validate.yml: contém termo proibido de publicação: {bad}")
     workflows = sorted(p.name for p in (ROOT / ".github/workflows").glob("*")) if (ROOT / ".github/workflows").is_dir() else []
     rep.check(workflows == ["validate.yml"], fail_msg=f"workflows encontrados além do validador: {workflows}")

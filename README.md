@@ -62,7 +62,7 @@ Arquivos de apoio: `robots.txt`, `site.webmanifest`, `.nojekyll`, `assets/` e `d
 │   ├── CONTEUDO-E-COMPLIANCE.md     # política de alegações, o que não é afirmado, pendências
 │   └── PLANEJAMENTO.md              # decisões, capturas reais incorporadas, domínio/sitemap, publicação
 ├── scripts/check_site.py            # validador estático (somente biblioteca padrão)
-├── .github/workflows/validate.yml   # CI apenas de validação (sem deploy, contents: read)
+├── .github/workflows/validate.yml   # CI: valida e publica no GitHub Pages em push na main
 ├── robots.txt, site.webmanifest, .nojekyll, .gitignore
 ├── README.md, CHANGELOG.md, ROADMAP.md, LICENSE-PROPRIETARIA.md
 ```
@@ -106,7 +106,7 @@ O script usa **apenas a biblioteca padrão do Python** (sem `pip`, sem Node.js) 
 10. `robots.txt`, `site.webmanifest`, `sitemap.xml` (ausente ou válido com URLs absolutas) e `.github/workflows/validate.yml` (apenas validação, `permissions: contents: read`, sem termos de publicação).
 11. Documentos `docs/CONTEUDO-E-COMPLIANCE.md`, `docs/PLANEJAMENTO.md`, `CHANGELOG.md`, `ROADMAP.md`, `LICENSE-PROPRIETARIA.md` e o próprio validador (imports somente da biblioteca padrão, via AST).
 
-O workflow `.github/workflows/validate.yml` roda apenas `python3 scripts/check_site.py` em `push` para `main`, `pull_request` e `workflow_dispatch`. **Não há etapa de deploy, Pages ou publicação.**
+O workflow `.github/workflows/validate.yml` roda `python3 scripts/check_site.py` em `push` para `main`, `pull_request` e `workflow_dispatch`. Em todo push na `main` (sem filtros de caminho), o job `deploy` publica automaticamente no GitHub Pages com `actions/configure-pages`, `actions/upload-pages-artifact` e `actions/deploy-pages`, usando `permissions: pages: write` + `id-token: write` no environment `github-pages`. Deploy autorizado pelo proprietário em 30/12/2026; essa autorização não inclui releases comerciais do produto, tags ou alteração de visibilidade.
 
 ---
 
@@ -130,7 +130,7 @@ O workflow `.github/workflows/validate.yml` roda apenas `python3 scripts/check_s
 
 ## 6. Política de publicação
 
-- **Não publicar sem autorização expressa do proprietário do projeto.** Este repositório não deve ser enviado a remotos (`git push`), publicado em GitHub Pages, Netlify, Vercel, Cloudflare Pages ou qualquer outro serviço sem essa autorização.
+- **Publicação no GitHub Pages autorizada pelo proprietário em 30/12/2026**, exclusivamente via workflow oficial em push na `main`. Provedores alternativos (Netlify, Vercel, Cloudflare Pages etc.) e releases comerciais do produto continuam dependendo de autorização expressa.
 - O workflow de publicação automática do site antigo (`.github/workflows/pages.yml`) foi removido. Não recriar workflows de deploy, `CNAME` ou `gh-pages`. O único workflow permitido é o de validação.
 - Quando houver autorização de publicação, o domínio oficial deverá ser definido previamente para gerar `sitemap.xml` e metadados absolutos.
 

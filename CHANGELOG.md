@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-30] — Licença única do titular e deploy automático no GitHub Pages
+
+### Adicionado
+- **Licença única do titular:** uma compra = uma licença = um único serial para todos os dispositivos do titular (Windows, Linux, macOS, Android, iOS/iPadOS), sem limite quantitativo; licença individual não compartilhável/revendável/sublicenciável; Computer ID apenas informativo.
+- **Deploy automático no GitHub Pages:** workflow `.github/workflows/validate.yml` valida em push/PR e publica no GitHub Pages em todo push na `main` (sem filtros de caminho), com `actions/configure-pages@v5` (`enablement: true`), `upload-pages-artifact@v3` e `deploy-pages@v4`; Pages habilitado via API (`build_type=workflow`), environment `github-pages` com branch policy `main`.
+- Validador `check_site.py` atualizado para exigir o workflow de validação + deploy (permissões mínimas, sem provedores terceiros) — **19 páginas, 17.523 verificações, 0 falhas**.
+
 ## [2026-12-29] — Paridade ampliada, relatórios/PDF e segurança local (não publicado)
 
 ### Alterado
