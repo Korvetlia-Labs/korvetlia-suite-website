@@ -50,7 +50,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Configurar GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
         with:
           enablement: true
 
@@ -74,10 +74,13 @@ jobs:
           du -sh _site
 
       - name: Enviar artefato do Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
+      - name: Aguardar disponibilidade do artefato
+        run: sleep 8
+
       - name: Publicar (deploy-pages)
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
