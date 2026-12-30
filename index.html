@@ -460,7 +460,7 @@
         <cite>Korvetlia · KORVETLIA SUITE</cite>
       </div>
       <div class="principle" data-reveal>
-        <p>“Licenciamento proprietário offline UOL: uma licença, um produto, um dispositivo, uma ativação. Licença vitalícia, sem prazo de expiração, mediante pagamento único, com atualizações vitalícias e gratuitas do mesmo produto — sem mensalidade, anuidade ou renovação obrigatória.”</p>
+        <p>“Licenciamento proprietário offline UOL: uma compra, uma licença, um único serial do titular para todos os seus dispositivos e plataformas, sem limite quantitativo. Licença vitalícia, sem prazo de expiração, mediante pagamento único, com atualizações vitalícias e gratuitas do mesmo produto — sem mensalidade, anuidade ou renovação obrigatória.”</p>
         <cite>Política de licenciamento</cite>
       </div>
     </div>
@@ -513,17 +513,17 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">Licenciamento UOL</p>
       <h2>Licença local, simples de entender e honesta nos limites</h2>
-      <p class="lead">O licenciamento proprietário offline UOL funciona sem internet: o Dashboard mostra o Computer ID, a Korvetlia emite um serial textual exclusivo pelo License Manager e o cliente ativa no próprio Dashboard com verificação Ed25519. Sem importar arquivos de licença.</p>
+      <p class="lead">O licenciamento proprietário offline UOL funciona sem internet: a Korvetlia emite um único serial textual do titular pelo License Manager e o cliente ativa no próprio Dashboard com verificação Ed25519, usando o mesmo serial em todos os seus dispositivos e plataformas. Sem importar arquivos de licença.</p>
     </div>
     <ol class="license-flow">
       <li data-reveal>
-        <h3>Computer ID no Dashboard</h3>
-        <p>O cliente copia o código estável do dispositivo (<code>uol-hw-v1</code>, sem IP/MAC) e envia ao suporte oficial.</p>
+        <h3>Identificação local opcional</h3>
+        <p>O Dashboard mostra o Computer ID local (<code>uol-hw-v1</code>, sem IP/MAC) para suporte; ele não é obrigatório e não vincula obrigatoriamente o serial a um aparelho.</p>
         <span class="flow-file">uol-hw-v1</span>
       </li>
       <li data-reveal>
         <h3>Serial emitido pela Korvetlia</h3>
-        <p>O License Manager privado emite um serial textual assinado com Ed25519, vinculado ao produto <code>korvetlia-suite</code> e ao dispositivo.</p>
+        <p>O License Manager privado emite um único serial textual do titular assinado com Ed25519, vinculado ao produto <code>korvetlia-suite</code> e ao titular (escopo <code>*</code>/<code>uol-any-device-v1</code>).</p>
         <span class="flow-file">KVS1.…</span>
       </li>
       <li data-reveal>
@@ -536,7 +536,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
         <span class="callout-title">Limites que você merece conhecer antes de contratar</span>
-        <p>Uma licença vale para um produto, um dispositivo e uma ativação; a planilha completa ODS/XLSX é incluída gratuitamente e não exige segunda ativação. A substituição de dispositivo é feita mediante suporte, sem transferência automática. Como a verificação é local, suspensões e revogações não se propagam sozinhas a clientes offline. Instaladores desktop/mobile e releases oficiais ainda não foram publicados; consulte o suporte antes de contratar.</p>
+        <p>Uma licença vale para um produto, um titular e um único serial, utilizável em todos os dispositivos do titular (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo e sem novo pagamento; a planilha completa ODS/XLSX é incluída gratuitamente e não exige segunda ativação. A licença é individual e não pode ser compartilhada, revendida ou sublicenciada. Como a verificação é local, suspensões e revogações não se propagam sozinhas a clientes offline. Instaladores desktop/mobile e releases oficiais ainda não foram publicados; consulte o suporte antes de contratar.</p>
       </div>
     </div>
     <div class="actions mt-32" data-reveal>

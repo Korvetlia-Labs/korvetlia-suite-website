@@ -72,8 +72,8 @@
     <nav class="breadcrumbs" aria-label="Trilha de navegação"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Licenciamento</li></ol></nav>
     <p class="eyebrow">Licenciamento proprietário UOL</p>
     <h1>Ativação por serial no Dashboard, licença vitalícia e limites honestos.</h1>
-    <p class="lead">O licenciamento proprietário offline UOL (Universal Offline Licensing) foi criado para que o KORVETLIA SUITE funcione sem internet: o cliente envia o Computer ID do Dashboard, recebe um serial textual exclusivo emitido pelo License Manager e ativa localmente com verificação Ed25519 — sem importar arquivos de licença. A planilha completa ODS/XLSX é incluída gratuitamente na mesma licença e não exige segunda ativação.</p>
-    <div class="page-hero-meta"><span class="tag">Serial KVS1</span><span class="tag">Computer ID uol-hw-v1</span><span class="tag">Ed25519 offline</span><span class="tag">Pagamento único</span><span class="tag">Licença vitalícia</span><span class="tag">1 licença = 1 dispositivo</span><span class="tag">Planilha incluída sem 2ª ativação</span></div>
+    <p class="lead">O licenciamento proprietário offline UOL (Universal Offline Licensing) foi criado para que o KORVETLIA SUITE funcione sem internet: o cliente recebe um único serial textual do titular emitido pelo License Manager e ativa localmente com verificação Ed25519 — sem importar arquivos de licença. O mesmo serial funciona em todos os dispositivos do titular (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo. A planilha completa ODS/XLSX é incluída gratuitamente na mesma licença e não exige segunda ativação.</p>
+    <div class="page-hero-meta"><span class="tag">Serial KVS1</span><span class="tag">Computer ID uol-hw-v1</span><span class="tag">Ed25519 offline</span><span class="tag">Pagamento único</span><span class="tag">Licença vitalícia</span><span class="tag">1 licença do titular = todos os dispositivos</span><span class="tag">Planilha incluída sem 2ª ativação</span></div>
   </div>
 </section>
 
@@ -86,16 +86,16 @@
     </div>
     <ol class="license-flow">
       <li data-reveal>
-        <h3>1. Computer ID no Dashboard</h3>
-        <p>Na primeira execução, o Dashboard exibe <strong>Ativar Korvetlia Suite</strong> e o botão <strong>COPIAR CÓDIGO DO DISPOSITIVO</strong>. O Computer ID é um fingerprint SHA-256 versionado (<code>uol-hw-v1</code>), estável, sem IP nem MAC. Ele não é uma licença.</p>
+        <h3>1. Identificação local (opcional)</h3>
+        <p>Na primeira execução, o Dashboard exibe <strong>Ativar Korvetlia Suite</strong> e o Computer ID local (<code>uol-hw-v1</code>, sem IP nem MAC). Ele serve apenas para identificação/suporte e <strong>não é obrigatório</strong> para emitir ou ativar: o serial é único do titular e não depende do aparelho.</p>
       </li>
       <li data-reveal>
-        <h3>2. Serial emitido pela Korvetlia</h3>
-        <p>O cliente envia o Computer ID ao suporte oficial. O License Manager privado registra cliente, licença, produto <code>korvetlia-suite</code>, dispositivo e modalidade vitalícia, e emite um <strong>serial exclusivo</strong> assinado com Ed25519 (payload canônico <code>uol-canon-v1</code>). A chave privada nunca sai do License Manager.</p>
+        <h3>2. Serial único do titular</h3>
+        <p>O License Manager privado registra cliente/titular, licença, produto <code>korvetlia-suite</code> e modalidade vitalícia, e emite um <strong>único serial do titular</strong> assinado com Ed25519 (payload canônico <code>uol-canon-v1</code>; escopo <code>*</code>/<code>uol-any-device-v1</code>). A chave privada nunca sai do License Manager e o serial não é vinculado obrigatoriamente a um Computer ID.</p>
       </li>
       <li data-reveal>
         <h3>3. Ativar licença offline</h3>
-        <p>O cliente cola o serial e seleciona <strong>ATIVAR LICENÇA</strong>. O Dashboard valida assinatura, produto, dispositivo, modalidade vitalícia e ausência de expiração localmente, registra a ativação e libera o produto. Depois, exporta a <strong>planilha completa ODS/XLSX</strong>, que funciona offline e de forma independente, sem segunda ativação nem serial próprio.</p>
+        <p>O cliente cola o serial e seleciona <strong>ATIVAR LICENÇA</strong>. O Dashboard valida assinatura Ed25519, titular, produto, modalidade vitalícia e ausência de expiração localmente, registra a ativação e libera o produto. O mesmo serial pode ser reativado em todos os dispositivos do titular, sem limite quantitativo. Depois, exporta a <strong>planilha completa ODS/XLSX</strong>, que funciona offline e de forma independente, sem segunda ativação nem serial próprio.</p>
       </li>
     </ol>
     <!-- SCREENSHOTS:START
@@ -125,8 +125,8 @@
     <div class="callout callout--warn mt-32" data-reveal>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
-        <span class="callout-title">Uma licença = um produto = um dispositivo = uma ativação</span>
-        <p>A licença vale para um único dispositivo. Não há transferência automática: troca de computador ou reinstalação exigem recuperação autorizada pelo suporte, com registro no License Manager. A planilha completa é incluída gratuitamente na mesma licença e não pede nova ativação.</p>
+        <span class="callout-title">Uma compra = uma licença = um único serial do titular = todos os dispositivos do titular</span>
+        <p>O serial funciona em Windows, Linux, macOS, Android e iOS/iPadOS, em todos os dispositivos do titular, sem limite quantitativo e sem licenças, pagamentos ou seriais separados por sistema operacional, arquitetura ou dispositivo. Reinstalação/limpeza de dados exige apenas reativar o mesmo serial. A licença é individual do titular e não pode ser compartilhada, revendida ou sublicenciada. A planilha completa é incluída gratuitamente na mesma licença e não pede nova ativação.</p>
       </div>
     </div>
   </div>
@@ -139,7 +139,7 @@
       <h2>O que o Dashboard faz na ativação</h2>
       <p class="lead">O Dashboard é o único ponto de ativação do cliente. Ele calcula o Computer ID, valida o serial offline e exibe <strong>Minha Licença</strong> — sem importar arquivos e sem internet permanente.</p>
       <ul class="check-list mt-24">
-        <li><strong>Computer ID estável:</strong> fingerprint SHA-256 <code>uol-hw-v1</code>; sem IP, sem MAC e sem telemetria.</li>
+        <li><strong>Identificação local:</strong> Computer ID <code>uol-hw-v1</code> sem IP/MAC e sem telemetria; é informativo e não vincula obrigatoriamente o serial a um aparelho.</li>
         <li><strong>Validação criptográfica local:</strong> formato KVS1, payload canônico, assinatura Ed25519 e <code>key_id</code> público; chave privada nunca sai do License Manager.</li>
         <li><strong>Vínculo ao dispositivo e ao produto:</strong> rejeita serial de outro computador, de outro produto, não vitalício, expirado, suspenso, revogado ou adulterado.</li>
         <li><strong>Minha Licença:</strong> produto, status, titular, número, modalidade vitalícia, expiração sem expiração, pagamento único, atualizações vitalícias gratuitas, componentes, computador autorizado e datas — sem aviso de renovação.</li>
@@ -156,13 +156,13 @@
         <div class="card-top"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="tag">Fluxo oficial do cliente</span></div>
         <h3>Ativação em cinco passos</h3>
         <ol class="check-list mt-24">
-          <li>Abra o Dashboard e clique em <strong>COPIAR CÓDIGO DO DISPOSITIVO</strong>.</li>
-          <li>Envie o Computer ID ao suporte oficial <strong>jonathandebritolabs@gmail.com</strong>.</li>
-          <li>Receba o serial textual exclusivo emitido pelo License Manager.</li>
+          <li>Abra o Dashboard na tela <strong>Ativar Korvetlia Suite</strong>.</li>
+          <li>Use o serial textual único do titular fornecido pela Korvetlia (o Computer ID local é opcional, apenas para suporte).</li>
           <li>Cole o serial no campo indicado e selecione <strong>ATIVAR LICENÇA</strong>.</li>
           <li>Confira <strong>Minha Licença</strong> e exporte a planilha completa ODS/XLSX.</li>
+          <li>Repita a ativação com o mesmo serial nos demais dispositivos do titular, se desejar.</li>
         </ol>
-        <p class="mock-caption">O serial tem o formato <code>KVS1.…</code> e é exclusivo deste dispositivo e do produto <code>korvetlia-suite</code>.</p>
+        <p class="mock-caption">O serial tem o formato <code>KVS1.…</code>, é único do titular para o produto <code>korvetlia-suite</code> e funciona em todos os dispositivos e plataformas do titular, sem limite quantitativo.</p>
       </div>
     </div>
   </div>
@@ -177,8 +177,8 @@
     <div class="grid grid--3">
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8"/><path d="m17 6 2.5 2.5"/><path d="m14 9 2 2"/></svg></span>
-        <h3>Vínculo claro</h3>
-        <p>Uma licença corresponde a um produto, um dispositivo e uma ativação. A licença é compartilhada entre as interfaces do produto no dispositivo licenciado e a <strong>planilha completa ODS/XLSX é incluída gratuitamente</strong>, sem segunda ativação nem serial próprio. O titular e o dispositivo ficam registrados na licença assinada.</p>
+        <h3>Escopo do titular</h3>
+        <p>Uma licença corresponde a um produto, um titular e um único serial, utilizável em todos os dispositivos do titular (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo e sem custo por plataforma. A licença é compartilhada entre as interfaces do produto e a <strong>planilha completa ODS/XLSX é incluída gratuitamente</strong>, sem segunda ativação nem serial próprio. O titular é registrado no payload assinado; o Computer ID local é apenas informativo. É vedado compartilhar, revender ou sublicenciar a licença a terceiros.</p>
       </article>
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -187,8 +187,8 @@
       </article>
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
-        <h3>Substituição via suporte</h3>
-        <p>Se você trocar de computador, solicite a substituição do dispositivo ao suporte. Não existe transferência automática entre máquinas.</p>
+        <h3>Uso em vários dispositivos do titular</h3>
+        <p>O mesmo serial único funciona em todos os dispositivos do titular, em qualquer plataforma suportada, sem limite quantitativo. Ao trocar de computador ou reinstalar, basta reativar o mesmo serial; não é necessário novo pagamento, novo serial ou autorização por aparelho.</p>
       </article>
       <article class="card" data-reveal>
         <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
@@ -226,8 +226,8 @@
         <dd>A planilha completa ODS/XLSX é componente incluído na licença do Korvetlia Suite e funciona offline e de forma independente. O painel <code>LICENCA</code> é apenas informativo; a verificação criptográfica do serial acontece no Dashboard. Em outros aplicativos de planilha, não há verificação de licença.</dd>
       </div>
       <div>
-        <dt>Recuperação de dispositivo é autorizada</dt>
-        <dd>Troca de computador, reinstalação ou novo dispositivo exigem recuperação/substituição autorizada pelo suporte no License Manager — não é automática e não gera nova compra. Não há transferência automática entre máquinas.</dd>
+        <dt>Reinstalação e novos dispositivos usam o mesmo serial</dt>
+        <dd>Reinstalação, limpeza de dados, troca de computador ou uso em outro dispositivo do titular exigem apenas reativar o mesmo serial único no Dashboard, offline e sem novo pagamento. Não há novo serial nem cobrança por plataforma/dispositivo. Como a verificação é local, uma suspensão/revogação administrativa posterior só passa a valer em uma nova ativação ou atualização autorizada.</dd>
       </div>
       <div>
         <dt>Proteção técnica e dissuasória</dt>
@@ -275,7 +275,7 @@
       <p class="lead">Durante toda a vigência da licença, você tem direito vitalício e gratuito a todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE que forem efetivamente desenvolvidas e oficialmente disponibilizadas pela Korvetlia, sem qualquer pagamento adicional. A licença vitalícia não se confunde com obrigação automática de suporte técnico personalizado, manutenção, consultoria, treinamento ou desenvolvimento sob encomenda.</p>
     </div>
     <div class="grid grid--3">
-      <article class="card" data-reveal><h3>Direito vitalício de utilização</h3><p>Usar a licença adquirida e as interfaces incluídas na contratação, nos limites de dispositivo e utilização acordados, sem prazo de expiração da licença.</p></article>
+      <article class="card" data-reveal><h3>Direito vitalício de utilização</h3><p>Usar a licença adquirida em todos os dispositivos do titular, sem limite quantitativo, com todas as interfaces oficiais do produto e sem prazo de expiração da licença, respeitados os limites de utilização, a licença individual e a vedação de compartilhamento, revenda ou sublicenciamento.</p></article>
       <article class="card" data-reveal><h3>Atualizações do produto</h3><p>Direito vitalício e gratuito a todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE efetivamente desenvolvidas e oficialmente disponibilizadas, sem pagamento adicional — inclusive correções, melhorias, novas funcionalidades, novas releases e versões principais.</p></article>
       <article class="card" data-reveal><h3>Correções de segurança</h3><p>Correções e atualizações de segurança fazem parte do direito gratuito às atualizações do mesmo produto, quando desenvolvidas e oficialmente disponibilizadas em novas releases.</p></article>
       <article class="card" data-reveal><h3>Novas funcionalidades</h3><p>Melhorias e novas funcionalidades do mesmo produto, quando desenvolvidas e oficialmente disponibilizadas, estão abrangidas pelo direito gratuito às atualizações. Não há obrigação de periodicidade, quantidade mínima ou de desenvolver novas funcionalidades.</p></article>
@@ -332,8 +332,8 @@
       <div class="cta-band-grid">
         <div>
           <p class="eyebrow">Contato oficial</p>
-          <h2>Precisa de uma licença ou de substituição de dispositivo?</h2>
-          <p>Fale com a Korvetlia pelo e-mail oficial. Informe o produto, o titular e o contexto da solicitação. Para substituição de computador, o suporte orienta o passo a passo e a emissão da nova ativação. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
+          <h2>Precisa de uma licença ou tem dúvida sobre ativação?</h2>
+          <p>Fale com a Korvetlia pelo e-mail oficial. Informe o produto, o titular e o contexto da solicitação. O suporte orienta a ativação e a reutilização do mesmo serial em todos os seus dispositivos, sem novo pagamento. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
           
         </div>
         <div class="actions">
