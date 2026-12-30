@@ -33,9 +33,9 @@ O uso do software KORVETLIA SUITE é regido pelo **Contrato de Licença de Usuá
 
 Em resumo informativo, e sem substituir o EULA:
 
-- o produto é licenciado em modelo **proprietário offline UOL**: uma licença = um produto = um dispositivo = uma ativação;
-- a licença é **perpétua por padrão**, podendo ser emitida em modalidade temporária quando aplicável;
-- a substituição de dispositivo ocorre mediante suporte, sem transferência automática;
+- o produto é licenciado em modelo **proprietário offline UOL**: uma compra = uma licença vitalícia = um único serial do titular, utilizável em **todos os dispositivos do titular, sem limite quantitativo**, em Windows, Linux, macOS, Android e iOS/iPadOS;
+- a licença é **vitalícia, sem prazo de expiração, mediante pagamento único**, com atualizações vitalícias e gratuitas do mesmo produto; não há modalidade temporária, mensalidade, anuidade ou renovação obrigatória;
+- a licença é individual do titular e não pode ser compartilhada, revendida ou sublicenciada; reinstalação/novo dispositivo usa o mesmo serial, sendo o Computer ID local apenas informativo/suporte;
 - chaves privadas de assinatura nunca são distribuídas a clientes;
 - o licenciamento é um mecanismo técnico e dissuasório e não impede a cópia do arquivo nem substitui DRM robusto.
 

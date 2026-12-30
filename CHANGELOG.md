@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-30] — Coerência jurídica/estado real 0.4.0 e ações atualizadas do Pages
+
+- **Licença única do titular:** `LICENSE-PROPRIETARIA.md`, `docs/CONTEUDO-E-COMPLIANCE.md`, `licenciamento.html` e `compatibilidade.html` atualizados para remover resquícios de “licença por dispositivo/Computador autorizado”, “perpétua/temporária” e “serial rejeitado de outro computador”; a regra vigente é uma compra = uma licença vitalícia = um único serial do titular, utilizável em todos os dispositivos/plataformas sem limite quantitativo, uso individual.
+- **Estado real do Dashboard 0.4.0:** ODS e PDF do workbook completo agora são nativos em desktop e mobile (sem LibreOffice); Android tem APK/AAB de release assinados no CI (keystore nos secrets) mas nada foi publicado em loja/GitHub Releases; Windows/macOS/iOS seguem sem assinatura comercial e o pipeline de release falha fechado enquanto faltarem credenciais.
+- **Workflow:** registro do deploy corrigido com `actions/configure-pages@v6` (`enablement: true`), `actions/upload-pages-artifact@v5` e `actions/deploy-pages@v5`, run `52801836316`/`52802101583` success.
+- `python3 scripts/check_site.py`: **19 páginas, 17.523 verificações, 0 falhas**.
+
 ## [2026-12-30] — Licença única do titular e deploy automático no GitHub Pages
 
 ### Adicionado

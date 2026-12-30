@@ -1,6 +1,6 @@
 # Roadmap — Website KORVETLIA SUITE
 
-Estado atual: **site institucional completo em conteúdo e validado localmente, ainda não publicado**. As datas e prioridades abaixo são qualitativas; não há compromisso de prazo ou de publicação sem autorização expressa do proprietário do projeto.
+Estado atual: **site institucional completo, validado e publicado automaticamente no GitHub Pages a cada push na `main`** (https://korvetlia-labs.github.io/korvetlia-suite-website/). As datas e prioridades abaixo são qualitativas; a publicação de releases comerciais do produto continua dependendo das credenciais/assinaturas e de autorização expressa.
 
 ## Concluído (2026-12-29)
 
@@ -38,4 +38,4 @@ Estado atual: **site institucional completo em conteúdo e validado localmente, 
 - Preços, planos, depoimentos, números de clientes, certificações, prêmios, endereço ou razão social inventados.
 - Analytics, pixels, cookies de rastreamento, fontes via CDN ou scripts de terceiros.
 - Emissão fiscal ou folha de pagamento como funcionalidades do produto.
-- Publicação automática via GitHub Pages ou qualquer deploy sem autorização.
+- Publicar releases comerciais do produto, tags ou outros provedores de deploy sem autorização expressa (o deploy do site no GitHub Pages está autorizado desde 30/12/2026).
