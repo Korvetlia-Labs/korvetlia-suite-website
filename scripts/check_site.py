@@ -92,6 +92,14 @@ PLACEHOLDER_PATTERNS = [r"\bTODO\b", r"\bTBD\b", r"\bFIXME\b", r"lorem ipsum", r
 
 VOID_TAGS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 EXTERNAL_RE = re.compile(r"^(?:https?:)?//", re.I)
+# Únicos links externos permitidos: assets oficiais da GitHub Release do produto
+# (downloads reais/hashes verificáveis). Scripts, imagens, CSS e outros domínios
+# continuam proibidos.
+ALLOWED_EXTERNAL_LINK_PREFIXES = (
+    "https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/",
+    "https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/",
+    "https://github.com/Korvetlia-Labs/korvetlia-suite",
+)
 JS_BAD_PATTERNS = [
     r"\bfetch\s*\(", r"XMLHttpRequest", r"sendBeacon", r"document\.cookie", r"localStorage", r"sessionStorage",
     r"indexedDB", r"WebSocket", r"EventSource", r"eval\s*\(", r"innerHTML", r"outerHTML", r"document\.write",
@@ -475,8 +483,10 @@ def main():
                     if len(value) > 1:
                         rep.check(value[1:] in id_set, fail_msg=f"{name}: âncora quebrada {value}")
                     continue
-                rep.check(not EXTERNAL_RE.match(value), fail_msg=f"{name}: recurso/link externo não permitido em <{el.tag} {attr}='{value[:70]}'>")
-                if EXTERNAL_RE.match(value):
+                is_external = bool(EXTERNAL_RE.match(value))
+                allowed_external = is_external and attr == "href" and el.tag == "a" and value.startswith(ALLOWED_EXTERNAL_LINK_PREFIXES)
+                rep.check((not is_external) or allowed_external, fail_msg=f"{name}: recurso/link externo não permitido em <{el.tag} {attr}='{value[:70]}'>")
+                if is_external:
                     continue
                 if el.tag == "a":
                     path_part = value.split("#", 1)[0].split("?", 1)[0]

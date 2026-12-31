@@ -300,27 +300,30 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">Downloads e releases</p>
       <h2>Versões oficiais e downloads verificáveis</h2>
-      <p class="lead">Somente artefatos reais, com versão, sistema operacional, arquitetura, tamanho, hash e assinatura, são publicados como release estável. Nenhum instalador oficial do Dashboard, aplicativo Android/iOS ou pacote Tauri foi publicado até o momento.</p>
+      <p class="lead">A release oficial <strong>v0.4.0</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
     </div>
     <div class="grid grid--2">
       <article class="card" data-reveal>
-        <h3>Disponível hoje</h3>
+        <h3>Pacotes publicados — v0.4.0</h3>
         <ul class="check-list">
-          <li>Planilha completa XLSX/ODS/PDF do workbook (139 abas, fórmulas/gráficos preservados) exportada pelo Dashboard licenciado; XLSX nativo também em Android/iOS; incluída gratuitamente na licença, sem segunda ativação.</li>
-          <li>Runtime local do Dashboard em Linux x86_64 testado (Rust + SQLite + UI embutida), builds Tauri 2 desktop/mobile em CI e APK/AAB Android de release assinados pelo CI — sem publicação comercial/lojas.</li>
-          <li>Relatórios gerenciais em JSON, CSV e PDF nativo (vendas, financeiro, estoque, clientes e DRE gerencial), 55 modelos CSV e efeitos automáticos reconciliados de pedidos/compras, inventário e produção.</li>
-          <li>Ativação por serial Ed25519 offline, autenticação local por token de sessão e validação de Host/Origin, banco/backups com permissões restritas e atualizador desktop com manifesto assinado, staging verificado, backup e rollback.</li>
-          <li>Documentação técnica, SBOM e guia de credenciais/assinaturas no repositório público do produto.</li>
+          <li><strong>Windows x86_64:</strong> instalador NSIS <code>.exe</code> e MSI; <strong>Windows ARM64:</strong> NSIS <code>.exe</code>. Sem assinatura comercial Authenticode, o SmartScreen pode alertar “editor desconhecido”; confira SHA-256 e <code>.sig</code> antes de executar.</li>
+          <li><strong>Linux x86_64 e ARM64:</strong> <code>.deb</code>, <code>.rpm</code> e <code>.AppImage</code> (requer WebKitGTK 4.1); smokes de instalação/execução headless em CI.</li>
+          <li><strong>macOS Intel e Apple Silicon:</strong> <code>.dmg</code> com assinatura ad-hoc (sem notarização): o Gatekeeper exibirá aviso; abra com clique direito → Abrir ou remova a quarentena com <code>xattr -d com.apple.quarantine</code>.</li>
+          <li><strong>Android ARM64/ARMv7/x86_64/x86:</strong> APK universal e por ABI assinados com a release keystore; <code>AAB</code> para futura publicação no Google Play (não instalável diretamente). Emulador API 35 validou instalação, atualização/reinstalação e desinstalação.</li>
+          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64; não há IPA nesta release porque dispositivo físico/App Store dependem de conta Apple Developer e provisioning (<code>IOS-STATUS.txt</code> no release).</li>
         </ul>
+        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.4.0">Abrir release v0.4.0 no GitHub</a></p>
       </article>
       <article class="card" data-reveal>
-        <h3>Pendente de publicação</h3>
+        <h3>Integridade, verificação e limites</h3>
         <ul class="check-list">
-          <li>Assinaturas/contas comerciais: Authenticode (Windows), codesign/notarização (macOS/Apple), conta Google Play/service account (o keystore Android de release já está configurado nos secrets) e credenciais de distribuição Apple/provisioning/App Store (iOS).</li>
-          <li>Homologação real de instalação/execução/atualização/desinstalação em todos os SO/arquiteturas e dispositivos físicos Android/iOS.</li>
-          <li>Publicação de release estável com hashes/SBOM e manifesto do atualizador assinado pela chave independente do atualizador (`key_ef907f5edf4ed630`).</li>
+          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.0/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
+          <li>Cada artefato/documento tem <code>&lt;arquivo&gt;.sig</code> Ed25519 (chave <code>key_ef907f5edf4ed630</code>, pública no repositório) e o <code>update-manifest.json</code> do atualizador é assinado com a mesma chave independente da licença UOL.</li>
+          <li>SBOM CycloneDX, <code>THIRD_PARTY_NOTICES.md</code> e notas de versão acompanham a release; o atualizador desktop usa o manifesto assinado com backup e rollback.</li>
+          <li>Homologação real em máquinas físicas Windows/macOS e dispositivos Android/iOS, assinatura comercial Authenticode/notarização e publicação nas lojas Google Play/App Store permanecem pendentes de conta/ambiente externo; esta release é uma distribuição independente verificável.</li>
+          <li>Planilha completa XLSX/ODS/PDF (139 abas) incluída gratuitamente na licença, exportada pelo Dashboard e utilizável offline sem segunda ativação.</li>
         </ul>
-        <p class="muted mt-16">Consulte a disponibilidade real e os requisitos pelo e-mail oficial antes de qualquer contratação. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
+        <p class="muted mt-16">Consulte os requisitos e avisos antes de instalar. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
       </article>
     </div>
   </div>

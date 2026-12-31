@@ -2,6 +2,13 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-31] — Release oficial v0.4.0 publicada (distribuição independente verificável)
+
+- **Downloads reais:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados com a release oficial `v0.4.0` no GitHub Releases: Windows x64/ARM64 (NSIS/MSI), Linux x86_64/ARM64 (`.deb`/`.rpm`/`.AppImage`), macOS Intel/Apple Silicon (`.dmg` ad-hoc) e Android (APK assinado + AAB para Google Play); iOS/iPadOS validado em simulador com `IOS-STATUS.txt` e IPA dependente de conta Apple Developer.
+- **Integridade:** links para `SHA256SUMS.txt` e avisos de verificação Ed25519 (`arquivo.sig`), SBOM, `update-manifest.json` assinado e limites de homologação (SmartScreen/Gatekeeper, dispositivos físicos, lojas).
+- **Validador:** `check_site.py` permite exclusivamente links externos oficiais da GitHub Release do produto (`Korvetlia-Labs/korvetlia-suite/releases/...`); scripts/imagens/CDNs continuam proibidos.
+- `python3 scripts/check_site.py`: **19 páginas, 17.523 verificações, 0 falhas**.
+
 ## [2026-12-30] — Coerência jurídica/estado real 0.4.0 e ações atualizadas do Pages
 
 - **Licença única do titular:** `LICENSE-PROPRIETARIA.md`, `docs/CONTEUDO-E-COMPLIANCE.md`, `licenciamento.html` e `compatibilidade.html` atualizados para remover resquícios de “licença por dispositivo/Computador autorizado”, “perpétua/temporária” e “serial rejeitado de outro computador”; a regra vigente é uma compra = uma licença vitalícia = um único serial do titular, utilizável em todos os dispositivos/plataformas sem limite quantitativo, uso individual.
