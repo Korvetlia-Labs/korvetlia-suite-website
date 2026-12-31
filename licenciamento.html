@@ -99,7 +99,7 @@
       </li>
     </ol>
     <!-- SCREENSHOTS:START
-     Capturas reais do Dashboard 0.4.0 e do License Manager (dados de demonstração/fixture de teste).
+     Capturas reais do Dashboard 0.4.1 e do License Manager (dados de demonstração/fixture de teste).
      Imagens existentes em assets/img/screenshots/; somente capturas reais da interface.
 -->
     <div class="shots shots--2" data-reveal>
@@ -239,7 +239,7 @@
       </div>
       <div>
         <dt>Plataformas ainda não publicadas</dt>
-        <dd>O runtime local do Dashboard foi compilado e testado em Linux x86_64 e a UI validada em Chrome headless. O shell Tauri 2 e o app mobile reutilizam o mesmo núcleo Rust/SQLite; builds de validação foram compilados/empacotados para Linux x86_64/ARM64, Windows x64/ARM64, macOS Intel/Apple Silicon, Android (APK/AAB de release assinados pelo CI com keystore de release; debug por ABI) e iOS (simulador/dispositivo sem assinatura). ODS e PDF do workbook completo são nativos também em Android/iOS, sem LibreOffice. Nenhum instalador comercial desktop/iOS foi assinado/homologado em dispositivo físico nem publicado em loja/GitHub Releases. Em Android/iOS a identidade é um ID aleatório persistido no sandbox do app (sem IMEI/MAC/Android ID/IDFA/IDFV), e as atualizações são feitas pelas lojas oficiais. Consulte o suporte antes de contratar; não anuncie disponibilidade que não exista.</dd>
+        <dd>O runtime local do Dashboard é testado em Linux x86_64, com UI validada em Chrome headless, e a release v0.4.1 publica pacotes independentes para Linux x86_64/ARM64, Windows x64/ARM64, macOS Intel/Apple Silicon, Android (APK universal/por ABI e AAB assinados com release keystore) e iOS (IPA ARM64 não assinado + app validado em simulador; dispositivo físico/App Store dependem de conta Apple Developer/provisioning). ODS e PDF do workbook completo são nativos também em Android/iOS, sem LibreOffice. Homologação GUI em máquinas físicas, assinaturas comerciais Authenticode/notarização e lojas Google Play/App Store permanecem pendentes de ambiente/conta externa. Em Android/iOS a identidade é um ID aleatório persistido no sandbox do app (sem IMEI/MAC/Android ID/IDFA/IDFV), e as atualizações são feitas pelas lojas oficiais ou instalação manual do APK assinado. Consulte o suporte antes de contratar; não anuncie disponibilidade que não exista.</dd>
       </div>
     </dl>
   </div>
@@ -300,27 +300,27 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">Downloads e releases</p>
       <h2>Versões oficiais e downloads verificáveis</h2>
-      <p class="lead">A release oficial <strong>v0.4.0</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
+      <p class="lead">A release oficial <strong>v0.4.1</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
     </div>
     <div class="grid grid--2">
       <article class="card" data-reveal>
-        <h3>Pacotes publicados — v0.4.0</h3>
+        <h3>Pacotes publicados — v0.4.1</h3>
         <ul class="check-list">
           <li><strong>Windows x86_64:</strong> instalador NSIS <code>.exe</code> e MSI; <strong>Windows ARM64:</strong> NSIS <code>.exe</code>. Sem assinatura comercial Authenticode, o SmartScreen pode alertar “editor desconhecido”; confira SHA-256 e <code>.sig</code> antes de executar.</li>
           <li><strong>Linux x86_64 e ARM64:</strong> <code>.deb</code>, <code>.rpm</code> e <code>.AppImage</code> (requer WebKitGTK 4.1); smokes de instalação/execução headless em CI.</li>
           <li><strong>macOS Intel e Apple Silicon:</strong> <code>.dmg</code> com assinatura ad-hoc (sem notarização): o Gatekeeper exibirá aviso; abra com clique direito → Abrir ou remova a quarentena com <code>xattr -d com.apple.quarantine</code>.</li>
           <li><strong>Android ARM64/ARMv7/x86_64/x86:</strong> APK universal e por ABI assinados com a release keystore; <code>AAB</code> para futura publicação no Google Play (não instalável diretamente). Emulador API 35 validou instalação, atualização/reinstalação e desinstalação.</li>
-          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64; não há IPA nesta release porque dispositivo físico/App Store dependem de conta Apple Developer e provisioning (<code>IOS-STATUS.txt</code> no release).</li>
+          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64 e <a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.1/korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa">IPA ARM64 não assinado</a> incluído nesta release (<code>korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa</code>). O IPA não assinado <strong>não instala diretamente</strong> em iPhone/iPad: requer assinatura com conta Apple Developer/credencial de assinatura/provisioning (Xcode ou ferramenta de sideload); App Store/TestFlight dependem de conta Apple Developer e App Store Connect (<code>IOS-STATUS.txt</code> no release).</li>
         </ul>
-        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.4.0">Abrir release v0.4.0 no GitHub</a></p>
+        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.4.1">Abrir release v0.4.1 no GitHub</a></p>
       </article>
       <article class="card" data-reveal>
         <h3>Integridade, verificação e limites</h3>
         <ul class="check-list">
-          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.0/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
+          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.1/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
           <li>Cada artefato/documento tem <code>&lt;arquivo&gt;.sig</code> Ed25519 (chave <code>key_ef907f5edf4ed630</code>, pública no repositório) e o <code>update-manifest.json</code> do atualizador é assinado com a mesma chave independente da licença UOL.</li>
           <li>SBOM CycloneDX, <code>THIRD_PARTY_NOTICES.md</code> e notas de versão acompanham a release; o atualizador desktop usa o manifesto assinado com backup e rollback.</li>
-          <li>Homologação real em máquinas físicas Windows/macOS e dispositivos Android/iOS, assinatura comercial Authenticode/notarização e publicação nas lojas Google Play/App Store permanecem pendentes de conta/ambiente externo; esta release é uma distribuição independente verificável.</li>
+          <li>Homologação real em máquinas físicas Windows/macOS e dispositivos Android/iOS, assinatura comercial Authenticode/notarização, IPA iOS assinado e publicação nas lojas Google Play/App Store permanecem pendentes de conta/ambiente externo; esta release é uma distribuição independente verificável (incluindo IPA iOS não assinado rotulado).</li>
           <li>Planilha completa XLSX/ODS/PDF (139 abas) incluída gratuitamente na licença, exportada pelo Dashboard e utilizável offline sem segunda ativação.</li>
         </ul>
         <p class="muted mt-16">Consulte os requisitos e avisos antes de instalar. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>

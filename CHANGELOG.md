@@ -2,6 +2,12 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
+## [2026-12-31] — Release oficial v0.4.1 (keyring sincronizado, IPA iOS não assinado)
+
+- **Release v0.4.1 publicada:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados para a release `v0.4.1` no GitHub Releases, com pacotes Windows x64/ARM64, Linux x86_64/ARM64, macOS Intel/Apple Silicon, Android (APK/AAB) e **IPA iOS ARM64 não assinado** (`korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa`), explicitamente rotulado como não instalável em dispositivo sem assinatura Apple/Developer.
+- **Keyring sincronizado com o License Manager:** o Dashboard 0.4.1 aceita a chave de produção `key_3b2af21d4909fc85` e a chave ativa local `key_d5e54f40a3eafc6c`; o site orienta obter o serial em **Licenças → Detalhes → Copiar serial KVS1**, não confundindo com `ACT-…`/`LIC-…`.
+- **Validação:** `check_site.py` com 19 páginas, 0 falhas; links externos restritos aos assets oficiais da GitHub Release.
+
 ## [2026-12-31] — Release oficial v0.4.0 publicada (distribuição independente verificável)
 
 - **Downloads reais:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados com a release oficial `v0.4.0` no GitHub Releases: Windows x64/ARM64 (NSIS/MSI), Linux x86_64/ARM64 (`.deb`/`.rpm`/`.AppImage`), macOS Intel/Apple Silicon (`.dmg` ad-hoc) e Android (APK assinado + AAB para Google Play); iOS/iPadOS validado em simulador com `IOS-STATUS.txt` e IPA dependente de conta Apple Developer.
