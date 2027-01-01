@@ -94,7 +94,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
         <span class="callout-title">Limites que você merece conhecer antes de contratar</span>
-        <p>Uma licença cobre o titular e até o <strong>limite finito e configurável de instalações</strong> contratado (padrão 1; de 1 a 100), cada uma com sua própria KVA individual. Copiar o serial ou uma KVA para outro dispositivo/reinstalação não ativa a licença: gere novo KVR e receba nova KVA do administrador. Revogar/transferir exige nova KVA e, para revogação offline no dispositivo antigo, importar uma lista <strong>KRL</strong> assinada mais recente — a revogação <strong>não é instantânea</strong> sem internet. A planilha completa ODS/XLSX/PDF é incluída gratuitamente e não exige segunda ativação. A licença é individual e não pode ser compartilhada, revendida ou sublicenciada. A release oficial <strong>v0.5.0</strong> está publicada no GitHub Releases com pacotes reais e IPA iOS ARM64 <strong>não assinado</strong> (não instala diretamente; requer conta Apple Developer/provisioning).</p>
+        <p>Uma licença cobre o titular e até o <strong>limite finito e configurável de instalações</strong> contratado (padrão 1; de 1 a 100), cada uma com sua própria KVA individual. Copiar o serial ou uma KVA para outro dispositivo/reinstalação não ativa a licença: gere novo KVR e receba nova KVA do administrador. Revogar/transferir exige nova KVA e, para revogação offline no dispositivo antigo, importar uma lista <strong>KRL</strong> assinada mais recente — a revogação <strong>não é instantânea</strong> sem internet. A planilha completa ODS/XLSX/PDF é incluída gratuitamente e não exige segunda ativação. A licença é individual e não pode ser compartilhada, revendida ou sublicenciada. A release oficial <strong>v0.6.0</strong> está publicada no GitHub Releases com pacotes reais e IPA iOS ARM64 <strong>não assinado</strong> (não instala diretamente; requer conta Apple Developer/provisioning).</p>
       </div>
     </div>
   </div>
@@ -105,10 +105,10 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">O que o Dashboard valida localmente</p>
       <h2>Criptografia verificável offline, sem chave privada no cliente</h2>
-      <p class="lead">O Dashboard contém apenas chaves públicas (keyring público embutido). A chave privada administrativa permanece cifrada no License Manager (Argon2id + ChaCha20-Poly1305) e nunca é distribuída.</p>
+      <p class="lead">O Dashboard contém apenas chaves públicas (keyring público embutido). A chave privada administrativa permanece cifrada no License Manager (Argon2id + ChaCha20-Poly1305) e nunca é distribuída. A ativação é guiada passo a passo e a Ajuda integrada traz busca, solução de problemas de ativação e glossário (KVS2, KVR, KVA, KRL e cota).</p>
     </div>
     <div class="grid grid--3">
-      <article class="card" data-reveal><h3>Assinatura e integridade</h3><p>KVS2, KVA e KRL são verificados com Ed25519 sobre JSON canônico <code>uol-canon-v1</code>, com hash do payload e <code>key_id</code> derivado da chave pública. Chaves antigas e seriais KVS1 são rejeitados; o keyring embutido contém somente a chave ativa nova.</p></article>
+      <article class="card" data-reveal><h3>Assinatura e integridade</h3><p>KVS2, KVA e KRL são verificados com Ed25519 sobre JSON canônico <code>uol-canon-v1</code>, com hash do payload e <code>key_id</code> derivado da chave pública. Seriais KVS1 são rejeitados (<code>LEGACY_FORMAT</code>); o keyring embutido contém apenas chaves públicas: a <strong>ACTIVE</strong> valida novos artefatos, chaves <strong>RETIRED</strong> só verificam histórico e chaves <strong>REVOKED</strong> são rejeitadas.</p></article>
       <article class="card" data-reveal><h3>Instalação e hardware</h3><p>A KVA é vinculada à chave Ed25519 da instalação, ao identificador derivado, à plataforma e ao fingerprint <code>uol-hw-v1</code> / hashes de componentes. Exige correspondência exata ou tolera a mudança de <strong>um</strong> componente de hardware; outro computador é rejeitado.</p></article>
       <article class="card" data-reveal><h3>Licença, cota e revogação</h3><p>Produto, licença, recursos, modalidade, expiração e limite de instalações são conferidos. A cota é controlada no License Manager com transação atômica e índices únicos (uma autorização ativa por instalação). A KRL importada revoga autorizações/licenças e rejeita rollback de sequência.</p></article>
       <article class="card" data-reveal><h3>Registro local protegido</h3><p>A ativação fica em <code>license/activation.json</code> (0600) com hash da KVA e vínculo assinado pela chave da instalação; não guarda o serial KVS2 nem chave privada administrativa. Corrupção/adulteração local é detectada e preservada para recuperação.</p></article>
@@ -116,16 +116,20 @@
       <article class="card" data-reveal><h3>Computador / dispositivo</h3><p>O Computer ID local (<code>uol-hw-v1</code>, sem IP/MAC; em mobile, identificador aleatório persistido no sandbox, sem IMEI/MAC/Android ID/IDFA/IDFV) e o ID da instalação aparecem em <strong>Minha Licença</strong> para suporte/diagnóstico.</p></article>
     </div>
     <!-- SCREENSHOTS:START
-     Capturas reais do Dashboard 0.5.0 executado em Chrome headless (dados de demonstração).
+     Capturas reais do Dashboard 0.6.0 executado em Chrome headless (dados de demonstração).
 -->
-    <div class="grid grid--2 mt-32">
+    <div class="grid grid--3 mt-32">
       <figure class="shot">
-        <img src="assets/img/screenshots/dashboard-minha-licenca.png" alt="Tela Minha Licença do Dashboard 0.5.0 com autorização KVA ativa, limite de instalações, pagamento único e KRL" width="1440" height="1000" loading="lazy">
-        <figcaption><strong>Minha Licença no Dashboard 0.5.0</strong> — autorização KVA individual ativa, cota da licença, modalidade vitalícia, pagamento único e planilha incluída (captura real com dados de demonstração).</figcaption>
+        <img src="assets/img/screenshots/dashboard-minha-licenca.png" alt="Tela Minha Licença do Dashboard 0.6.0 com autorização KVA ativa, limite de instalações, pagamento único e detalhes técnicos" width="1440" height="1568" loading="lazy">
+        <figcaption><strong>Minha Licença no Dashboard 0.6.0</strong> — status, titular, modalidade vitalícia, limite de instalações, como usar e detalhes técnicos recolhíveis (captura real com dados de demonstração).</figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/img/screenshots/dashboard-exportar-planilha.png" alt="Tela Exportar planilha completa do Dashboard com opções XLSX, ODS ou PDF, com dados ou vazia" width="1440" height="1000" loading="lazy">
-        <figcaption><strong>Exportar planilha completa</strong> — XLSX, ODS e PDF nativos (139 abas), com dados ou vazia; seletor nativo de arquivo corrigido na 0.5.0 (ACL do Tauri).</figcaption>
+        <img src="assets/img/screenshots/dashboard-exportar-planilha.png" alt="Tela Exportar planilha completa do Dashboard com opções XLSX, ODS ou PDF, com dados ou vazia" width="1440" height="1216" loading="lazy">
+        <figcaption><strong>Exportar planilha completa</strong> — XLSX, ODS e PDF nativos (139 abas), com dados ou vazia; seletor nativo de arquivo corrigido (ACL do Tauri).</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/screenshots/dashboard-ajuda.png" alt="Tela de Ajuda integrada do Dashboard 0.6.0 com pesquisa, solução de problemas de ativação e glossário" width="1440" height="2600" loading="lazy">
+        <figcaption><strong>Ajuda integrada</strong> — pesquisa, solução de problemas de ativação (UNKNOWN_KEY, REVOKED_KEY, WRONG_INSTALLATION) e glossário do licenciamento offline (captura real).</figcaption>
       </figure>
     </div>
     <!-- SCREENSHOTS:END -->
@@ -210,24 +214,24 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">Downloads e releases</p>
       <h2>Versões oficiais e downloads verificáveis</h2>
-      <p class="lead">A release oficial <strong>v0.5.0</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
+      <p class="lead">A release oficial <strong>v0.6.0</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
     </div>
     <div class="grid grid--2">
       <article class="card" data-reveal>
-        <h3>Pacotes publicados — v0.5.0</h3>
+        <h3>Pacotes publicados — v0.6.0</h3>
         <ul class="check-list">
           <li><strong>Windows x86_64:</strong> instalador NSIS <code>.exe</code> e MSI; <strong>Windows ARM64:</strong> NSIS <code>.exe</code>. Sem assinatura comercial Authenticode, o SmartScreen pode alertar “editor desconhecido”; confira SHA-256 e <code>.sig</code> antes de executar.</li>
           <li><strong>Linux x86_64 e ARM64:</strong> <code>.deb</code>, <code>.rpm</code> e <code>.AppImage</code> (requer WebKitGTK 4.1); smokes de instalação/execução headless em CI.</li>
           <li><strong>macOS Intel e Apple Silicon:</strong> <code>.dmg</code> com assinatura ad-hoc (sem notarização): o Gatekeeper exibirá aviso; abra com clique direito → Abrir ou remova a quarentena com <code>xattr -d com.apple.quarantine</code>.</li>
           <li><strong>Android ARM64/ARMv7/x86_64/x86:</strong> APK universal e por ABI assinados com a release keystore; <code>AAB</code> para futura publicação no Google Play (não instalável diretamente). Emulador API 35 valida instalação, atualização/reinstalação e desinstalação em CI.</li>
-          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64 e <a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.5.0/korvetlia-suite-0.5.0-ios-arm64-unsigned.ipa">IPA ARM64 não assinado</a> incluído nesta release (<code>korvetlia-suite-0.5.0-ios-arm64-unsigned.ipa</code>). O IPA não assinado <strong>não instala diretamente</strong> em iPhone/iPad: requer assinatura com conta Apple Developer/credencial de assinatura/provisioning (Xcode ou ferramenta de sideload); App Store/TestFlight dependem de conta Apple Developer e App Store Connect (<code>IOS-STATUS.txt</code> no release).</li>
+          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64 e <a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.6.0/korvetlia-suite-0.6.0-ios-arm64-unsigned.ipa">IPA ARM64 não assinado</a> incluído nesta release (<code>korvetlia-suite-0.6.0-ios-arm64-unsigned.ipa</code>). O IPA não assinado <strong>não instala diretamente</strong> em iPhone/iPad: requer assinatura com conta Apple Developer/credencial de assinatura/provisioning (Xcode ou ferramenta de sideload); App Store/TestFlight dependem de conta Apple Developer e App Store Connect (<code>IOS-STATUS.txt</code> no release).</li>
         </ul>
-        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.5.0">Abrir release v0.5.0 no GitHub</a></p>
+        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.6.0">Abrir release v0.6.0 no GitHub</a></p>
       </article>
       <article class="card" data-reveal>
         <h3>Integridade, verificação e limites</h3>
         <ul class="check-list">
-          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.5.0/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
+          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.6.0/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
           <li>Cada artefato/documento tem <code>&lt;arquivo&gt;.sig</code> Ed25519 (chave <code>key_ef907f5edf4ed630</code>, pública no repositório) e o <code>update-manifest.json</code> do atualizador é assinado com a mesma chave independente do licenciamento KVS2/KVA.</li>
           <li>SBOM CycloneDX, <code>THIRD_PARTY_NOTICES.md</code> e notas de versão acompanham a release; o atualizador desktop usa o manifesto assinado com backup e rollback.</li>
           <li>Homologação real em máquinas físicas Windows/macOS e dispositivos Android/iOS, assinatura comercial Authenticode/notarização, IPA iOS assinado e publicação nas lojas Google Play/App Store permanecem pendentes de conta/ambiente externo; esta release é uma distribuição independente verificável (incluindo IPA iOS não assinado rotulado).</li>

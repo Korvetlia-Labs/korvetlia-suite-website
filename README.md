@@ -7,7 +7,7 @@ Site institucional estático em português do Brasil para o **KORVETLIA SUITE**,
 - **Aviso de licença:** `PROPRIETARY SOFTWARE — ALL RIGHTS RESERVED.`
 - **Tecnologia:** HTML5 semântico + CSS + JavaScript vanilla, sem build, sem Node.js, sem dependências externas, sem CDN, sem telemetria.
 
-> **Estado deste repositório:** site completo em conteúdo, publicado no GitHub Pages (https://korvetlia-labs.github.io/korvetlia-suite-website/) e atualizado para a release `v0.5.0`, com capturas reais do Dashboard 0.5.0, do workbook e do License Manager. Permanecem externas a definição de domínio próprio e a revisão jurídica profissional das minutas.
+> **Estado deste repositório:** site completo em conteúdo, publicado no GitHub Pages (https://korvetlia-labs.github.io/korvetlia-suite-website/) e atualizado para a release `v0.6.0`, com capturas reais do Dashboard 0.6.0 (Minha Licença, exportação e Ajuda integrada), do workbook e do License Manager. Permanecem externas a definição de domínio próprio e a revisão jurídica profissional das minutas.
 
 ---
 

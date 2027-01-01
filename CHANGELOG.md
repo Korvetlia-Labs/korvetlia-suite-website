@@ -2,6 +2,16 @@
 
 # CHANGELOG — Website Korvetlia Suite
 
+# CHANGELOG — Website Korvetlia Suite
+
+## [0.6.0] — 2027-01-01
+
+- Site atualizado para a release `v0.6.0` (Dashboard 0.6.0 + License Manager 1.2.0): ativação guiada em etapas com conferência prévia (`preview-kva`), mensagens de erro orientadas em português simples e Ajuda integrada pesquisável com glossário.
+- Downloads, matriz de compatibilidade e links de integridade atualizados para `v0.6.0` e `SHA256SUMS.txt`; `v0.5.0` permanece preservada como release histórica.
+- Capturas reais do Dashboard 0.6.0 renovadas (`minha-licença`, `exportar-planilha`) e nova captura da Ajuda integrada, geradas em Chrome headless sobre o binário real.
+- Keyring público explicitado de forma honesta: apenas chaves públicas; ACTIVE valida novos artefatos, RETIRED apenas histórico e REVOKED é rejeitada.
+- Validação: `check_site.py` sem falhas.
+
 ## [0.5.0] — 2027-01-01
 
 - Site atualizado para a release `v0.5.0`: fluxo de licenciamento offline **KVS2 → KVR → KVA** com cota finita configurável e revogação **KRL**, limites offline honestos e rejeição de KVS1/chaves antigas.
