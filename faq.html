@@ -157,7 +157,7 @@
       <div class="faq-list mt-32">
         <details class="faq-item">
   <summary>Como ativo o KORVETLIA SUITE?</summary>
-  <div class="faq-answer"><p>Ao contratar, você recebe um <strong>único serial textual</strong> assinado com Ed25519 pelo License Manager privado, identificado ao titular e ao produto <code>korvetlia-suite</code>. No Dashboard, cole o serial e selecione <strong>ATIVAR LICENÇA</strong>: a validação e o registro local são feitos offline, sem importar arquivos e sem internet permanente. O mesmo serial ativa o produto em <strong>todos os dispositivos do titular</strong> (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo e sem novo pagamento. O Computer ID (<code>uol-hw-v1</code>, sem IP/MAC) é apenas uma identificação local de suporte e não vincula obrigatoriamente o serial a um aparelho. A planilha completa ODS/XLSX é incluída gratuitamente e não exige segunda ativação.</p></div>
+  <div class="faq-answer"><p>O fluxo é offline: (1) o License Manager privado emite o serial comercial <strong>KVS2</strong> assinado com Ed25519, vinculado ao titular e ao produto <code>korvetlia-suite</code>, com limite finito de instalações; (2) no Dashboard, você cola o KVS2 e clica em <strong>GERAR SOLICITAÇÃO KVR</strong>; (3) o administrador importa o <code>.kvr</code> no License Manager e emite uma <strong>autorização KVA</strong> individual assinada; (4) você importa o <code>.kva</code> e clica em <strong>ATIVAR COM KVA</strong>. A validação Ed25519 é feita localmente, sem internet. O Computer ID (<code>uol-hw-v1</code>, sem IP/MAC) é identificação de suporte. A planilha completa ODS/XLSX/PDF é incluída gratuitamente e não exige segunda ativação.</p></div>
 </details>
         <details class="faq-item">
   <summary>A licença é vitalícia? Existe mensalidade ou renovação?</summary>
@@ -169,11 +169,11 @@
 </details>
         <details class="faq-item">
   <summary>Posso usar a mesma licença em mais de um dispositivo ou sistema?</summary>
-  <div class="faq-answer"><p>Sim. A regra comercial é: <strong>uma compra, uma licença, um único serial do titular</strong>, utilizável em todos os dispositivos do titular, sem limite quantitativo, em Windows, Linux, macOS, Android e iOS/iPadOS, inclusive após reinstalação. Não há licença, pagamento ou serial separado por sistema operacional, arquitetura ou dispositivo. A licença é individual do titular e não pode ser compartilhada, revendida ou sublicenciada a terceiros.</p></div>
+  <div class="faq-answer"><p>Sim, até o <strong>limite finito e configurável de instalações</strong> da licença (padrão 1; de 1 a 100). Cada instalação gera sua própria solicitação KVR e recebe uma <strong>KVA individual</strong> emitida pelo administrador; reutilizar a mesma KVA em outro dispositivo ou após reinstalação não ativa a licença. Não há cobrança por sistema operacional, arquitetura ou plataforma dentro do limite contratado. A licença é individual do titular e não pode ser compartilhada, revendida ou sublicenciada.</p></div>
 </details>
         <details class="faq-item">
   <summary>Troquei de computador ou reinstalei o sistema. Preciso de outro serial?</summary>
-  <div class="faq-answer"><p>Não. O mesmo serial único do titular continua válido: basta reativá-lo no Dashboard do novo dispositivo ou após a reinstalação, offline, sem novo pagamento. Se precisar de ajuda, o suporte pode orientar a reativação.</p></div>
+  <div class="faq-answer"><p>Não é necessário novo pagamento dentro do limite contratado, mas é necessária uma nova autorização: gere uma nova solicitação KVR no Dashboard e peça ao administrador uma nova KVA. Se a cota estiver cheia, o administrador revoga a KVA antiga (liberando a cota) e exporta a lista KRL para revogação offline no dispositivo antigo. O serial comercial KVS2 continua o mesmo.</p></div>
 </details>
         <details class="faq-item">
   <summary>Preciso de internet para validar a licença?</summary>
@@ -208,11 +208,11 @@
 </details>
         <details class="faq-item">
   <summary>Como funciona o suporte?</summary>
-  <div class="faq-answer"><p>O atendimento é feito pelo e-mail oficial jonathandebritolabs@gmail.com e abrange ativação, licenciamento, uso do mesmo serial em vários dispositivos do titular, uso do produto e documentação. Ao escrever, informe o ambiente utilizado e descreva a dúvida com o máximo de detalhes possível.</p></div>
+  <div class="faq-answer"><p>O atendimento é feito pelo e-mail oficial jonathandebritolabs@gmail.com e abrange ativação, licenciamento, uso da mesma licença (com nova KVA por instalação) em vários dispositivos do titular, uso do produto e documentação. Ao escrever, informe o ambiente utilizado e descreva a dúvida com o máximo de detalhes possível.</p></div>
 </details>
         <details class="faq-item">
   <summary>O site coleta meus dados?</summary>
-  <div class="faq-answer"><p>Não. O site é estático, sem cookies de rastreamento, analytics, publicidade ou formulários. Os dados enviados por e-mail são fornecidos voluntariamente por você e tratados conforme a Política de Privacidade.</p></div>
+  <div class="faq-answer"><p>O atendimento é feito pelo e-mail oficial jonathandebritolabs@gmail.com e abrange ativação KVS2/KVR/KVA, revogação/transferência de instalação (KRL), uso do produto e documentação. Ao escrever, informe o ambiente utilizado, o número da licença/instalação e descreva a dúvida com o máximo de detalhes possível.</p></div>
 </details>
       </div>
     </div>

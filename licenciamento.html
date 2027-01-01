@@ -70,10 +70,10 @@
 <section class="page-hero page-hero--wide">
   <div class="container">
     <nav class="breadcrumbs" aria-label="Trilha de navegação"><ol><li><a href="index.html">Início</a></li><li aria-current="page">Licenciamento</li></ol></nav>
-    <p class="eyebrow">Licenciamento proprietário UOL</p>
-    <h1>Ativação por serial no Dashboard, licença vitalícia e limites honestos.</h1>
-    <p class="lead">O licenciamento proprietário offline UOL (Universal Offline Licensing) foi criado para que o KORVETLIA SUITE funcione sem internet: o cliente recebe um único serial textual do titular emitido pelo License Manager e ativa localmente com verificação Ed25519 — sem importar arquivos de licença. O mesmo serial funciona em todos os dispositivos do titular (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo. A planilha completa ODS/XLSX é incluída gratuitamente na mesma licença e não exige segunda ativação.</p>
-    <div class="page-hero-meta"><span class="tag">Serial KVS1</span><span class="tag">Computer ID uol-hw-v1</span><span class="tag">Ed25519 offline</span><span class="tag">Pagamento único</span><span class="tag">Licença vitalícia</span><span class="tag">1 licença do titular = todos os dispositivos</span><span class="tag">Planilha incluída sem 2ª ativação</span></div>
+    <p class="eyebrow">Licenciamento proprietário offline KVS2 → KVR → KVA</p>
+    <h1>Autorização individual por instalação, licença vitalícia e limites honestos.</h1>
+    <p class="lead">O KORVETLIA SUITE usa licenciamento proprietário <strong>100% offline</strong>: o serial comercial <strong>KVS2</strong> identifica a licença e seu limite finito de instalações; o Dashboard gera uma <strong>solicitação KVR</strong> exclusiva da instalação; o License Manager emite uma <strong>autorização KVA</strong> individual assinada com Ed25519 — sem servidor, conta online ou telemetria. A planilha completa ODS/XLSX/PDF é incluída gratuitamente na mesma licença e não exige segunda ativação.</p>
+    <div class="page-hero-meta"><span class="tag">KVS2 (licença e cota)</span><span class="tag">KVR (solicitação da instalação)</span><span class="tag">KVA (autorização individual Ed25519)</span><span class="tag">KRL (revogação offline)</span><span class="tag">Cota finita configurável (1–100)</span><span class="tag">Pagamento único · licença vitalícia</span><span class="tag">Planilha incluída sem 2ª ativação</span></div>
   </div>
 </section>
 
@@ -81,167 +81,77 @@
   <div class="container">
     <div class="section-head" data-reveal>
       <p class="eyebrow">Como funciona</p>
-      <h2>Três etapas no Dashboard, sem importar arquivos</h2>
-      <p class="lead">A ativação é feita exclusivamente no Dashboard, digitando um serial textual. O cliente não importa <code>.uolreq</code> ou <code>.uollic</code>, não manipula chaves públicas e não executa comandos. O License Manager — privado, da Korvetlia — emite o serial assinado.</p>
+      <h2>Quatro etapas offline: KVS2 → KVR → KVA → ativação local</h2>
+      <p class="lead">O serial comercial não ativa sozinho e não pode ser reutilizado para instalações ilimitadas. Cada instalação recebe uma autorização criptográfica individual assinada pelo License Manager.</p>
     </div>
-    <ol class="license-flow">
-      <li data-reveal>
-        <h3>1. Identificação local (opcional)</h3>
-        <p>Na primeira execução, o Dashboard exibe <strong>Ativar Korvetlia Suite</strong> e o Computer ID local (<code>uol-hw-v1</code>, sem IP nem MAC). Ele serve apenas para identificação/suporte e <strong>não é obrigatório</strong> para emitir ou ativar: o serial é único do titular e não depende do aparelho.</p>
-      </li>
-      <li data-reveal>
-        <h3>2. Serial único do titular</h3>
-        <p>O License Manager privado registra cliente/titular, licença, produto <code>korvetlia-suite</code> e modalidade vitalícia, e emite um <strong>único serial do titular</strong> assinado com Ed25519 (payload canônico <code>uol-canon-v1</code>; escopo <code>*</code>/<code>uol-any-device-v1</code>). A chave privada nunca sai do License Manager e o serial não é vinculado obrigatoriamente a um Computer ID.</p>
-      </li>
-      <li data-reveal>
-        <h3>3. Ativar licença offline</h3>
-        <p>O cliente cola o serial e seleciona <strong>ATIVAR LICENÇA</strong>. O Dashboard valida assinatura Ed25519, titular, produto, modalidade vitalícia e ausência de expiração localmente, registra a ativação e libera o produto. O mesmo serial pode ser reativado em todos os dispositivos do titular, sem limite quantitativo. Depois, exporta a <strong>planilha completa ODS/XLSX</strong>, que funciona offline e de forma independente, sem segunda ativação nem serial próprio.</p>
-      </li>
-    </ol>
-    <!-- SCREENSHOTS:START
-     Capturas reais do Dashboard 0.4.1 e do License Manager (dados de demonstração/fixture de teste).
-     Imagens existentes em assets/img/screenshots/; somente capturas reais da interface.
--->
-    <div class="shots shots--2" data-reveal>
-      <figure class="shot">
-        <img src="assets/img/screenshots/dashboard-minha-licenca.png" alt="Tela Minha Licença do Dashboard com licença vitalícia ativa, pagamento único, atualizações vitalícias gratuitas e escopo em todos os dispositivos do titular" width="1440" height="1502" loading="lazy">
-        <figcaption><strong>Minha Licença no Dashboard</strong> — licença ativa por serial, modalidade vitalícia, sem expiração, pagamento único e planilha incluída (dados de demonstração).</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screenshots/dashboard-exportar-planilha.png" alt="Tela Exportar planilha completa do Dashboard com opções XLSX, ODS ou PDF, com dados ou vazia e botão EXPORTAR PLANILHA COMPLETA KORVETLIA SUITE" width="1440" height="1182" loading="lazy">
-        <figcaption><strong>Exportar planilha completa</strong> — XLSX ou ODS nativos, com dados ou vazia, 139 abas com fórmulas e gráficos preservados, sem segunda ativação.</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screenshots/license-manager-visao-geral.png" alt="Tela de visão geral do Korvetlia Suite License Manager com indicadores administrativos de licenças, solicitações e ativações" width="1440" height="1000" loading="lazy">
-        <figcaption><strong>Korvetlia Suite License Manager</strong> — painel administrativo privado que emite o serial; não é distribuído ao cliente final (dados fictícios).</figcaption>
-      </figure>
-      <figure class="shot">
-        <img src="assets/img/screenshots/license-manager-licencas.png" alt="Tela de licenças do Korvetlia Suite License Manager com filtros, status e ações de ciclo de vida" width="1440" height="1000" loading="lazy">
-        <figcaption><strong>Gestão de licenças</strong> — emissão, status, dispositivo e histórico no License Manager (dados fictícios).</figcaption>
-      </figure>
+    <div class="steps">
+      <article class="step-card" data-reveal><span class="step-index">01</span><h3>Serial comercial KVS2</h3><p>O License Manager privado emite o <strong>KVS2</strong> assinado com Ed25519 (chave ativa <code>key_0d4fd685edbeda4f</code>), contendo licença, titular, produto, modalidade e <code>max_installations</code> (padrão 1; de 1 a 100). Ele identifica a licença e a cota, mas <strong>não ativa</strong>.</p><span class="flow-file">KVS2.…</span></article>
+      <article class="step-card" data-reveal><span class="step-index">02</span><h3>Solicitação KVR da instalação</h3><p>No Dashboard, o cliente informa o KVS2 e clica em <strong>GERAR SOLICITAÇÃO KVR</strong>. O arquivo <code>.kvr</code> contém chave pública/identificador exclusivos da instalação, hashes de hardware (sem dados brutos), licença e SHA-256 do serial — <strong>sem incluir o serial comercial</strong>.</p><span class="flow-file">KVR-… · .kvr</span></article>
+      <article class="step-card" data-reveal><span class="step-index">03</span><h3>Autorização KVA individual</h3><p>O administrador importa o <code>.kvr</code> em <strong>Autorizações KVA → Importar KVR</strong>. O License Manager verifica licença <code>ACTIVE</code>, produto, duplicidade e cota em transação atômica, e emite a <strong>KVA</strong> individual assinada com Ed25519, vinculada à instalação, chave pública, hardware e licença.</p><span class="flow-file">KVA-… · .kva</span></article>
+      <article class="step-card" data-reveal><span class="step-index">04</span><h3>Validação offline e ativação</h3><p>O cliente importa o <code>.kva</code> e clica em <strong>ATIVAR COM KVA</strong>. O Dashboard valida localmente assinatura, hash, <code>key_id</code>, produto, licença, instalação, hardware (tolerância controlada a um componente), expiração, integridade e revogação (KRL), e grava a ativação <code>0600</code> <strong>sem guardar o serial</strong>.</p><span class="flow-file">Minha Licença</span></article>
     </div>
-
-<!-- SCREENSHOTS:END -->
     <div class="callout callout--warn mt-32" data-reveal>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
-        <span class="callout-title">Uma compra = uma licença = um único serial do titular = todos os dispositivos do titular</span>
-        <p>O serial funciona em Windows, Linux, macOS, Android e iOS/iPadOS, em todos os dispositivos do titular, sem limite quantitativo e sem licenças, pagamentos ou seriais separados por sistema operacional, arquitetura ou dispositivo. Reinstalação/limpeza de dados exige apenas reativar o mesmo serial. A licença é individual do titular e não pode ser compartilhada, revendida ou sublicenciada. A planilha completa é incluída gratuitamente na mesma licença e não pede nova ativação.</p>
+        <span class="callout-title">Limites que você merece conhecer antes de contratar</span>
+        <p>Uma licença cobre o titular e até o <strong>limite finito e configurável de instalações</strong> contratado (padrão 1; de 1 a 100), cada uma com sua própria KVA individual. Copiar o serial ou uma KVA para outro dispositivo/reinstalação não ativa a licença: gere novo KVR e receba nova KVA do administrador. Revogar/transferir exige nova KVA e, para revogação offline no dispositivo antigo, importar uma lista <strong>KRL</strong> assinada mais recente — a revogação <strong>não é instantânea</strong> sem internet. A planilha completa ODS/XLSX/PDF é incluída gratuitamente e não exige segunda ativação. A licença é individual e não pode ser compartilhada, revendida ou sublicenciada. A release oficial <strong>v0.5.0</strong> está publicada no GitHub Releases com pacotes reais e IPA iOS ARM64 <strong>não assinado</strong> (não instala diretamente; requer conta Apple Developer/provisioning).</p>
       </div>
     </div>
   </div>
 </section>
 
 <section class="section section--alt">
-  <div class="container split split--top">
-    <div data-reveal>
-      <p class="eyebrow">Na prática</p>
-      <h2>O que o Dashboard faz na ativação</h2>
-      <p class="lead">O Dashboard é o único ponto de ativação do cliente. Ele calcula o Computer ID, valida o serial offline e exibe <strong>Minha Licença</strong> — sem importar arquivos e sem internet permanente.</p>
-      <ul class="check-list mt-24">
-        <li><strong>Identificação local:</strong> Computer ID <code>uol-hw-v1</code> sem IP/MAC e sem telemetria; é informativo e não vincula obrigatoriamente o serial a um aparelho.</li>
-        <li><strong>Validação criptográfica local:</strong> formato KVS1, payload canônico, assinatura Ed25519 e <code>key_id</code> público; chave privada nunca sai do License Manager.</li>
-        <li><strong>Vínculo ao produto e ao titular:</strong> rejeita serial de outro produto, não vitalício, expirado, suspenso, revogado ou adulterado; o mesmo serial do titular é aceito em todos os dispositivos e plataformas (escopo <code>*</code>/<code>uol-any-device-v1</code> ou legado compatível).</li>
-        <li><strong>Minha Licença:</strong> produto, status, titular, número, modalidade vitalícia, expiração sem expiração, pagamento único, atualizações vitalícias gratuitas, escopo todos os dispositivos do titular, componentes, identificação local informativa e datas — sem aviso de renovação.</li>
-        <li><strong>Planilha completa incluída:</strong> exportação XLSX/ODS/PDF nativos com 139 abas em desktop e mobile (sem LibreOffice); funciona offline e sem segunda ativação.</li>
-        <li><strong>Sem envio de dados:</strong> a ativação e o uso não exigem conexão com servidores da Korvetlia.</li>
-      </ul>
-      <div class="callout mt-32">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
-        <div>As chaves privadas de assinatura nunca são distribuídas a clientes. O Dashboard recebe apenas chaves públicas necessárias para validar o serial. O fluxo interno legado com <code>uol-agent</code> permanece apenas para administração/compatibilidade, não para o cliente.</div>
-      </div>
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">O que o Dashboard valida localmente</p>
+      <h2>Criptografia verificável offline, sem chave privada no cliente</h2>
+      <p class="lead">O Dashboard contém apenas chaves públicas (keyring público embutido). A chave privada administrativa permanece cifrada no License Manager (Argon2id + ChaCha20-Poly1305) e nunca é distribuída.</p>
     </div>
-    <div data-reveal>
-      <div class="card card--feature">
-        <div class="card-top"><span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="tag">Fluxo oficial do cliente</span></div>
-        <h3>Ativação em cinco passos</h3>
-        <ol class="check-list mt-24">
-          <li>Abra o Dashboard na tela <strong>Ativar Korvetlia Suite</strong>.</li>
-          <li>Use o serial textual único do titular fornecido pela Korvetlia (o Computer ID local é opcional, apenas para suporte).</li>
-          <li>Cole o serial no campo indicado e selecione <strong>ATIVAR LICENÇA</strong>.</li>
-          <li>Confira <strong>Minha Licença</strong> e exporte a planilha completa ODS/XLSX.</li>
-          <li>Repita a ativação com o mesmo serial nos demais dispositivos do titular, se desejar.</li>
-        </ol>
-        <p class="mock-caption">O serial tem o formato <code>KVS1.…</code>, é único do titular para o produto <code>korvetlia-suite</code> e funciona em todos os dispositivos e plataformas do titular, sem limite quantitativo.</p>
-      </div>
+    <div class="grid grid--3">
+      <article class="card" data-reveal><h3>Assinatura e integridade</h3><p>KVS2, KVA e KRL são verificados com Ed25519 sobre JSON canônico <code>uol-canon-v1</code>, com hash do payload e <code>key_id</code> derivado da chave pública. Chaves antigas e seriais KVS1 são rejeitados; o keyring embutido contém somente a chave ativa nova.</p></article>
+      <article class="card" data-reveal><h3>Instalação e hardware</h3><p>A KVA é vinculada à chave Ed25519 da instalação, ao identificador derivado, à plataforma e ao fingerprint <code>uol-hw-v1</code> / hashes de componentes. Exige correspondência exata ou tolera a mudança de <strong>um</strong> componente de hardware; outro computador é rejeitado.</p></article>
+      <article class="card" data-reveal><h3>Licença, cota e revogação</h3><p>Produto, licença, recursos, modalidade, expiração e limite de instalações são conferidos. A cota é controlada no License Manager com transação atômica e índices únicos (uma autorização ativa por instalação). A KRL importada revoga autorizações/licenças e rejeita rollback de sequência.</p></article>
+      <article class="card" data-reveal><h3>Registro local protegido</h3><p>A ativação fica em <code>license/activation.json</code> (0600) com hash da KVA e vínculo assinado pela chave da instalação; não guarda o serial KVS2 nem chave privada administrativa. Corrupção/adulteração local é detectada e preservada para recuperação.</p></article>
+      <article class="card" data-reveal><h3>Revogação offline (KRL)</h3><p>O License Manager revoga a autorização, libera a cota e exporta uma lista assinada e monotônica. O cliente importa a KRL no Dashboard; a UI informa o estado <code>REVOKED</code> e bloqueia exportação/uso até nova autorização.</p></article>
+      <article class="card" data-reveal><h3>Computador / dispositivo</h3><p>O Computer ID local (<code>uol-hw-v1</code>, sem IP/MAC; em mobile, identificador aleatório persistido no sandbox, sem IMEI/MAC/Android ID/IDFA/IDFV) e o ID da instalação aparecem em <strong>Minha Licença</strong> para suporte/diagnóstico.</p></article>
     </div>
+    <!-- SCREENSHOTS:START
+     Capturas reais do Dashboard 0.5.0 executado em Chrome headless (dados de demonstração).
+-->
+    <div class="grid grid--2 mt-32">
+      <figure class="shot">
+        <img src="assets/img/screenshots/dashboard-minha-licenca.png" alt="Tela Minha Licença do Dashboard 0.5.0 com autorização KVA ativa, limite de instalações, pagamento único e KRL" width="1440" height="1000" loading="lazy">
+        <figcaption><strong>Minha Licença no Dashboard 0.5.0</strong> — autorização KVA individual ativa, cota da licença, modalidade vitalícia, pagamento único e planilha incluída (captura real com dados de demonstração).</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/img/screenshots/dashboard-exportar-planilha.png" alt="Tela Exportar planilha completa do Dashboard com opções XLSX, ODS ou PDF, com dados ou vazia" width="1440" height="1000" loading="lazy">
+        <figcaption><strong>Exportar planilha completa</strong> — XLSX, ODS e PDF nativos (139 abas), com dados ou vazia; seletor nativo de arquivo corrigido na 0.5.0 (ACL do Tauri).</figcaption>
+      </figure>
+    </div>
+    <!-- SCREENSHOTS:END -->
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head" data-reveal>
-      <p class="eyebrow">Regras da licença</p>
-      <h2>O que está incluído nas condições</h2>
-    </div>
-    <div class="grid grid--3">
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 8.8-8.8"/><path d="m17 6 2.5 2.5"/><path d="m14 9 2 2"/></svg></span>
-        <h3>Escopo do titular</h3>
-        <p>Uma licença corresponde a um produto, um titular e um único serial, utilizável em todos os dispositivos do titular (Windows, Linux, macOS, Android e iOS/iPadOS), sem limite quantitativo e sem custo por plataforma. A licença é compartilhada entre as interfaces do produto e a <strong>planilha completa ODS/XLSX é incluída gratuitamente</strong>, sem segunda ativação nem serial próprio. O titular é registrado no payload assinado; o Computer ID local é apenas informativo. É vedado compartilhar, revender ou sublicenciar a licença a terceiros.</p>
-      </article>
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-        <h3>Licença vitalícia, sem expiração</h3>
-        <p>A licença concedida é vitalícia, sem prazo de expiração, mediante pagamento único pelo licenciamento contratado. Não há mensalidade, anuidade, renovação obrigatória nem cobrança recorrente para continuar utilizando a licença adquirida.</p>
-      </article>
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg></span>
-        <h3>Uso em vários dispositivos do titular</h3>
-        <p>O mesmo serial único funciona em todos os dispositivos do titular, em qualquer plataforma suportada, sem limite quantitativo. Ao trocar de computador ou reinstalar, basta reativar o mesmo serial; não é necessário novo pagamento, novo serial ou autorização por aparelho.</p>
-      </article>
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <h3>Verificação local</h3>
-        <p>A validação Ed25519 do serial, do produto, do dispositivo e da modalidade vitalícia é feita pelo Dashboard no próprio computador, sem consulta on-line.</p>
-      </article>
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg></span>
-        <h3>Chaves protegidas</h3>
-        <p>As chaves privadas ficam exclusivamente no License Manager, sob controle da Korvetlia. Apenas chaves públicas confiáveis são usadas na verificação do serial no Dashboard.</p>
-      </article>
-      <article class="card" data-reveal>
-        <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span>
-        <h3>Estados administrativos</h3>
-        <p>Uma licença pode passar por estados como pendente, ativa, suspensa, revogada, substituída, expirada ou cancelada, conforme o histórico administrativo.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section section--alt">
-  <div class="container">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Limites honestos</p>
+      <p class="eyebrow">Limites reais, sem promessas exageradas</p>
       <h2>O que o modelo offline não faz</h2>
-      <p class="lead">Nenhum mecanismo é onipotente. Conhecer as limitações evita expectativas erradas e ajuda você a usar a licença do jeito certo.</p>
+      <p class="lead">Segurança offline honesta: a criptografia impede forjar autorizações e reutilizar KVA entre instalações, mas não é proteção inviolável contra quem administra o próprio computador.</p>
     </div>
-    <dl class="def-list" data-reveal>
+    <div class="callout callout--warn" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 3.9 2.5 17.4A2 2 0 0 0 4.2 20.4h15.6a2 2 0 0 0 1.7-3l-7.8-13.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
       <div>
-        <dt>Suspensão e revogação não chegam sozinhas</dt>
-        <dd>Como o cliente funciona offline, uma suspensão ou revogação administrativa posterior não se propaga automaticamente a um computador sem internet. Ela passa a valer em uma nova ativação ou atualização autorizada.</dd>
+        <span class="callout-title">Limites expressos</span>
+        <ul class="check-list">
+          <li><strong>Revogação não é instantânea:</strong> um dispositivo sem internet só aplica a revogação após receber e importar uma KRL assinada mais recente.</li>
+          <li><strong>Administrador local:</strong> quem controla o computador pode alterar arquivos locais ou o binário; as assinaturas Ed25519 impedem forjar KVS2/KVA/KRL ou alterar cota sem a chave privada administrativa.</li>
+          <li><strong>Clonagem:</strong> copiar o disco inteiro (incluindo identidade e ativação) preserva a instalação; o vínculo de hardware e a tolerância controlada reduzem, mas não eliminam esse risco.</li>
+          <li><strong>Perda/reinstalação:</strong> gera nova identidade local e exige novo KVR + nova KVA emitida pelo administrador (a anterior pode ser revogada).</li>
+          <li><strong>Sem telemetria/check-in:</strong> o Dashboard não consulta servidores da Korvetlia; não há renovação obrigatória nem bloqueio remoto.</li>
+        </ul>
       </div>
-      <div>
-        <dt>A planilha não exige segunda ativação</dt>
-        <dd>A planilha completa ODS/XLSX é componente incluído na licença do Korvetlia Suite e funciona offline e de forma independente. O painel <code>LICENCA</code> é apenas informativo; a verificação criptográfica do serial acontece no Dashboard. Em outros aplicativos de planilha, não há verificação de licença.</dd>
-      </div>
-      <div>
-        <dt>Reinstalação e novos dispositivos usam o mesmo serial</dt>
-        <dd>Reinstalação, limpeza de dados, troca de computador ou uso em outro dispositivo do titular exigem apenas reativar o mesmo serial único no Dashboard, offline e sem novo pagamento. Não há novo serial nem cobrança por plataforma/dispositivo. Como a verificação é local, uma suspensão/revogação administrativa posterior só passa a valer em uma nova ativação ou atualização autorizada.</dd>
-      </div>
-      <div>
-        <dt>Proteção técnica e dissuasória</dt>
-        <dd>O licenciamento UOL é um mecanismo técnico e dissuasório: ele não impede a cópia do arquivo de planilha e não substitui uma solução robusta de DRM. A licença define direitos de uso e deve ser respeitada.</dd>
-      </div>
-      <div>
-        <dt>Sem verificação on-line em tempo real</dt>
-        <dd>O Dashboard não consulta servidores da Korvetlia para validar o serial. A verificação é feita com a chave pública e o registro local de ativação. Uma mudança administrativa posterior não chega sozinha ao cliente offline.</dd>
-      </div>
-      <div>
-        <dt>Plataformas ainda não publicadas</dt>
-        <dd>O runtime local do Dashboard é testado em Linux x86_64, com UI validada em Chrome headless, e a release v0.4.1 publica pacotes independentes para Linux x86_64/ARM64, Windows x64/ARM64, macOS Intel/Apple Silicon, Android (APK universal/por ABI e AAB assinados com release keystore) e iOS (IPA ARM64 não assinado + app validado em simulador; dispositivo físico/App Store dependem de conta Apple Developer/provisioning). ODS e PDF do workbook completo são nativos também em Android/iOS, sem LibreOffice. Homologação GUI em máquinas físicas, assinaturas comerciais Authenticode/notarização e lojas Google Play/App Store permanecem pendentes de ambiente/conta externa. Em Android/iOS a identidade é um ID aleatório persistido no sandbox do app (sem IMEI/MAC/Android ID/IDFA/IDFV), e as atualizações são feitas pelas lojas oficiais ou instalação manual do APK assinado. Consulte o suporte antes de contratar; não anuncie disponibilidade que não exista.</dd>
-      </div>
-    </dl>
+    </div>
   </div>
 </section>
 
@@ -275,7 +185,7 @@
       <p class="lead">Durante toda a vigência da licença, você tem direito vitalício e gratuito a todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE que forem efetivamente desenvolvidas e oficialmente disponibilizadas pela Korvetlia, sem qualquer pagamento adicional. A licença vitalícia não se confunde com obrigação automática de suporte técnico personalizado, manutenção, consultoria, treinamento ou desenvolvimento sob encomenda.</p>
     </div>
     <div class="grid grid--3">
-      <article class="card" data-reveal><h3>Direito vitalício de utilização</h3><p>Usar a licença adquirida em todos os dispositivos do titular, sem limite quantitativo, com todas as interfaces oficiais do produto e sem prazo de expiração da licença, respeitados os limites de utilização, a licença individual e a vedação de compartilhamento, revenda ou sublicenciamento.</p></article>
+      <article class="card" data-reveal><h3>Direito vitalício de utilização</h3><p>Usar a licença adquirida nos dispositivos do titular autorizados por KVA individual, até o limite finito e configurável de instalações da licença, com todas as interfaces oficiais do produto e sem prazo de expiração, respeitados os limites de utilização, a licença individual e a vedação de compartilhamento, revenda ou sublicenciamento. A licença é compartilhada entre as interfaces oficiais do produto (planilhas, Dashboard desktop e aplicativos mobile) e a planilha completa é incluída sem segunda ativação.</p></article>
       <article class="card" data-reveal><h3>Atualizações do produto</h3><p>Direito vitalício e gratuito a todas as atualizações e novas releases oficiais do mesmo KORVETLIA SUITE efetivamente desenvolvidas e oficialmente disponibilizadas, sem pagamento adicional — inclusive correções, melhorias, novas funcionalidades, novas releases e versões principais.</p></article>
       <article class="card" data-reveal><h3>Correções de segurança</h3><p>Correções e atualizações de segurança fazem parte do direito gratuito às atualizações do mesmo produto, quando desenvolvidas e oficialmente disponibilizadas em novas releases.</p></article>
       <article class="card" data-reveal><h3>Novas funcionalidades</h3><p>Melhorias e novas funcionalidades do mesmo produto, quando desenvolvidas e oficialmente disponibilizadas, estão abrangidas pelo direito gratuito às atualizações. Não há obrigação de periodicidade, quantidade mínima ou de desenvolver novas funcionalidades.</p></article>
@@ -300,25 +210,25 @@
     <div class="section-head" data-reveal>
       <p class="eyebrow">Downloads e releases</p>
       <h2>Versões oficiais e downloads verificáveis</h2>
-      <p class="lead">A release oficial <strong>v0.4.1</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
+      <p class="lead">A release oficial <strong>v0.5.0</strong> está publicada no GitHub Releases com artefatos reais, hashes SHA-256 e assinatura Ed25519 própria (<code>arquivo.sig</code>) para cada arquivo. Os downloads abaixo apontam exclusivamente para os assets publicados.</p>
     </div>
     <div class="grid grid--2">
       <article class="card" data-reveal>
-        <h3>Pacotes publicados — v0.4.1</h3>
+        <h3>Pacotes publicados — v0.5.0</h3>
         <ul class="check-list">
           <li><strong>Windows x86_64:</strong> instalador NSIS <code>.exe</code> e MSI; <strong>Windows ARM64:</strong> NSIS <code>.exe</code>. Sem assinatura comercial Authenticode, o SmartScreen pode alertar “editor desconhecido”; confira SHA-256 e <code>.sig</code> antes de executar.</li>
           <li><strong>Linux x86_64 e ARM64:</strong> <code>.deb</code>, <code>.rpm</code> e <code>.AppImage</code> (requer WebKitGTK 4.1); smokes de instalação/execução headless em CI.</li>
           <li><strong>macOS Intel e Apple Silicon:</strong> <code>.dmg</code> com assinatura ad-hoc (sem notarização): o Gatekeeper exibirá aviso; abra com clique direito → Abrir ou remova a quarentena com <code>xattr -d com.apple.quarantine</code>.</li>
-          <li><strong>Android ARM64/ARMv7/x86_64/x86:</strong> APK universal e por ABI assinados com a release keystore; <code>AAB</code> para futura publicação no Google Play (não instalável diretamente). Emulador API 35 validou instalação, atualização/reinstalação e desinstalação.</li>
-          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64 e <a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.1/korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa">IPA ARM64 não assinado</a> incluído nesta release (<code>korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa</code>). O IPA não assinado <strong>não instala diretamente</strong> em iPhone/iPad: requer assinatura com conta Apple Developer/credencial de assinatura/provisioning (Xcode ou ferramenta de sideload); App Store/TestFlight dependem de conta Apple Developer e App Store Connect (<code>IOS-STATUS.txt</code> no release).</li>
+          <li><strong>Android ARM64/ARMv7/x86_64/x86:</strong> APK universal e por ABI assinados com a release keystore; <code>AAB</code> para futura publicação no Google Play (não instalável diretamente). Emulador API 35 valida instalação, atualização/reinstalação e desinstalação em CI.</li>
+          <li><strong>iOS/iPadOS:</strong> app validado no simulador ARM64 e <a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.5.0/korvetlia-suite-0.5.0-ios-arm64-unsigned.ipa">IPA ARM64 não assinado</a> incluído nesta release (<code>korvetlia-suite-0.5.0-ios-arm64-unsigned.ipa</code>). O IPA não assinado <strong>não instala diretamente</strong> em iPhone/iPad: requer assinatura com conta Apple Developer/credencial de assinatura/provisioning (Xcode ou ferramenta de sideload); App Store/TestFlight dependem de conta Apple Developer e App Store Connect (<code>IOS-STATUS.txt</code> no release).</li>
         </ul>
-        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.4.1">Abrir release v0.4.1 no GitHub</a></p>
+        <p class="mt-16"><a class="btn btn--primary btn--lg" href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/tag/v0.5.0">Abrir release v0.5.0 no GitHub</a></p>
       </article>
       <article class="card" data-reveal>
         <h3>Integridade, verificação e limites</h3>
         <ul class="check-list">
-          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.4.1/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
-          <li>Cada artefato/documento tem <code>&lt;arquivo&gt;.sig</code> Ed25519 (chave <code>key_ef907f5edf4ed630</code>, pública no repositório) e o <code>update-manifest.json</code> do atualizador é assinado com a mesma chave independente da licença UOL.</li>
+          <li><a href="https://github.com/Korvetlia-Labs/korvetlia-suite/releases/download/v0.5.0/SHA256SUMS.txt">SHA256SUMS.txt</a>: confira todos os hashes SHA-256 dos arquivos baixados.</li>
+          <li>Cada artefato/documento tem <code>&lt;arquivo&gt;.sig</code> Ed25519 (chave <code>key_ef907f5edf4ed630</code>, pública no repositório) e o <code>update-manifest.json</code> do atualizador é assinado com a mesma chave independente do licenciamento KVS2/KVA.</li>
           <li>SBOM CycloneDX, <code>THIRD_PARTY_NOTICES.md</code> e notas de versão acompanham a release; o atualizador desktop usa o manifesto assinado com backup e rollback.</li>
           <li>Homologação real em máquinas físicas Windows/macOS e dispositivos Android/iOS, assinatura comercial Authenticode/notarização, IPA iOS assinado e publicação nas lojas Google Play/App Store permanecem pendentes de conta/ambiente externo; esta release é uma distribuição independente verificável (incluindo IPA iOS não assinado rotulado).</li>
           <li>Planilha completa XLSX/ODS/PDF (139 abas) incluída gratuitamente na licença, exportada pelo Dashboard e utilizável offline sem segunda ativação.</li>
@@ -336,7 +246,7 @@
         <div>
           <p class="eyebrow">Contato oficial</p>
           <h2>Precisa de uma licença ou tem dúvida sobre ativação?</h2>
-          <p>Fale com a Korvetlia pelo e-mail oficial. Informe o produto, o titular e o contexto da solicitação. O suporte orienta a ativação e a reutilização do mesmo serial em todos os seus dispositivos, sem novo pagamento. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
+          <p>Fale com a Korvetlia pelo e-mail oficial. Informe o produto, o titular, o número da licença e o contexto da solicitação. O suporte orienta o fluxo KVS2 → KVR → KVA, a revogação/transferência de instalação e a importação de KRL. <strong>Preço e condições comerciais definidos mediante negociação. Solicite uma proposta personalizada.</strong></p>
           
         </div>
         <div class="actions">

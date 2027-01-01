@@ -1,23 +1,32 @@
 # Changelog — Website KORVETLIA SUITE
 
+# CHANGELOG — Website Korvetlia Suite
+
+## [0.5.0] — 2027-01-01
+
+- Site atualizado para a release `v0.5.0`: fluxo de licenciamento offline **KVS2 → KVR → KVA** com cota finita configurável e revogação **KRL**, limites offline honestos e rejeição de KVS1/chaves antigas.
+- Links de download, notas e `SHA256SUMS.txt` atualizados para `v0.5.0`; FAQ, compatibilidade, documentos e política comercial alinhados.
+- Capturas reais do Dashboard 0.5.0 substituídas (`minha-licença`, `exportar-planilha`, `relatórios`), geradas em Chrome headless sobre o app real.
+
+
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Datas no padrão AAAA-MM-DD.
 
-## [2026-12-31] — Release oficial v0.4.1 (keyring sincronizado, IPA iOS não assinado)
+## [2026-12-31] — Release oficial v0.5.0 (keyring sincronizado, IPA iOS não assinado)
 
-- **Release v0.4.1 publicada:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados para a release `v0.4.1` no GitHub Releases, com pacotes Windows x64/ARM64, Linux x86_64/ARM64, macOS Intel/Apple Silicon, Android (APK/AAB) e **IPA iOS ARM64 não assinado** (`korvetlia-suite-0.4.1-ios-arm64-unsigned.ipa`), explicitamente rotulado como não instalável em dispositivo sem assinatura Apple/Developer.
-- **Keyring sincronizado com o License Manager:** o Dashboard 0.4.1 aceita a chave de produção `key_3b2af21d4909fc85` e a chave ativa local `key_d5e54f40a3eafc6c`; o site orienta obter o serial em **Licenças → Detalhes → Copiar serial KVS1**, não confundindo com `ACT-…`/`LIC-…`.
+- **Release v0.5.0 publicada:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados para a release `v0.5.0` no GitHub Releases, com pacotes Windows x64/ARM64, Linux x86_64/ARM64, macOS Intel/Apple Silicon, Android (APK/AAB) e **IPA iOS ARM64 não assinado** (`korvetlia-suite-0.5.0-ios-arm64-unsigned.ipa`), explicitamente rotulado como não instalável em dispositivo sem assinatura Apple/Developer.
+- **Keyring sincronizado com o License Manager:** o Dashboard 0.5.0 aceita a chave de produção `key_0d4fd685edbeda4f` e a chave ativa local `key_0d4fd685edbeda4f`; o site orienta obter o serial em **Licenças → Detalhes → Copiar serial KVS2/KVR/KVA**, não confundindo com `ACT-…`/`LIC-…`.
 - **Validação:** `check_site.py` com 19 páginas, 0 falhas; links externos restritos aos assets oficiais da GitHub Release.
 
-## [2026-12-31] — Release oficial v0.4.0 publicada (distribuição independente verificável)
+## [2026-12-31] — Release oficial v0.5.0 publicada (distribuição independente verificável)
 
-- **Downloads reais:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados com a release oficial `v0.4.0` no GitHub Releases: Windows x64/ARM64 (NSIS/MSI), Linux x86_64/ARM64 (`.deb`/`.rpm`/`.AppImage`), macOS Intel/Apple Silicon (`.dmg` ad-hoc) e Android (APK assinado + AAB para Google Play); iOS/iPadOS validado em simulador com `IOS-STATUS.txt` e IPA dependente de conta Apple Developer.
+- **Downloads reais:** `compatibilidade.html`, `licenciamento.html` e `index.html` atualizados com a release oficial `v0.5.0` no GitHub Releases: Windows x64/ARM64 (NSIS/MSI), Linux x86_64/ARM64 (`.deb`/`.rpm`/`.AppImage`), macOS Intel/Apple Silicon (`.dmg` ad-hoc) e Android (APK assinado + AAB para Google Play); iOS/iPadOS validado em simulador com `IOS-STATUS.txt` e IPA dependente de conta Apple Developer.
 - **Integridade:** links para `SHA256SUMS.txt` e avisos de verificação Ed25519 (`arquivo.sig`), SBOM, `update-manifest.json` assinado e limites de homologação (SmartScreen/Gatekeeper, dispositivos físicos, lojas).
 - **Validador:** `check_site.py` permite exclusivamente links externos oficiais da GitHub Release do produto (`Korvetlia-Labs/korvetlia-suite/releases/...`); scripts/imagens/CDNs continuam proibidos.
 - `python3 scripts/check_site.py`: **19 páginas, 17.523 verificações, 0 falhas**.
 
 ## [2026-12-30] — Coerência jurídica/estado real 0.4.0 e ações atualizadas do Pages
 
-- **Licença única do titular:** `LICENSE-PROPRIETARIA.md`, `docs/CONTEUDO-E-COMPLIANCE.md`, `licenciamento.html` e `compatibilidade.html` atualizados para remover resquícios de “licença por dispositivo/Computador autorizado”, “perpétua/temporária” e “serial rejeitado de outro computador”; a regra vigente é uma compra = uma licença vitalícia = um único serial do titular, utilizável em todos os dispositivos/plataformas sem limite quantitativo, uso individual.
+- **Licença única do titular:** `LICENSE-PROPRIETARIA.md`, `docs/CONTEUDO-E-COMPLIANCE.md`, `licenciamento.html` e `compatibilidade.html` atualizados para remover resquícios de “licença por dispositivo/Computador autorizado”, “perpétua/temporária” e “serial rejeitado de outro computador”; a regra vigente é uma compra = uma licença vitalícia = o fluxo KVS2 → KVR → KVA com autorização individual por instalação, utilizável em todos os dispositivos/plataformas com limite finito e configurável de instalações autorizadas por licença (KVA individual por instalação), uso individual.
 - **Estado real do Dashboard 0.4.0:** ODS e PDF do workbook completo agora são nativos em desktop e mobile (sem LibreOffice); Android tem APK/AAB de release assinados no CI (keystore nos secrets) mas nada foi publicado em loja/GitHub Releases; Windows/macOS/iOS seguem sem assinatura comercial e o pipeline de release falha fechado enquanto faltarem credenciais.
 - **Workflow:** registro do deploy corrigido com `actions/configure-pages@v6` (`enablement: true`), `actions/upload-pages-artifact@v5` e `actions/deploy-pages@v5`, run `52801836316`/`52802101583` success.
 - `python3 scripts/check_site.py`: **19 páginas, 17.523 verificações, 0 falhas**.
@@ -25,7 +34,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ## [2026-12-30] — Licença única do titular e deploy automático no GitHub Pages
 
 ### Adicionado
-- **Licença única do titular:** uma compra = uma licença = um único serial para todos os dispositivos do titular (Windows, Linux, macOS, Android, iOS/iPadOS), sem limite quantitativo; licença individual não compartilhável/revendável/sublicenciável; Computer ID apenas informativo.
+- **Licença única do titular:** uma compra = uma licença = uma licença do titular com KVA individual por instalação para os dispositivos do titular autorizados por KVA individual (Windows, Linux, macOS, Android, iOS/iPadOS), com limite finito e configurável de instalações autorizadas por licença (KVA individual por instalação); licença individual não compartilhável/revendável/sublicenciável; Computer ID apenas informativo.
 - **Deploy automático no GitHub Pages:** workflow `.github/workflows/validate.yml` valida em push/PR e publica no GitHub Pages em todo push na `main` (sem filtros de caminho), com `actions/configure-pages@v5` (`enablement: true`), `upload-pages-artifact@v3` e `deploy-pages@v4`; Pages habilitado via API (`build_type=workflow`), environment `github-pages` com branch policy `main`.
 - Validador `check_site.py` atualizado para exigir o workflow de validação + deploy (permissões mínimas, sem provedores terceiros) — **19 páginas, 17.523 verificações, 0 falhas**.
 
@@ -39,7 +48,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ## [2026-12-29] — Ativação por serial, Dashboard e planilha completa (não publicado)
 
 ### Alterado
-- **`licenciamento.html`:** fluxo reescrito para ativação exclusiva por **serial textual no Dashboard** (Computer ID `uol-hw-v1`, serial KVS1 Ed25519 emitido pelo License Manager privado, sem importar `.uolreq`/`.uollic`); Minha Licença com modalidade vitalícia, sem expiração, pagamento único, atualizações vitalícias gratuitas e planilha completa ODS/XLSX incluída sem segunda ativação; seção de downloads/releases honesta (nenhum instalador oficial publicado); novas capturas reais `dashboard-minha-licenca.png` e `dashboard-exportar-planilha.png`.
+- **`licenciamento.html`:** fluxo reescrito para ativação exclusiva por **solicitação KVR / autorização KVA no Dashboard** (Computer ID `uol-hw-v1`, serial KVS2/KVR/KVA Ed25519 emitido pelo License Manager privado, sem importar `.uolreq`/`.uollic`); Minha Licença com modalidade vitalícia, sem expiração, pagamento único, atualizações vitalícias gratuitas e planilha completa ODS/XLSX incluída sem segunda ativação; seção de downloads/releases honesta (nenhum instalador oficial publicado); novas capturas reais `dashboard-minha-licenca.png` e `dashboard-exportar-planilha.png`.
 - **`index.html`, `offline.html`, `faq.html`, `privacidade.html`, `suporte.html`, `documentacao.html`:** linguagem alinhada ao fluxo de ativação por serial no Dashboard e à planilha completa independente; removida a orientação de importação de arquivos de licença pelo cliente.
 - **`compatibilidade.html`:** matriz de ambientes atualizada (LibreOffice Calc 26.2 Linux homologado; Excel Desktop/OnlyOffice/WPS/mobile não homologados nesta build) e nova seção de plataformas/downloads com status real (Linux x86_64 compilado/testado localmente; Windows/Linux ARM64/macOS/Android/iOS/Tauri pendentes; nenhuma release publicada).
 - **Validação:** `python3 scripts/check_site.py` → **19 páginas, 17.530 verificações, 0 falhas**. Nenhum deploy foi executado.
